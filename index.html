@@ -5,41 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>kağıt yap ulan — offline paper texture animator</title>
 <style>
+  /* Look: the GOBLINHAN style portfolio, lightly applied. Purple, white and
+     ink; flat fills, hard offset shadows, no glows, no rounded corners.
+     DÜZ (Impact) for headings and buttons, TERMİNAL (Consolas) for the rest.
+     Impact is used where it's installed; the embedded fallback is Anton (SIL
+     OFL), cut down to the letters used here. */
+  @font-face{
+    font-family:'Duz'; font-display:block;
+    src:local('Impact'), url(data:font/woff2;base64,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) format('woff2');
+  }
   :root{
-    --bg: #101312;
-    --panel: #171b1a;
-    --panel-edge: #2a3230;
-    --paper: #e8e2d0;
-    --ink: #cfd8d3;
-    --ink-dim: #7d8985;
-    --accent: #ff8a3d;
-    --accent-dim: #7a4a2a;
-    --mono: 'Courier New', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --mor:#720069; --mor-l:#F4C8EE; --mor-b:#C23AB3; --mor-d:#4A0045; --mor-dd:#200A1F;
+    --ink:#0B070C; --paper:#F2EBE1; --yes:#3BD873;
+    --bg:#120811; --panel:#1B0C1A; --panel-edge:#452242; --field:#0F070E;
+    --txt:#E9DDE7; --mut:#A88DA4;
+    --f-duz:'Duz',Impact,'Haettenschweiler','Arial Narrow',sans-serif;
+    --f-term:Consolas,'Cascadia Mono','Lucida Console',Menlo,'DejaVu Sans Mono',monospace;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   *{box-sizing:border-box;}
   body{
     margin:0;
-    background:
-      radial-gradient(ellipse at top left, rgba(255,138,61,0.06), transparent 55%),
-      var(--bg);
-    color:var(--ink);
-    font-family: var(--mono);
+    background:var(--bg);
+    color:var(--txt);
+    font-family: var(--f-term);
     min-height:100vh;
-    padding: 28px 18px 60px;
+    padding: 0 18px 60px;
   }
-  .wrap{max-width:1180px;margin:0 auto;}
+  body::before{ content:''; position:fixed; inset:0; background-image:var(--grain); opacity:.05; pointer-events:none; }
+  .wrap{max-width:1180px;margin:0 auto; position:relative;}
   header{
-    display:flex; align-items:baseline; justify-content:space-between;
-    border-bottom:1px solid var(--panel-edge);
-    padding-bottom:14px; margin-bottom:22px; flex-wrap:wrap; gap:8px;
+    display:flex; align-items:flex-end; gap:14px 30px; flex-wrap:wrap;
+    border-bottom:2px solid var(--mor);
+    padding-bottom:16px; margin-bottom:22px;
   }
-  h1{
-    font-size:15px; letter-spacing:.22em; text-transform:uppercase;
-    margin:0; color:var(--ink);
-    font-weight:600;
-  }
-  h1 span{color:var(--accent);}
-  .sub{font-size:11px; color:var(--ink-dim); letter-spacing:.05em;}
+  /* the channel's logo tab hangs from the top edge, as on the thumbnails */
+  .logo{ width:262px; height:auto; display:block; align-self:flex-start; flex:0 0 auto; }
+  .title{ flex:1 1 300px; min-width:0; }
+  /* box = paper, word = ink */
+  h1{ position:relative; margin:0 0 9px; padding:0 14px; width:max-content; max-width:100%; rotate:-1.5deg; }
+  h1::before{ content:''; position:absolute; inset:-1px 0; background:var(--paper); box-shadow:3px 3px 0 var(--ink); }
+  h1 svg{ position:relative; display:block; width:236px; max-width:100%; height:auto; fill:var(--ink); }
+  .sub{font-size:12px; color:var(--mut);}
   .grid{
     display:grid;
     grid-template-columns: 340px 1fr;
@@ -54,89 +61,96 @@
   }
   .panel + .panel{margin-top:16px;}
   .panel h2{
-    font-size:10px; letter-spacing:.18em; text-transform:uppercase;
-    color:var(--ink-dim); margin:0 0 12px; display:flex; align-items:center; gap:8px;
+    font:15px/1 var(--f-duz); letter-spacing:.06em; text-transform:uppercase;
+    background:var(--mor); color:#fff; box-shadow:3px 3px 0 var(--ink);
+    margin:0 0 14px -4px; padding:6px 10px 5px; width:max-content; rotate:-2deg;
   }
-  .panel h2::before{content:"//"; color:var(--accent);}
 
   .upload-row{display:flex; flex-direction:column; gap:8px; margin-bottom:10px;}
   .upload-btn{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
-    background:#0d0f0e; border:1px dashed var(--panel-edge);
-    color:var(--ink); font-family:var(--mono); font-size:11px;
+    background:var(--field); border:1px dashed var(--panel-edge);
+    color:var(--txt); font-family:var(--f-term); font-size:12px;
     padding:10px 12px; cursor:pointer; text-align:left; transition:.15s;
     width:100%;
   }
-  .upload-btn:hover{ border-color:var(--accent); color:var(--accent); }
-  .upload-btn.filled{ border-style:solid; border-color:var(--accent-dim); }
+  .upload-btn:hover{ border-color:var(--mor-b); color:#fff; }
+  .upload-btn.filled{ border-style:solid; border-color:var(--mor); }
   .upload-btn .tag{
-    font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-dim);
+    font-size:10px; text-transform:uppercase; color:var(--mut);
     white-space:nowrap;
   }
+  .upload-btn.filled .tag{ text-transform:none; } /* a real file name: show it as it is */
   input[type=file]{display:none;}
 
   .swatch-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:stretch;}
   .swatch{
     width:52px; height:52px; padding:0; cursor:pointer;
-    background:#0d0f0e; border:1px solid var(--panel-edge);
+    background:var(--field); border:1px solid var(--panel-edge);
     position:relative; overflow:hidden; flex:0 0 auto;
   }
   .swatch img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .swatch:hover{ border-color:var(--accent); }
-  .swatch.active{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .swatch:hover{ border-color:var(--mor-b); }
+  .swatch.active{ border-color:var(--mor-b); box-shadow:0 0 0 2px var(--mor-b); }
   .swatch.none-swatch{
     display:flex; align-items:center; justify-content:center;
-    color:var(--ink-dim); font-size:9px; letter-spacing:.06em; text-transform:uppercase; text-align:center;
+    color:var(--mut); font:13px/1 var(--f-duz); letter-spacing:.04em; text-transform:uppercase; text-align:center;
   }
-  .swatch.none-swatch.active{ color:var(--accent); }
+  .swatch.none-swatch.active{ color:#fff; }
   .upload-btn.small{ flex:1 1 100px; min-width:100px; }
   .swatch-custom-row{display:flex; gap:8px; align-items:stretch;}
 
   .slider-row{margin-bottom:14px;}
+  .slider-row:has(input:disabled){ opacity:.4; }
+  input[type=range]:disabled{ cursor:not-allowed; }
   .slider-label{
-    display:flex; justify-content:space-between; font-size:11px;
-    color:var(--ink-dim); margin-bottom:5px; letter-spacing:.03em;
+    display:flex; justify-content:space-between; font-size:12px;
+    color:var(--mut); margin-bottom:5px;
   }
-  .slider-label b{color:var(--ink); font-weight:normal;}
-  .slider-label .val{color:var(--accent); font-variant-numeric: tabular-nums;}
+  .slider-label b{color:var(--txt); font-weight:normal;}
+  .slider-label .val{color:var(--mor-l); font-variant-numeric: tabular-nums;}
   .val-input{
     width:56px; text-align:right; background:transparent; border:none;
-    color:var(--accent); font-family:var(--mono); font-size:11px;
+    color:var(--mor-l); font-family:var(--f-term); font-size:12px;
     font-variant-numeric: tabular-nums; padding:0; -moz-appearance:textfield;
   }
-  .val-input:focus{ outline:none; border-bottom:1px solid var(--accent); }
+  .val-input:focus{ outline:none; border-bottom:1px solid var(--mor-b); }
   .val-input::-webkit-outer-spin-button, .val-input::-webkit-inner-spin-button{
     -webkit-appearance:none; margin:0;
   }
   input[type=range]{
     -webkit-appearance:none; width:100%; height:2px; background:var(--panel-edge);
-    outline:none;
+    outline:none; margin:16px 0 17px; display:block;
   }
+  input[type=range]::-webkit-slider-runnable-track{ height:2px; }
   input[type=range]::-webkit-slider-thumb{
-    -webkit-appearance:none; width:12px; height:12px; background:var(--accent);
-    border-radius:50%; cursor:pointer; margin-top:-5px;
+    -webkit-appearance:none; width:10px; height:16px; background:var(--mor-b);
+    border-radius:0; box-shadow:2px 2px 0 var(--ink); cursor:pointer; margin-top:-7px;
   }
   input[type=range]::-moz-range-thumb{
-    width:12px; height:12px; background:var(--accent); border:none; border-radius:50%; cursor:pointer;
+    width:10px; height:16px; background:var(--mor-b); border:none; border-radius:0; box-shadow:2px 2px 0 var(--ink); cursor:pointer;
   }
   input[type=range]::-moz-range-track{ height:2px; background:var(--panel-edge); }
 
   .btn-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;}
   button.action{
     flex:1; min-width:100px;
-    background:transparent; color:var(--ink); border:1px solid var(--panel-edge);
-    font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
-    padding:10px 8px; cursor:pointer; transition:.15s;
+    background:#241022; color:var(--txt); border:1px solid var(--panel-edge);
+    font:15px/1.1 var(--f-duz); letter-spacing:.05em; text-transform:uppercase;
+    padding:10px 8px 9px; cursor:pointer; box-shadow:3px 3px 0 var(--ink);
   }
-  button.action:hover:not(:disabled){ border-color:var(--accent); color:var(--accent); }
+  button.action:hover:not(:disabled){ border-color:var(--mor-b); color:#fff; }
+  button.action:active:not(:disabled){ translate:3px 3px; box-shadow:none; }
   button.action:disabled{ opacity:.35; cursor:not-allowed; }
-  button.action.primary{ background:var(--accent); border-color:var(--accent); color:#141110; font-weight:bold; }
-  button.action.primary:hover:not(:disabled){ background:#ffa562; color:#141110; }
-  button.action.stop{ border-color:#b5453f; color:#e2837e; }
-  button.action.stop:hover:not(:disabled){ background:#b5453f22; }
+  button.action.primary{ background:var(--mor); border-color:var(--mor); color:#fff; }
+  button.action.primary:hover:not(:disabled){ background:var(--mor-b); border-color:var(--mor-b); }
+  :focus-visible{ outline:2px solid var(--mor-l); outline-offset:2px; }
+
+  /* while an export runs the controls are locked (see runExport) */
+  #controls.busy .panel:not(#exportPanel), #controls.busy #exportPanel .btn-row{ opacity:.45; }
 
   .stage{
-    background: repeating-conic-gradient(#1c211f 0% 25%, #191d1b 0% 50%) 50% / 22px 22px;
+    background: repeating-conic-gradient(#241022 0% 25%, #1B0C1A 0% 50%) 50% / 22px 22px;
     border:1px solid var(--panel-edge);
     min-height:520px;
     display:flex; align-items:center; justify-content:center;
@@ -144,62 +158,70 @@
     position:relative;
   }
   .stage canvas{ max-width:100%; max-height:520px; image-rendering:auto; }
-  .stage .empty{ color:var(--ink-dim); font-size:11px; letter-spacing:.05em; text-align:center; max-width:280px; line-height:1.7; }
-  .stage .empty b{color:var(--accent);}
+  .stage .empty{ color:var(--mut); font-size:12px; text-align:center; max-width:320px; line-height:1.7; }
+  .stage .empty b{color:var(--mor-l);}
 
   .status-strip{
     display:flex; justify-content:space-between; align-items:center;
-    font-size:10px; color:var(--ink-dim); letter-spacing:.05em;
+    font-size:12px; color:var(--mut);
     margin-top:10px; padding-top:10px; border-top:1px solid var(--panel-edge);
   }
-  .status-strip .dot{ width:6px; height:6px; border-radius:50%; background:var(--ink-dim); display:inline-block; margin-right:6px; }
-  .status-strip .dot.on{ background:#5fd97a; box-shadow:0 0 6px #5fd97a; }
+  .status-strip .dot{ width:8px; height:8px; background:var(--mut); display:inline-block; margin-right:8px; }
+  .status-strip .dot.on{ background:var(--yes); }
 
   progress{
-    width:100%; height:6px; accent-color:var(--accent); margin-top:10px; display:none;
+    width:100%; height:6px; accent-color:var(--mor-b); margin-top:10px; display:none;
   }
   #exportDownloadLink{
     display:none; margin-top:10px; text-align:center; padding:10px 8px;
-    background:var(--accent); color:#141110; font-weight:bold;
-    font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    background:var(--yes); color:var(--ink); box-shadow:3px 3px 0 var(--ink);
+    font:15px/1.1 var(--f-duz); letter-spacing:.05em; text-transform:uppercase;
     text-decoration:none;
   }
-  #exportDownloadLink:hover{ background:#ffa562; }
+  #exportDownloadLink:hover{ background:#fff; }
   .footer-note{
-    font-size:10px; color:var(--ink-dim); margin-top:26px; text-align:center; letter-spacing:.04em; line-height:1.8;
+    font-size:12px; color:var(--mut); margin-top:26px; text-align:center; line-height:1.8;
   }
   .lang-toggle{
-    font-size:10px; color:var(--ink-dim); cursor:pointer; letter-spacing:.1em; text-transform:uppercase;
-    border:1px solid var(--panel-edge); padding:4px 10px; background:transparent;
+    font:12px var(--f-term); color:var(--txt); cursor:pointer;
+    border:1px solid var(--panel-edge); padding:4px 10px; background:#241022;
   }
-  .lang-toggle:hover{ color:var(--accent); border-color:var(--accent); }
+  .lang-toggle:hover{ border-color:var(--mor-b); }
 
   .dropdown{ position:relative; flex:1; min-width:100px; }
   .dropdown .dropdown-toggle{ width:100%; }
   .dropdown-menu{
     display:none; position:absolute; top:100%; left:0; right:0; margin-top:4px;
-    background:var(--panel); border:1px solid var(--panel-edge); z-index:20;
-    box-shadow:0 6px 18px rgba(0,0,0,.35);
+    background:var(--panel); border:1px solid var(--mor); z-index:20;
+    box-shadow:4px 4px 0 var(--ink);
   }
   .dropdown-menu.open{ display:block; }
   .dropdown-item{
     display:block; width:100%; text-align:left; background:transparent; border:none;
     border-bottom:1px solid var(--panel-edge);
-    color:var(--ink); font-family:var(--mono); font-size:11px; letter-spacing:.05em;
+    color:var(--txt); font-family:var(--f-term); font-size:12px;
     padding:9px 10px; cursor:pointer; transition:.15s;
   }
   .dropdown-item:last-child{ border-bottom:none; }
-  .dropdown-item:hover{ background:var(--accent-dim); color:var(--accent); }
-  .dropdown-item .fmt-hint{ display:block; font-size:9px; color:var(--ink-dim); letter-spacing:.03em; text-transform:none; margin-top:2px; }
-  .dropdown-item:hover .fmt-hint{ color:var(--accent); }
+  .dropdown-item:hover{ background:var(--mor); color:#fff; }
+  .dropdown-item .fmt-hint{ display:block; font-size:11px; color:var(--mut); margin-top:2px; }
+  .dropdown-item:hover .fmt-hint{ color:var(--mor-l); }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <div>
-      <h1>kağıt <span>//</span> yap <span>—</span> ulan</h1>
+    <svg class="logo" viewBox="0 0 766 222" role="img" aria-label="GOBLINHAN -YIKAN-">
+      <defs><pattern id="stripes" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path fill="#fff" fill-opacity=".04" d="M0 0h44v22H0z"/></pattern></defs>
+      <path fill="#0B070C" d="M0 0h766l-84 174H0z"/>
+      <path fill="#720069" d="M0 0h760l-84 168H0z"/><path fill="url(#stripes)" d="M0 0h760l-84 168H0z"/>
+      <path fill="#0B070C" d="M146 146h356l-25 76H171z"/>
+      <path fill="#4A0045" d="M152 146h344l-24 70H176z"/>
+      <use href="#logoWords" fill="#fff"/>
+    </svg>
+    <div class="title">
+      <h1 aria-label="Kağıt Yap Ulan."><svg viewBox="-4 28 1580 264" aria-hidden="true"><use href="#titleWords"/></svg></h1>
       <div class="sub" id="subtitle">offline · single-file · torn paper texture &amp; wiggle-loop GIF export</div>
     </div>
     <button class="lang-toggle" id="langBtn">TR</button>
@@ -208,7 +230,7 @@
   <div class="grid">
 
     <!-- LEFT: controls -->
-    <div>
+    <div id="controls">
       <div class="panel">
         <h2 id="lblSources">sources</h2>
         <div class="upload-row">
@@ -218,10 +240,10 @@
           <div>
             <div class="slider-label" style="margin-bottom:6px;"><b id="lblPaperChoice">paper texture</b></div>
             <div class="swatch-row">
-              <button class="swatch" id="swPaper1" data-paper="1" title="paper 1"><img src="" alt=""></button>
-              <button class="swatch" id="swPaper2" data-paper="2" title="paper 2"><img src="" alt=""></button>
-              <button class="swatch" id="swPaper3" data-paper="3" title="paper 3"><img src="" alt=""></button>
-              <button class="swatch" id="swPaper4" data-paper="4" title="blueprint"><img src="" alt=""></button>
+              <button class="swatch" id="swPaper1" data-paper="1"><img src="" alt=""></button>
+              <button class="swatch" id="swPaper2" data-paper="2"><img src="" alt=""></button>
+              <button class="swatch" id="swPaper3" data-paper="3"><img src="" alt=""></button>
+              <button class="swatch" id="swPaper4" data-paper="4"><img src="" alt=""></button>
             </div>
             <div class="swatch-custom-row">
               <button class="upload-btn small" id="btnPaper"><span id="lblUpload2">upload custom</span><span class="tag" id="tagPaper">none</span></button>
@@ -232,11 +254,15 @@
           <div style="margin-top:12px;">
             <div class="slider-label" style="margin-bottom:6px;"><b id="lblFgChoice">foreground overlay</b></div>
             <div class="swatch-row">
-              <button class="swatch" id="swFgDefault" data-fg="default" title="default overlay"><img src="" alt=""></button>
-              <button class="swatch none-swatch" id="swFgNone" data-fg="none" title="none"><span id="lblNone">none</span></button>
+              <button class="swatch" id="swFgDefault" data-fg="default"><img src="" alt=""></button>
+              <button class="swatch none-swatch" id="swFgNone" data-fg="none"><span id="lblNone">none</span></button>
             </div>
             <div class="swatch-custom-row">
               <button class="upload-btn small" id="btnFg"><span id="lblUpload3">upload custom</span><span class="tag" id="tagFg">none</span></button>
+            </div>
+            <div class="slider-row" style="margin:14px 0 0;">
+              <div class="slider-label"><b id="lblFgFade">overlay transparency (%)</b><span class="val" id="valFgFade">0</span></div>
+              <input type="range" id="fgFade" min="0" max="100" value="0" disabled>
             </div>
           </div>
           <input type="file" id="fileFg" accept="image/png,image/jpeg">
@@ -295,7 +321,7 @@
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="exportPanel">
         <h2 id="lblExport">export</h2>
         <div class="btn-row">
           <button class="action" id="btnPng">save png</button>
@@ -303,7 +329,7 @@
             <button class="action primary dropdown-toggle" id="btnExportToggle"><span id="lblExportToggle">save animation</span> ▾</button>
             <div class="dropdown-menu" id="exportMenu">
               <button class="dropdown-item" id="optGif" data-format="gif"><span id="lblOptGif">GIF</span></button>
-              <button class="dropdown-item" id="optPngSeq" data-format="pngseq"><span id="lblOptPngSeq">PNG sequence — transparent (saves to folder)</span></button>
+              <button class="dropdown-item" id="optPngSeq" data-format="pngseq"><span id="lblOptPngSeq">PNG sequence — transparent (saves to folder)</span><span class="fmt-hint" id="hintPngSeq"></span></button>
               <button class="dropdown-item" id="optWebm" data-format="webm"><span id="lblOptWebm">WebM — transparent background</span></button>
               <button class="dropdown-item" id="optWebmGreen" data-format="webm-green"><span id="lblOptWebmGreen">WebM — greenscreen background (smooth shadow)</span></button>
             </div>
@@ -334,6 +360,15 @@
   </div>
 </div>
 
+<!-- Logo and title lettering (the cracked KIRIK face), as outlines -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="logoWords" transform="scale(.5)">
+<path d="M190 183c2-1 5-2 7-3v-15h-63v32h11v3l13-5c1-1 1-1 3-2c1-1 2-2 3-2c1 0 2 0 3 0h1c0 0 1 0 1 0c1 0 2 0 3-1c0 0 2 0 4-1c3-1 5-2 6-2c1-1 4-2 8-4zM75 245c1 0 3 0 4 1c4 2 7 3 9 4c1 0 2 0 4 0c0 0 1 0 2 0c1 0 1 0 2-1c0 0 0 1 1 1c4 1 7 2 11 2c1 0 1 0 2 0c0 0 1 0 1 0c1-1 1-1 1-1c0 0 1 0 1 0c0 0 0 0 0-1c0 0 0 0 0-1c0-1-1-2-2-3c-2-2-3-3-5-3c-3-2-6-5-8-7c-1-1-2-1-3-1c-1-1-1-1-2-1c-1-1-1-1-2-1c-1-1-3-2-4-2c-1-1-1-1-2-2c-4-4-7-7-7-7c-4-4-6-3-6 0c0 7 1 12 1 16c1 2 1 5 2 7zM153 270l-8-4c-8-3-13-5-14-5c-2 0-4-1-7-2c-4-1-6-2-8-2c-1-1-5-2-11-3c-6-1-10-2-10-2c0 0-1 0-3 0c-1 1-2 1-2 1c0 0-1-1-3-1c-3-2-5-2-7-3c-3-1-4-1-4 0c2 3 3 6 5 9c4 7 10 12 18 17c3 1 7 3 12 4c5 2 10 2 13 2c0 0 1 0 1 0c7 0 14-1 19-5c4-1 6-4 9-6zM72 217l1 1c1 1 2 1 3 2c1 1 2 2 3 2c1 1 2 2 4 4c3 2 4 3 5 3c1 1 2 2 3 2c2 1 6 4 11 7c0 0 2 1 4 2c1 1 3 2 4 3c2 1 3 2 5 3c1 1 2 2 3 2c0 1 1 1 2 2c1 2 3 3 4 4c1 1 3 2 4 3c1 1 2 2 4 2c2 1 4 2 6 2c2 1 3 2 4 2c0 0 1 0 1 1c1 0 2 0 3 1c0 0 1 0 2 1c1 0 2 1 2 1c1 0 2 0 2 0c1 1 2 1 2 1c0 0 0 0 1-1c1-1 2-3 3-5l5 15h11l3-16c0-1 0-1 0-2c0-1 1-2 1-3c0-1 1-1 1-1c0 0 0-1 0-1c0 0 0-1 0-2c0-1 0-2 0-4c0-1 0-2 0-3c1 0 1-1 1-3c0-2 0-4 0-5c1-2 1-4 1-6c0-3 1-4 1-5c0-1 0-1 0-2l1-3c0-3 1-5 1-7c1-3 1-4 1-4c0-1 0-2 0-5c0-2 0-4 0-6c0 0 0 0 0-1c0-1 0-1 0-1c0-1 0-1 0-2c0 0 0 0-1-1c0-1-1-1-1-1c0 0-1 0-1 0c-4-1-7-1-8-1c-1 0-2 0-3 0c0 1-1 1-2 1c0 0-1 0-2 0c0-1-1-1-1-1c0 0-1 0-1 1c0 0-1 0-2 1c-1 0-2 1-3 1c-2 1-7 4-15 9v17c0 10-1 17-2 20c-2 3-4 5-8 5c-4 0-6-1-7-4c-2-3-2-10-2-19v-100c0-10 0-17 2-20c1-2 3-3 6-3c4 0 7 1 8 4c1 3 1 11 1 22v19l41-39c0 0 0-1 0-1c0 0 1 0 1 0c0 0 0 0 0-1c0-1 0-1 0-1c1 0 1 0 1 0c0 0 0 0 1 0c0 0 0 0 0-1c0 0 1 0 1 0c1 0 1-1 2-1c0 0 1-1 1-1c1-1 1-1 2-1c0-1 0-1 0-1c0 0 0 0 0-1c-3-9-10-16-21-23c-2-1-6-3-10-5c-4-1-8-2-11-3c0 0 0 0-1 0c-1 1-2 1-2 1c0 0-1 0-1-1c-1 0-1 0-1 0c-1 0-2 0-3 0c-1-1-3-1-4-1c-2-1-4-1-6-1c-16 0-29 4-40 12c-10 7-16 15-18 24c-2 9-3 24-3 44v62c0 4 0 7 0 11zM178 265c0 2-1 6-1 12h20v-92c-2 2-3 5-5 8c0 2-1 4-3 8c-1 3-2 5-2 5c0 1 0 1 0 2c0 1 0 1 0 2c-1 0-1 1-1 1c0 0 0 0 0 1c0 0 0 1-1 3c0 1 0 2-1 4c0 1 0 3 0 3c0 1-1 2-1 2c0 0 0 2 0 6c-1 4-1 7-1 11c-1 4-1 7-1 9c0 3-1 6-2 9c0 0 0 2-1 6zM90 109c0 0-1 0-2 0c0-1 0-2-1-2c-1-1-1-1 0-2c0 0 1 0 1-1c0 0 0 0 1 0v1c0 0 1 0 1 0c0 1 0 1 0 1c1 0 1 0 1 0c1 0 1 1 1 1c-1 0-1 1-1 1c0 0 0 1 0 1c0 0 0 0-1 0zM354 191v-36c0-15-1-27-1-36c0-1 0-1-1-2c0-1 0-1 0-1c0 0-1-1-1-1c0 0 0 0 1 0c0-1 0-2 0-2c0-1 0-2 0-3c0-3-1-6-2-9c-1-4-2-6-3-9h-1l29-28h-49c0 0 0 0-1 1c0 0-1 0-1 0c0 0-1 0-1 0c-1-1-1-1-2-1h-5c0 0 0 0-1 1c-1 0-2 0-2 0c0 0-1 0-1 0c-1 0-1 0-1 0c0 0-1 0-1 0c0 0 0 1 0 1c-1 0-1-1-2-1c-1 0-2-1-2-1h-15c-12 0-22 2-31 6c-2 1-5 3-7 4c-1 0-1 1-1 1c0 0 0 1 0 1c-1 0-1 0-1 0c0 0 0 0 0 1c-1 0-1 0-1 0c0 0-1 0-1 0c-1 0-1 1-1 1c-3 2-6 5-9 9c-2 3-4 6-6 11c-1 5-3 9-3 13c-1 8-1 23-1 44v36c0 21 0 36 1 45c0 2 1 5 2 9c2 4 3 7 4 9l-28 27h83c12 0 22-2 31-6c7-3 14-8 20-16c6-8 9-16 10-24c1-9 2-23 2-44zM300 122v96c0 12-1 20-2 23c-1 3-3 5-7 5c-4 0-6-1-7-4c-1-3-1-11-1-23v-87l-1-3c0 0 0-1 0-1l1-2v-4c0-10 0-17 2-19c1-1 1-2 3-2c1-1 2-1 3-1c4 0 6 1 7 4c1 2 2 9 2 18zM328 84c0 0-1 0-2 0c0 0 0-1 0-1c0 0 0 0 1-1c1 0 1 0 1 0c0 1 0 1 0 1c1 0 1 0 1 1c0 0 0 0-1 0zM256 103c-2 0-3-1-4-2c0 0 0 0 1-1c0 0 0 0 1-1c0 0 0 0 1 0c0 0 1 0 1 1h1c0 0 0 0 0 1c1 0 1 0 1 0c0 1 0 1 0 1c-1 0-1 0-1 0c0 1-1 1-1 1zM237 144c0 0 0 1 0 1c0 0 0 1 0 1c-2-1-2-1-2-2c1-1 2-1 2 0zM334 177c0 1 0 1-1 1c-1-1-1-1-1-2c0-1 0-1 0-2c1-2 2-3 3-3c1 0 1 0 1 1h1c0 0 1 1 1 1c0 1 0 1 0 2c-1 0-1 0-1 1c1 0 1 0 0 0c0 0 0 0-1 1c0 0 0 0-1 0c-1 0-1 0-1 0zM513 213c0 0 3 0 8 2v-6c0-2 0-4 0-6l-2 1c-2 0-3 1-4 2c-2 1-3 1-3 2c0 1 0 1 0 1c-1 1 0 1 0 2c0 0 0 0 0 1c0 0 0 0 1 1zM508 209l13-7c0-1 0-2 0-2l-12 7l9-5l-2 1c0 1-1 1-3 2c-1 1-1 1-2 2c0 0-1 1-1 1zM448 250c0 0 1 1 1 1v-68c8 0 13 1 15 3c2 2 3 8 3 16v20v6c1-1 3-2 5-3c1-1 5-3 14-8c8-4 12-7 13-7c1-1 3-2 8-4c4-3 7-4 7-5c1 0 1 0 2 0c0 1 1 1 2 2c0 0 0 1 1 1c0 0 1 0 1 0c0 0 1 0 1-1c0-1 0-3-1-5c0-8-3-15-6-20c-4-6-13-11-25-14c11-2 18-6 22-11c4-4 6-13 6-25c0-11-1-19-3-26c0-1 0-1 0-1c0 0 0 0-1 0c0 0 0-1 0-1c0 0 0-1-1-1c0 0 0-1 0-1c0 0 0 0 0-1c0 0 1 0 1 0c-1-1-1-1-1-1c0 0 0-1 0-1c-1-2-2-4-3-6c0-1 0-1-1-1c0-1 0-1 0-1c0 0 0 0-1 0c0-1 0-1 0-2c-3-2-5-5-9-7c-4-3-7-4-10-5c-9-3-22-4-39-4h-16c-1 0-2 0-3 0c0 0 0 0-1 0c-1 0-1 0-1 0c0 0 0 1 0 1c1 0 1 0 0 0c-1 0-1 0-1 0c0 0 0 0-1 0c-1 0-1 0-1 0c-1-1-1-1-1-1h-1c0 0 0 0-1 0c-1 0-1 0-2 0h-25v22c0 1 0 1 0 2c0 1 0 1 0 2c0 0 0 1 1 1l1 2c-1 0-1 1-1 1c0 1 0 1 0 1c0 1 0 1 0 1c-1 0-1 1-1 3v108l4 3c2 2 6 5 9 7c4 3 6 5 8 6c1 1 8 6 19 14c5 3 10 6 13 8zM403 222l-8-5v32c3 1 5 2 8 3c2 1 5 2 7 3c13 4 20 5 20 5c1 0 1 0 1 0c0 0 1 0 1 0c0 0 1-1 1-1c0 0 1 0 2-1c0 0 1-1 2-1c6-3 9-5 9-6c0 0-5-4-15-10c-1-1-6-4-14-9c-8-5-12-9-14-10zM397 254c-1 0-1 0-2 0v2l-23 21h85c4 0 7 0 9 0l6-6c1 0-2-1-8-3c-12-3-21-5-24-5c-1 0-3 0-5 0c-2 0-3 0-4 0c0 0-2-1-4-1c-2-1-4-1-7-2c-3-1-5-2-7-2c-9-2-14-3-16-4zM475 267c1 0 2-1 3-2l43-41v-8l-3-1c-2 0-5-1-7-2c-3 0-5-1-7-1c-2 0-4 0-4 0c-1 0-2 1-4 1c-2 1-6 3-13 7c-7 4-11 7-11 7c-1 2-2 5-3 7v3c-1 0-1 1-2 1c0 0-1 0-1 0c-1 2-3 4-6 8c-2 3-5 6-7 8l1 1c2 1 3 2 5 3c2 1 4 2 5 3c2 0 3 1 5 2c2 1 3 2 4 3c1 0 1 1 2 1zM447 252c0 0-1 0-1 0c0 0 0 0 0 1c0 0-1 0-1 0c0 0 0 0-1 1c-1 0-1 0-1 1c-1 0-1 0-2 1c-4 2-6 4-6 4c0 0 0 0 2 1c0 0 2 0 4 0c3 1 5 1 7 1c2 1 4 1 5 1c1 0 2 0 3 0c3-1 5-1 5-1c0-1 0-1 0-1c-1 0-1 0-1 0c0-1 0-1 0-1c-1-1-4-2-9-5c0 0-1 1-2 1v-3c0 0-1-1-2-1zM449 104c6 0 9 1 11 1c2 1 4 3 5 5c1 2 1 6 2 11c0 0 0 0 0 1c0 1 0 1 0 1c0 0 1 1 1 1c0 0 0 1 0 1c0 0 0 0 0 1c0 1 0 1 0 1c0 0 0 1 0 1c0 1 0 1 0 1c-1 0-1 0-1 1c0 0 0 1 0 1c0 10 0 16-1 17c-2 3-5 7-9 12c-5 4-7 7-8 7zM467 229c0 2 0 5-1 7c0 1 0 1 0 1c0 0 1-1 2-4c1-2 2-4 2-4c0 0 0-1 0-1c-1 0-1 0-2 0c0 0-1 1-1 1zM495 90c-1 0-1 0-1 0c0 0 0 0 0-1c0 0 0-1 0-1c0 0 1 1 1 1c1 0 1 0 1 1zM432 115c-1 0-1 0-2 0c-1 0-1 0-1 0c-1-1-1-1-1-1c0-1 0-1 0-1c0 0 0-1 0-1c0 0 0-1 0-1c0 0 1 0 1 0c0 0 1 0 1 0c0 0 0 0 1 0c0 0 0 1 0 1c1 0 1 1 1 1c0 1 0 1 0 1c0 0 0 0 0 1zM511 212v-2c-1 0-1 0-1 0c0 0-1 0-1 0c0 0 0 0 0 1c0 0 0 0 1 1zM413 182c-1-1-1-1-1-2c0-1 0-1 1-2c0 0 1 0 1 0c1-1 2-1 2-1c1 0 2 0 2 0c0 0 1-1 2-1c0 1 0 2-1 2c0 1 0 1 0 1c0 1 0 1 0 1c-2 2-2 2-3 2c-2 1-3 0-3 0zM547 183c-1 0-2-3-5-7v86l8-6c5-4 8-9 9-14c0-2 1-3 1-5c1-2 1-4 1-5c1-1 1-2 1-2c0 0-1-3-4-8c-2-5-3-8-4-10c0-2-2-7-4-15c-1-8-3-13-3-14zM546 268c-1-1-2-1-4-2v11h22l-2-1c-1 0-2-1-3-2c-2-1-3-2-4-2c-3-2-6-3-9-4zM565 272c0 1 2 3 5 5h59v-42h-33v-127l-1-2c0-1 0-1 0-1c0-1 0-1 0-1l1-1v-1c0-1 0-1 0-1v-1c0 0 0 0 0-1v-1v-4l27-25h-81v83v1c0 1 0 2 1 3c0 1 0 1 0 2c0 0 0 1 0 1c0 1 0 1 0 1c0 0 0 1-1 1c0 0 0 1 0 1c1 0 2 6 6 16l5 21c1 6 3 11 5 17c1 1 2 3 3 6c1 3 2 5 3 7c1 2 1 3 1 3c0 1 0 4-1 10c-1 3-1 7-2 12v2c0 1 0 2 0 4c0 2 0 3 0 4c1 4 2 7 3 8zM714 202c-1 0-1 0-1 0c-1 0-1 0-1 0c-6 1-10 2-10 2c-1 0-1 1-1 1c-1 0-2 1-2 1c-1 0-1 0-1 1c-1 1-2 3-3 4c0 0-2 1-5 1l-12 1c-1 0-7 2-18 6v40l-19 18h73zM660 216c2-2 6-3 9-3c1-1 3-1 4-2c2 0 3-1 5-1c1 0 5-1 9-3c5-2 7-3 8-3c2 0 8-2 19-6v-129h-6h-1c0 0-1 1-1 1c0 0 0 0-1 1c-1 0-1-1-1-1c-1 0-1 0-1 0c-1 0-1 0-1 0c-1 0-1 0-1 0c-1 0-1 0-1-1h-3h-37v8v2c0 0 0 0 0 1c0 1 0 1 0 1v1c0 0 0 1 0 1v1zM691 121c-1 0-1 0-2 0c0-1-1-2 0-3c0 0 0-1 1-1c0 0 0 0 1-1c0 0 1 0 2 0c0-1 0-1 1-1c0 0 1-1 2-1c0 1 0 1 1 1c2 0 2 1 1 2c0 0 0 0-1 1c-1 1-1 2-2 3c0 0-1 0-2 1c-1 0-1-1-2-1zM671 170c-1-1-1-1-1-1c0-1 1-1 1-1h1v1zM864 158c1-1 2-2 2-2v-62l27-25h-72v6c0 1 0 1 1 2c0 0 1 0 1 1c0 0-1 0-1 0c0 1 0 1 0 1c0 1 0 1 0 1c0 0 1 0 1 0v1c0 0 0 0-1 0c0 0 0 0 0 1c0 0-1 1-1 1v79l-30-93h-26h-2c0 0 0 0-1 0h-1c0 1 0 1-1 1c0 0-1 0-1 0c0 0-1 0-1 0l-3-1h-1c-1 0-1 0-2 0h-2h-5v140h1c1 0 2 0 2 0c2 1 5 2 11 4c1 1 2 1 4 2c1 0 3 0 4 1c2 1 5 2 10 3c4 2 6 3 7 3c0 0 0 0 1 0c1 0 3 1 6 2v-42l11 38l2-3c2-1 4-3 6-5c2-2 4-4 5-5c0-1 2-2 4-4c3-2 5-4 5-4c1-1 2-3 4-5c2-2 3-4 4-5c0 0 0 0 1-1c1 0 1 0 1 0c1 0 2-1 4-3c1-1 3-3 5-4c2-3 5-5 8-9c3-3 4-5 5-6c2-2 5-5 8-8zM757 216c-3-1-7-2-12-4v65h46v-50l-2-1c-1 0-2-1-3-1c-2 0-3-1-3-1c-1 0-4-1-8-2c-5-2-7-3-8-3c-4-1-7-2-10-3zM811 234c-2 0-4-1-5-1l13 44h47v-19c-3-1-6-2-9-4c-1-1-2-1-4-2c-2-1-4-2-5-2c0 0-1-1-3-2c-1-1-3-2-4-2c0-1-1-1-2-2c-1-1-2-2-3-2c-2-1-6-2-13-4c-7-2-11-3-12-4zM858 169l8-4v-4c0 0 0 1-1 1c0 0-1 1-1 1c-1 1-2 2-4 4c-1 1-2 2-2 2zM866 168l-12 7l-3 5c-1 0-2 1-3 3c-1 2-2 3-2 4c0 0-2 0-5 2c-4 1-6 2-7 3c-2 2-5 6-10 11c-6 5-9 9-11 10c-1 1-2 3-4 4c-1 1-3 3-4 4c-1 1-2 2-2 3l1 4l27 9c2 1 4 1 6 2c2 0 4 1 5 1c1 0 2 1 2 1c2 0 3 1 4 1c0 0 2 1 5 2c4 1 6 2 7 2c1 1 3 1 6 2zM994 273c-2 1-4 3-5 4h10l1-1c1-1 2-2 3-3c1-1 2-2 2-3c2-2 3-4 4-6c0-1 0-2 1-3c1-1 1-1 1-2c0 0 0 0 0-1v-1l-2 2c-1 1-2 2-4 4c-1 1-2 2-3 2c-2 3-5 5-8 8zM1005 274c-1 1-2 2-3 3h32v-44l-11 12c-1 0-2 2-3 3c-1 1-2 2-3 3c-1 1-1 1-1 2c-1 1-1 2-1 3l-3 6c-1 0-1 1-2 2c0 1 0 2 0 3c-1 1-1 2-2 3c-1 1-1 2-2 2c0 1-1 2-1 2zM1032 227c1-1 1-2 2-2v-41l20-18l-20-16v-26l-1-1v-1c0-1 0-1 0-1v-1c0 0 0 0 0-1c0 0 0-1 0-1l1-1v-48h-23h-1c0 0-1 0-1 0c-1 0-1 0-1 0c-1 0-1 0-1 0h-2h-25v81h-17v-59v-1c0 0 0-1 0-1c0 0 0-1 0-1v-2v-17h-28h-1l-1 1c0 0-1 0-1 0c-1 0-1 0-1 0h-2l-1-1c0 0 0 0-1 0h-2h-16v81l-19 16l19 18v93h54v-95h17v95h6c3-3 7-6 10-10c1 0 2-1 3-2c1-1 2-2 2-2c1 0 1-1 2-2c0 0 1 0 1-1c0 0 1 0 1-1c0 0 1-1 2-3c2-1 3-2 4-3c2-1 3-3 4-3c1-1 2-4 5-7l3-3c1-3 3-5 5-8c2-3 3-4 4-5zM945 163c-2 1-2 2-3 2c0 0-1-1-1-1c-1 0-1 0-1-1c-1 0-1 0-1 0c-2-1-2-2 0-3c0 0 1 0 1 0c0-1 0-1 0-1c0 0 0 0 1 0c0 0 0 1 0 1c0 0 1 0 1 0c0 0 1 0 1 0c0 0 1 1 2 1c0 0 0 1 0 1c0 0 0 1 0 1zM1010 109l-1 1c0 0-1 0-1-1c-1 0-1 0-1 0c-1-1-1-1 0-2c1 0 1 0 1 1c1 0 1 0 1 0c1 0 1 1 1 1c1 0 1 0 0 0zM925 94c0 1-1 1-1 2c-1 0-2-1-2-2c0 0 0-1 0-1c0 0 1 0 2 0c0 1 1 1 1 1zM1150 187l40-35l-4-30l-1-3c0 0 0 0-1 0c0-1 0-2 1-2c0-1 0-1 0-1c0-1 0-1 0-1c0-1 0-1 0-2c-1 0-1-1-1-1l-6-43h-49c-2 1-3 1-5 1c0 0-1 0-1 0c-1 0-1 0-2 0l-1 1c0 0 0 0-1 0l-4-2c-1 0-1 0-2 0h-13l-14 98l-28 12l25 18l-7 52l21-15c4-2 8-6 13-11c5-6 9-9 11-12c3-2 4-4 6-5l13-90zM1105 245c0 0-2-1-4-2c-2-1-4-1-5 0c-1 0-3 1-4 2c-1 1-3 2-4 4c-2 2-3 3-4 4c-4 3-7 6-10 10l-2 14h45l3-21l-3-2c-3-2-5-4-7-5c-3-2-4-3-5-4zM1113 246l7 7l6-41l-18 20l-2 2c0 0 0 1 0 1c0 1 0 2 0 2c1 1 1 1 1 2c0 1 0 1 1 2zM1189 277v-2l1-1c0 0 0-1 0-1v-12c0-1 0-1 1-2l3-5c0 0 1 0 1 0l5-20l2-4l-5-34l23-17l-27-12l-2-10c-2 1-3 2-4 4c-1 0-2 1-3 3c-1 2-2 4-3 4c0 0-1 1-2 1c-2 1-4 2-6 3c-3 1-4 3-5 4c-3 2-8 8-17 16l12 85zM1203 237l-3 9l-7 31h16zM1360 158c1-1 2-2 2-2v-62l27-25h-72v6c0 1 0 1 0 2c1 0 1 0 1 0c0 0 0 0 0 1c0 1 0 1 0 1c0 1 0 1 0 1l1 1c-1 0-1 0-1 0c0 0 0 0 0 1c-1 0-1 1-1 1v79l-31-93h-26h-1c-1 0-1 0-1 0h-1c0 1-1 1-1 1c0 0-1 0-1 0c-1 0-1 0-1 0l-3-1h-1c-1 0-1 0-2 0h-2h-5v140c0 0 1 0 1 0c1 0 1 0 2 0c1 1 5 2 11 4c1 1 2 1 4 2c1 0 2 0 4 1c2 1 5 2 9 3c5 2 7 3 8 3c1 0 1 0 1 0c1 0 2 1 5 2v-42l12 38l2-3c1-1 3-3 5-5c3-2 4-4 6-5c0-1 2-2 4-4c3-2 4-4 5-4c1-1 2-3 4-5c1-2 2-4 3-5c1 0 1 0 2-1c0 0 1 0 1 0c0 0 1-1 3-3c2-1 4-3 5-4c3-3 5-5 8-9c3-3 5-5 6-6c2-2 5-5 8-8zM1252 216c-2-1-6-2-11-4v65h45v-50l-1-1c-1 0-2-1-4-1c-1 0-2-1-3-1c0 0-3-1-7-2c-5-2-8-3-9-3c-3-1-6-2-10-3zM1307 234c-2 0-4-1-6-1l14 44h47v-19c-3-1-6-2-9-4c-1-1-2-1-5-2c-2-1-3-2-4-2c-1 0-2-1-3-2c-2-1-3-2-4-2c0-1-1-1-2-2c-2-1-3-2-4-2c-1-1-5-2-12-4c-7-2-11-3-12-4zM1353 169l9-4v-4c0 0-1 1-1 1c0 0-1 1-1 1c-1 1-2 2-4 4c-2 1-2 2-3 2zM1362 168l-12 7l-4 5c0 0-1 1-2 3c-1 2-2 3-3 4c0 0-1 0-5 2c-3 1-5 2-6 3c-2 2-5 6-11 11c-5 5-8 9-10 10c-1 1-3 3-4 4c-2 1-3 3-4 4c-2 1-2 2-2 3l1 4l27 9c2 1 4 1 6 2c2 0 3 1 4 1c2 0 2 1 2 1c2 0 4 1 4 1c1 0 3 1 6 2c3 1 6 2 7 2c1 1 3 1 6 2z"/>
+<path d="M479 375h11v-16h-4l-2 1h-1l-2 1v1v3v1l-1 3v1l-1 2zM461 371h2l3 1l2 1l2 1h2l1 1h3v-1l1-1l1-2v-2l1-2v-1l1-1l1-2v-2l-1-1l-1-1h-19v11zM466 374h-1l-1-1h-2l-2-1v3h8zM509 362l-4-4l5 17v33h6l5-4v-4c0-1 0-1 0-1c1-1 1-1 1-1c0-1 0-1 0-1c0-1 0-1 0-1c0 0 0 0 0-1c0 0 0-1 0-2c0 0-1 0-1-1c0 0 0-1 0-2c0-1 0-1 0-2c0 0 0 0 0-1l-1-2c-1-1-1-3-2-5c0-1-1-2-1-3c0 0 0 0 0-1c-1 0-1-1-1-1c0-1-1-1-1-1c0 0 0-1 0-2c0-1-1-1-1-1c-1-2-2-3-3-5c0-1-1-2-2-4zM522 400v3l4-4l-4-8c0 0 0 0 0 1c0 0 0 1 0 1c1 1 1 2 1 2v3c0 0 0 1 0 1c-1 0-1 1-1 1zM525 393c1 2 1 3 2 5l5-5v-18l17-58h-14c0 0-1 0-1 0c0 0 0 0-1 0c0 0-1 0-1 0h-1h-4c0 4-1 8-2 12c0 0 0 1 0 1c-2 9-3 16-4 23c-1-7-3-19-6-36h-22l1 3h1c0 0 0 0 0 1c0 0 0 1 0 1v1l8 29l2 2c1 1 2 2 3 4c1 1 2 2 2 3c1 0 1 1 2 2c1 1 1 1 1 2c0 0 1 1 1 2c0 1 1 2 2 3c0 2 1 3 1 4c0 1 2 4 4 10c3 6 4 9 4 9zM511 330c-1 0-1 0-1 0c0 1 0 1 0 1c0 0 0 0-1 0c0 0 0 0-1 0c0-1 0-1 0-1c0-1 1-1 1-1c0 0 1 0 1 0c0 0 1 0 1 1zM543 323v-1c0 0 0 0 0 1zM532 347c0 0 0 0-1 0c0-1 0-1 1-1c0 0 1 0 1 0c0 1 0 1 0 1c1 0 1 0 1 0c-1 0-1 0-1 1c-1-1-1-1-1-1zM581 375c0 0-1 0-1 0c-3 1-4 1-5 1c0 1-1 1-1 1c-1 1-1 1-1 2c-1 0-1 0-3 1h-5c-1 0-3 1-8 2v18l-8 8h32zM557 381c1 0 2-1 4-1c1 0 1 0 2-1c1 0 1 0 2 0c1 0 2-1 4-2c2 0 3-1 3-1c1 0 4-1 9-3v-56h-3c0 0-1 0-1 0c0 0-1 0-1 0c0 0 0 0-1 0c0 0 0 0-1 0h-17v3v1c0 1 0 1 0 1v1zM571 340c-1 0-1 0-1-1c0 0 0 0 0-1c0 0 0 0 1 0c0-1 0-1 0-1c1 0 1 0 1 0c0 0 0 0 1 0c1 0 1 0 1 1c0 0 0 0-1 0c0 1 0 1 0 1c-1 1-1 1-1 1c-1 0-1 0-1 0zM562 361c0-1 0-1 0-1l1 1zM637 391c0 0-1 1-2 1c0 1-1 1-2 2c-1 1-2 1-2 2c-1 0-2 1-3 2l3 10h24l-7-23c0 0-1 1-2 1c0 1-2 1-4 2c-3 2-4 2-5 3zM611 408h10v-5c-1 0-1 1-2 1c0 0 0 1-1 1c0 0 0 0-1 0c0 0-1 0-1 1c-2 0-3 1-5 2zM640 387c0-1 0-1 0-1c0 0 0 0 0-1c0-1-1-1-2-2c-1-1-1-1-1-1c-1 0-1-1-1-1c-1 0-2 0-2-1c-1 0-2 0-2-1c-3-1-6-2-9-4l5 21l2-1c1-1 2-1 3-2c2-1 3-2 3-3c1 0 2-1 2-1c1-1 1-1 2-1c0-1 0-1 0-1zM612 371c0 0-1 0-3-1c-1 0-3-1-4-2c0 0 0 0-1 0c0-1-1-1-2-2c-1 0-1 0-2-1c-1 0-2 0-3-1v35l-10 9h22c0 0 1 0 1 0c1-1 2-1 3-2c2-2 4-3 5-3c1-1 2-2 3-3v-25l-3-2c0 0 0 0-1 0c0-1-1-1-1-1c-1 0-1 0-2-1c0 0-1 0-2 0zM630 378c1 0 2 1 5 2c2 1 3 2 5 2c1 1 2 1 2 1c1 0 1 0 1 0c0 0 1 0 1 0c0 0 1 0 1 0c0 0 1-1 1-1c1 0 1 0 1-1l-7-23l11-32l10-9h-4c-1 0-1 0-2 0c0 0 0 0-1 0c1 0 1 0 1 0h-1c-1 0-1 0-1 0c0 0 0 0-1 0h-20l-1 3c0 0 0 1 0 1c0 0 0 1 0 1c-1 0-1 0-1 0c0 1 0 1 0 1l-9 29v-35h-11h-1c0 0-1 0-1 0h-1h-10v44l3 1c1 1 1 1 2 1c1 1 1 1 2 2c1 0 2 1 4 2c2 1 3 1 4 2c0 0 0 0 1 0c0 1 1 1 1 1c0 0 0 0 1 0c0 1 0 1 1 1l5 2v-4l1 5l4 2c1 0 3 1 4 2zM627 350h2c0 0 0 0 1 1c0 1 0 1 0 1c-1 0-1 0-1 0c-1 0-1 0-1 0c-1-1-1-1-1-2zM605 335c0 0-1 0-1 1c0 0 0-1 0-1c0 0 0-1 0-1h1c0 0 0 1 0 1zM701 369l18-16l-2-13v-1c0 0 0 0-1 0c0-1 0-1 1-1c0 0 0-1 0-1c0 0 0-1 0-1c0 0 0 0-1 0l-2-19h-22c-1 0-1 0-2 0c0 0 0 0-1 0h-1c0 1 0 1 0 1c0 0 0 0 0-1h-2c0 0-1 0-1 0h-6l-6 43l-12 5l11 8l-3 23l9-7c2-1 4-3 6-5c2-2 4-4 5-5c1-1 2-1 2-2l6-40zM682 394c0 0-1 0-2-1c-1 0-2 0-2 0c-1 0-1 1-2 1c-1 1-1 1-2 2c-1 1-1 1-2 1c-1 2-3 3-4 5l-1 6h20l1-9l-1-1c-1-1-2-2-3-2c-1-1-2-2-2-2zM685 394l3 4l3-19l-8 9l-1 1c0 0 0 1 0 1c0 0 0 0 0 1c0 0 0 0 0 1c0 0 1 0 1 0zM718 408l1-1c0 0 0 0 0-1v-5c0 0 0 0 0-1l2-2l2-9l1-2l-2-14l10-8l-12-5l-1-5c0 1-1 1-1 2c-1 0-1 1-2 2c0 0-1 1-1 1c0 0 0 1-1 1c-1 0-2 1-3 1c-1 1-1 1-2 2c-1 1-3 3-7 7l5 37zM725 390l-2 5l-3 13h7zM790 356c0-1 0-1 1-1v-27l11-11h-31v2c0 1 0 1 0 1c0 0 0 0 0 1c0 0 0 0 0 1c0 1 0 1 0 1v35l-14-41h-11h-1h-1c0 0-1 0-1 0h-1h-1c0 0 0 0-1 0h-1h-2v61c0 0 1 0 1 0c0 0 0 0 1 0c0 1 2 1 4 2c1 0 1 1 2 1c1 0 1 0 2 0c1 1 2 1 4 2c2 1 3 1 3 1c0 0 1 0 1 0c0 0 1 0 2 1v-18l5 16l1-1c1-1 2-1 3-2c1-1 1-2 2-3c0 0 1 0 2-1c1-1 2-2 2-2c0-1 1-1 2-2c0-1 1-2 1-2c0-1 1-1 1-1c1 0 1-1 2-1c1-1 1-2 2-2c1-1 2-2 4-4c1-1 2-2 2-3c1-1 2-2 4-3zM742 381c-1 0-2-1-5-1v28h20v-22c-1 0-1-1-2-1c-1 0-1 0-1 0c-1 0-2-1-4-1c-2-1-3-1-3-1c-2-1-3-1-5-2zM766 389c-1 0-1 0-2 0l6 19h21v-8c-2-1-3-1-4-2c-1 0-2-1-2-1c-1 0-2-1-3-1c0 0 0 0-1-1c0 0-1 0-2-1c0 0 0 0-1 0c0-1-1-1-1-1c-1-1-2-1-5-2c-4-1-5-1-6-2zM787 361l4-2v-2h-1c0 0 0 0 0 1c0 0 0 0-1 0c0 0 0 1-1 2c-1 0-1 1-1 1zM791 360l-6 3l-1 2c-1 1-1 1-1 2c-1 1-1 1-2 1c0 0 0 1-2 1c-1 1-2 1-3 2c0 1-2 2-4 5c-3 2-4 3-5 4c0 1-1 1-2 2c0 0-1 1-1 1c-1 1-1 2-1 2v2l12 4c1 0 2 0 3 0c1 1 1 1 2 1c0 0 1 0 1 0c0 0 1 1 1 1c1 0 1 0 3 1c1 0 2 1 3 1c0 0 1 0 3 0zM826 375h10v-16h-4l-2 1h-1l-1 1v1l-1 3v1v3l-1 1v2zM808 371h1l4 1l1 1l3 1h2l1 1h2l1-1v-1l1-2l1-2l1-2v-1v-1l1-2v-2v-1l-1-1h-20v11zM812 374h-1l-1-1h-1l-3-1v3h8z"/>
+</g>
+<path id="titleWords" d="M103 212c-1 1-2 2-4 3c-2 2-3 3-6 5c-2 1-3 2-4 3c-2 1-4 3-6 4l6 23h53l-15-50c-2 1-4 2-5 3c-1 0-3 2-9 4c-6 3-9 5-10 5zM46 250h22v-12c-1 1-3 3-4 4c-1 0-1 0-2 0c0 0-1 1-2 1c-1 0-2 1-3 1c-3 2-7 4-11 6zM109 203c0 0 0-1 0-1c0-1 0-1 0-1c0-1 0-1 0-1c0-1-1-3-3-4c0 0-1-1-2-1c-1-1-2-2-2-2c-1 0-1-1-3-1c-1-1-2-2-3-3c-2 0-3-1-5-2c-6-3-13-5-19-8l11 45l3-2c3-2 6-4 9-6c3-2 5-4 7-5c1-1 2-2 3-3c2-1 3-2 3-2c1-1 1-2 1-3zM50 170c-2 0-4-1-7-2c-3-1-6-2-9-4c0 0-1-1-2-1c-1-1-3-2-5-3c-1-1-3-2-4-3c-2-1-4-1-6-2v75l-21 20h46c1-1 2-1 3-1c2-2 4-3 6-4c5-4 9-6 10-7c3-2 5-3 7-5v-55l-6-4c0 0-1 0-2-1c-1 0-2-1-3-1c-1-1-2-1-3-1c-2-1-3-1-4-1zM88 184c1 1 5 2 9 4c5 3 9 4 11 5c3 2 5 2 6 2c1 0 1 1 2 1c0 0 1 0 1 0c1 0 1 0 1 0c1 0 1 0 2-1c1 0 2-1 3-1c0-1 1-2 2-2l-15-51l22-67l22-22h-9c-1 0-2 1-3 1c0 0 0 0-1 0c0 0 0 0-1 0c0 0 1 1 1 1h-2c0 0 0 0-1 0c0 0 0-1 0-1c-1 0-1 0-1 0c0 1 0 1 0 1c0 0-1-1-1-1c-1-1-1-1-1-1h-44l-2 7v1c0 1 0 1 0 2c0 0 0 1 0 1c-1 0-1 0-1 1c0 0 0 0 0 1c-1 1-1 1-1 1l-19 63v-77h-23l-1 1h-1c0 0-1 1-1 1c-1 0-1 0-2-1h-1l-1-1h-21v95l7 4c1 0 2 1 3 2c1 1 2 2 4 3c1 1 1 1 1 1c1 1 3 2 7 4c4 1 7 3 9 4c1 0 2 1 3 1c0 1 1 1 2 2c0 0 1 0 1 0c1 1 2 1 3 1l12 5l-1-9l3 11l9 4c2 1 5 2 8 4zM82 123l3 2h1c0 0 0 0 1 1c0 1 0 1 0 2c0 1 0 1 0 1c0 0 0 0-1 0c0 0-1 0-2 0c0-1-1-1-1-1c-1-1-1-2-1-3c0-1 0-1 0-2zM33 92c0 1-1 1-1 1c0 0-1 0-1-1c0 0 0-1 1-1h1c0 0 1 0 1 1c0 0-1 0-1 0zM262 211c3 0 5 1 7 1v-13c-1 0-3 0-4 0c-1 0-3 0-4 1c-1 0-2 0-3 0c-1 0-2 1-3 1c-2 0-3 1-3 1c-1 0-2 0-3 0c-1 1-2 1-2 1c-1 0-1 0-2 1c-1 0-1 0-2 0c0 0 0 0-1 0c0 0 1 1 1 1c1 0 1 0 1 0c0 0 0 1 0 1c0 0 1 0 1 0c1 1 1 1 3 1c0 0 1 1 3 1c1 1 2 1 3 1c0 0 2 0 4 1c2 1 3 1 4 1zM266 196c1-1 2-1 3-1v-26c0-26-1-44-3-53c-1-8-7-15-15-21c-8-6-21-9-38-9c-3 0-6 0-10 0c-4 1-7 1-9 2c-1 0-2 1-2 1c0 0 0 0 0 1c0 0-1 0-1 0c0 0-1 0-1 1c0 0 0 0-1 0c0 0 0 1 0 1c0 0 0 0-1 0c0 0-1 0-1-1c0 0 0 1-1 1c0 0-1 0-1 0c-2 0-3 0-4 1c0 0-1 0-1 1c-9 5-15 11-18 18c-3 6-4 16-4 29v10h11c1 0 1 0 2-1c0 0 1 0 1 0c0 0 1-1 1-1c0 1 1 1 1 1c0 1 1 1 1 1h29v-17c0-9 0-14 1-16c1-3 3-4 6-4c1 0 1 0 1 0c1 0 2 1 3 2c1 0 2 1 3 2c1 3 2 8 2 17c0 7-1 11-2 13c-1 2-10 7-26 13c-15 6-25 11-28 15c-4 5-6 13-6 25v13c0 0 0 1 0 1c0 3 0 6 0 9c0 0 3 0 9-1c1-1 2-1 4-1c2 0 3 0 4 0c7-1 16-5 29-10c0-1 0-4 0-7c0-7 1-13 2-17c1-4 6-9 14-14v33c0 0 1 0 5-1c4-1 9-2 15-4c3-1 7-2 11-3c4-1 7-2 10-2c3-1 5-1 5-1zM220 210c-1 6-1 10-2 12c-1 2-3 3-6 3c-3 0-5-2-6-4c-1-1-1-3-2-7l-4 2c-3 1-6 2-10 4c-4 2-8 3-11 4c-6 2-11 3-14 5c-4 1-6 2-6 2c2 7 5 12 10 15c3 2 6 4 11 5c4 2 8 2 12 2c7 0 13-1 17-4c5-3 9-7 12-13v14h12l36-35v-1l-14-3c-8-2-13-3-15-3c-1 0-1 0-1 0c-1 0-1 0-2 0c0-1-1-1-2 0c-4 0-9 1-15 2zM187 176c1 0 1 1 0 3c-1 0-2 0-3 0c-1 0-2 0-1-1c0-2 1-2 1-3c1 0 1 0 2 0c0 0 1 0 1 1zM191 134c0 2-1 2-3 2c-1-1-1-1-1-2c0 0 0-1 1-2c1 0 1 0 2 0c0 0 0 0 1 0c0 0 0 0 0 1c0 0 0 0 0 1zM240 104c-1 1-1 1-1 1c0 1 0 1-1 1c0 0-1 0-2 1c-1 0-1 0-2-1c-1 0-1 0-1-1c-1 0-1 0-1-1c2-2 3-4 4-4c1 0 2 1 3 1c1 1 1 2 1 3zM262 149c0 1 0 1 0 1h-1h-1c0-1-1-1-1-2c0 0 0-1 1-2c1 0 1-1 1-1c0 0 1 0 1 1c0 1 1 1 1 2c0 0 0 0 0 1c0 0 0 0-1 0zM326 252c-8 0-13 0-18 0l-31 30h55c14 0 25-1 34-4c8-3 15-8 20-13c5-6 8-11 9-17c1-5 1-16 1-34v-109l22-21h-41c0 0-1 0-1 1h-1h-1c0 0 0 0 0 1c-1 0-1 0-1-1c-1 0-1 0-1 0c0 0-1 0-2 0c0 0-1 0-1 0l-1-1h-20l-4 13c-1-2-3-4-6-7c-3-2-5-4-8-5c-2-1-5-2-8-3c-3 0-6-1-9-1c0 0-1 0-1 0c-3 0-7 1-10 2c-1 0-1 0-1 0c-1 0-1 1-1 1c0 1 0 1 0 1c0 2-1 2-1 2c-1 0-2 0-3 0c0 0-1 0-1 0c-1 0-1 0-1 0c-2 0-3 0-3 1c-2 1-3 2-5 4c-5 7-8 18-8 34v62c0 11 1 20 3 26c1 2 3 5 5 8c2 3 5 5 7 6c6 4 14 6 23 6c2 0 5 0 8-1c3-1 5-1 7-2c3-1 5-2 8-4c2-2 5-4 6-5v13c0 2 0 4 0 5c0 2-1 4-2 5c0 2-2 3-3 4c-1 1-3 2-6 2c-2 1-5 1-8 1zM345 133v1c-1 1-1 1-1 1v46c0 10 0 16-1 19c-1 3-3 4-7 4c-3 0-5-1-6-4c0-2-1-7-1-14v-57c0-7 1-12 2-14c1-3 3-4 6-4c3 0 5 1 6 3c1 2 1 4 1 8c0 1 0 1 0 1c0 2 0 3 1 5c0 0 0 0 0 1c0 0 0 1 0 1c0 0 0 1 1 1c0 1 0 1 0 1c0 0 0 1 0 1c-1 0-1 0-1 0zM366 96c0 0 0 0 0 1c0 0-1 0-1 0c0 0 0 1-1 1l-1-1c0 0 0 0 0-1c-1 0 0 0 0-1c1 0 2 0 3 0c0 0 1 0 0 1zM304 131c-1 0-1 0-2 0c0 0 0 0-1 0c0 0 0 0-1 0c-1-1-1-2-1-2c0-1 1-2 3-3c1 0 1-1 2-1c1-1 1-1 1-1c0 0 1 0 1 1c0 1 0 1 0 2c0 0 0 0 0 1c0 0-1 0-1 0c0 1 0 1 0 1c-1 1-1 1-1 1c0 0 0 1 0 1zM288 190h-1c0 0-1-1-1-1c0 0 1-1 1-1c0-1 0-1 0-2c0 0 1 0 1 0c0 0 1 0 1 0c1 0 2 0 2 1c1 1 1 1 0 2c0 0-1 0-1 1c0 0 0 0-1 0c0 0 0 0-1 0zM380 224c-1 0-1 1-2 1c0 0-1 0-1 0c-1 0-1-1-1-2c0 0 0-1 0-1c0-1 0-1 1-1c1-1 1-1 2-1c1 0 1 0 1 1c0 0 0 0 0 1c0 0 0 1 0 1c0 1 0 1 0 1zM351 40c-1 11-6 17-14 17c-8 0-13-6-14-17h-21c1 11 4 20 10 27c6 7 14 10 25 10c10 0 19-3 25-10c6-7 9-16 9-27zM479 88h-50v162h50zM517 190c0 0 0-1-1-1c0-1-1-1-1-2c-1-1-2-1-2-1c0 0 0-1 0-2c0-1 0-2-1-3c0-1 0-2-1-2c0-1-1-2-1-2c0-1-1-1-1-1c0-2-2-5-4-9c-2-3-4-6-5-8v53c0 16 0 27 1 31c1 2 2 4 3 6c1 3 3 4 4 6c2 1 4 2 6 4c3 1 5 2 7 2c5 1 13 2 24 2h3l-2-7c-3-6-8-17-14-31c0-1-1-2-1-3c0-1 0-1-1-2c0 0 0 0 0-1c0 0 0 0 0-1c0 0-1 0-1 0c0 0 0-1 0-1c0 0 0-1 0-1c0 0-1 0-1-1c0 0 0-1-1-1c0-1-2-5-4-10c-2-6-4-11-6-14zM552 262c1 0 1 0 1 1h2l27-27h-17c-1 0-2 0-3 0c-2 0-3 0-3 0c-1 0-2 0-3 0c-1 0-1 0-2 0c0 0-1-1-1-1c-1 0-1-1-1-1c-1-1-1-1-1-2c0-1 0-2-1-3l-1-1c-1-1-3-2-4-3c-2-1-3-2-4-2c-1-1-1-1-2-1c-3-2-5-3-5-2c0 1 0 1 0 2c0 0 0 0 0 1c1 2 2 8 6 15c1 2 2 5 3 7c2 3 3 5 3 5c1 2 2 4 2 6c1 2 2 4 3 6c0 0 1 0 1 0zM516 185c1 1 1 1 2 1c0 0 1 0 1 0c1 2 2 5 4 10c1 4 3 7 4 10c1 3 2 5 3 6c1 2 2 3 4 5c1 0 2 1 4 2c2 1 3 1 4 2c2 2 5 4 8 6c0-2 0-6 0-11v-88h14v-26h-14v-32h-21l-8 8h-1v1c0 0 0 1 0 1c-1 0-1 0-1 1c0 0 0 0 0 1c-1 0-1 0-1 1c0 0 0 1 0 1h-1c0 0-1 0-1 0c0 0-1 0-1 0c0 0 0 0-1 1c0 0-1 0-1 0l-13 13v4h-11v26h11v21l1 2c0 1 1 3 2 5c1 3 2 5 3 7c0 1 1 3 3 6c1 3 3 6 4 8c1 3 2 5 2 5c0 0 0 1 0 1c0 0 0 1 0 1c0 0 1 1 1 1zM662 150l-9-9l11 37v72h13l10-10l1-9c0 0 0-1 0-2c1 0 1-1 1-2c0 0 0-1 0-2c0 0 0-1 0-2c0 0 0 0 0-1c0-1 0-2 0-4v-1c0 0 0-1-1-1c0-1 0-1 0-1c0-1 0-2 0-4c0-2 0-3 0-4c-1-1-1-2-1-2l-2-5c-1-3-2-6-4-10c-1-4-2-6-2-7c0-1-1-1-1-2c0-1-1-2-2-3c0-1 0-2 0-2c-1 0-1-1-2-3c0-2-1-4-1-4c-2-3-4-6-6-9c-1-3-3-6-5-10zM689 233v5l8-7l-7-19c0 1 0 2 0 2c0 1 0 3 1 4c0 1 0 3 1 4l-1 6c0 0 0 1 0 2c0 1-1 2-2 3zM696 218c2 3 3 6 5 10l10-11v-39l38-126h-31c-1 0-2 0-3 1c0 0 0 1 0 1c0 0 0 0-1 0l-1-1c0 0-1 0-2 0l-2-1h-8c-2 9-3 18-5 26c0 0 0 0 0 1c0 0 1 0 1 0c0 0 0 0-1 1c0 1 1 1 1 1c-1 0-1 0-1 1c-1 0-1 0-1 0c-3 18-6 34-8 48c-1-13-5-39-12-78h-48l2 7l2 1c0 1 0 1 0 1c0 1 0 1 0 1c0 1 1 1 1 2l-1 1l1 2l18 62l3 4c2 2 5 5 7 8c3 3 4 5 5 6c0 2 1 3 3 5c2 2 3 3 3 4c0 1 1 2 1 4c1 2 2 5 4 8c1 3 2 5 3 7c1 3 4 10 9 23c5 12 8 19 8 20zM665 80c0 1-1 2-1 2c0 1-1 1-1 1c0-1 0-1-1-1c0 0 0 1 0 1c0 0-1 0-1 0c-1 0-1 0-2 0c0-1 1-2 1-2c0-1 1-2 2-2c0 0 1 0 2 0c0 1 1 1 1 1zM735 65h-1c0 0 0-1 0-1h1c0 0 0 0 1 0c0 1-1 1-1 1zM712 118c-1 0-2 0-2-1c0-1 0-1 1-1c1 0 1 0 2 0c0 1 0 1 0 1c0 0 1 0 1 0c1 1 1 1 1 1c-1 1-1 1-2 1c0 0-1 0-1 0c0 0 0-1 0-1zM858 211c3 0 6 1 7 1v-13c-1 0-2 0-3 0c-2 0-3 0-5 1c-1 0-1 0-2 0c-1 0-3 1-4 1c-1 0-2 1-3 1c0 0-1 0-2 0c-1 1-2 1-3 1c0 0-1 0-2 1c0 0-1 0-1 0c-1 0-1 0-1 0c0 0 0 1 1 1c0 0 0 1 0 1c0 0 1 0 1 0c0 0 0 0 1 0c0 1 1 1 2 1c1 0 2 1 3 1c1 1 2 1 3 1c1 0 2 0 4 1c2 1 4 1 4 1zM862 196c2-1 3-1 3-1v-26c0-26-1-44-2-53c-2-8-7-15-16-21c-8-6-21-9-37-9c0 0-1 0-1 0c-3 0-6 0-10 0c-3 1-6 1-9 2c-1 0-2 1-2 1c0 0 0 0 0 1c-1 0-1 0-2 1c0 0-1 1-1 1c0 0-1 0-1 0c0 0 0 0 0-1c-1 0-1 1-1 1c0 0-1 0-1 0c-1 0-1 0-1 0c-1 0-2 0-3 1c-1 0-1 0-2 1c-9 5-14 11-17 18c-3 6-5 16-5 29v10h11c1 0 2 0 2-1c0 0 0 0 1 0c1 0 1-1 1-1c1 0 1 0 1 0c0 1 0 1 0 1c1 1 1 1 2 1h28v-17c0-9 1-14 2-16c0-3 3-4 6-4c1 0 3 1 4 2c1 0 2 1 2 2c1 3 2 8 2 17c0 7-1 11-2 13c-1 2-9 7-26 13c-15 6-24 11-28 15c-4 5-6 13-6 25v13c0 0 0 1 0 1c0 3 0 6 1 9c0 0 3 0 9-1c0-1 2-1 3-1c2 0 3 0 4 0c7-1 17-5 30-10c-1-1-1-4-1-7c0-7 1-13 2-17c2-4 6-9 14-14v33c0 0 2 0 6-1c3-1 8-2 14-4c3-1 7-2 11-3c4-1 8-2 11-2c2-1 4-1 4-1zM816 210c0 6-1 10-1 12c-1 2-3 3-6 3c-4 0-6-2-7-4c0-1-1-3-1-7l-4 2c-3 1-7 2-11 4c-4 2-8 3-10 4c-7 2-11 3-15 5c-3 1-5 2-5 2c2 7 5 12 9 15c3 2 7 4 11 5c5 2 9 2 12 2c1 0 1 0 1 0c6 0 12-1 17-4c4-3 8-7 11-13v14h12l36-35v-1l-14-3c-7-2-12-3-15-3c0 0 0 0-1 0c0 0-1 0-1 0c-1-1-2-1-2 0c-4 0-9 1-16 2zM783 176c1 0 1 1 0 3c-1 0-2 0-2 0c-2 0-2 0-2-1c0-2 1-2 2-3c0 0 1 0 1 0c1 0 1 0 1 1zM788 134c0 2-1 2-3 2h-1c0-1-1-1-1-2c0 0 1-1 2-2c0 0 1 0 1 0c1 0 1 0 1 0c0 0 0 0 0 1c1 0 1 0 1 1zM836 104c0 1 0 1 0 1c0 1-1 1-1 1c-1 0-2 0-3 1c0 0-1 0-1-1c-1 0-2 0-2-1c0 0 0 0 0-1c1-2 2-4 3-4c1 0 2 1 3 1c1 1 2 2 1 3zM859 149c-1 1-1 1 0 1h-1h-1c-1-1-1-1-1-2c-1 0 0-1 0-2c1 0 1-1 2-1c0 0 0 0 1 1c0 1 0 1 0 2c0 0 0 0 0 1zM991 193h-1h-1l-19 2l-3 1h-2c0 0 0 0-1 0c0 0 0 0-1 0l-22 2v6c0 8 0 14-1 16c-1 3-3 4-6 4c-4 0-6-2-7-4c0-1-1-6-1-14l-4 3l-27 24l-5 3c0 0 0 1 0 1c0 1 0 1 0 1c-1 0-1 1-3 2c-1 2-2 3-3 4c-1 1-3 3-4 4c-2 2-3 3-3 4c-1 0-2 1-2 1v21h51v-38c1 2 4 4 6 7c3 2 6 4 8 6c2 1 5 2 9 3c3 1 6 1 8 1c0 0 1 0 1 0c8 0 14-2 20-6c2-1 4-3 6-6c3-3 4-6 5-9c2-6 2-17 2-32zM972 193c3 0 6 0 8-1c2 0 3 0 4-1c1 0 2 0 2 0c0 0 2 0 5-1v-33c0 1-1 1-2 2c-1 1-5 4-11 8c-6 5-9 7-10 8c-3 3-7 6-13 11c0 0 0 0-1 1c0 1 0 2 0 2c-1 0-1 1-2 2c0 0-1 1-1 2c-1 0-1 1 0 1c0 0 0 0 1 0c0 1 0 1 1 1c0 0 1 0 2 0c1 0 1 0 2 0c1 0 2 0 3 0c1 0 2-1 5-1c2 0 4 0 7-1zM969 172c13-11 20-16 21-16c0-1 1-2 1-2v-24c0-13 0-22-2-28c0 0 0-1 0-1c0 0 0 0-1-1c0 0-1 0-1 0c0-1 0-1 0-2c0 0 0-1-1-1c0-1 0-1-1-1c0 0-1-1-1-1c0 0-1 0-1 0c0 0 0-1 0-1c0 0 0-1 0-1c0-1 0-2-1-3c-1-1-2-2-3-3c-6-4-13-6-21-6c-3 0-6 1-9 1c-3 1-6 2-8 4c-3 1-6 3-9 6c-2 2-5 5-6 7v-15h-12l-8 8v1c0 0 0 0 0 1c-1 0-1 0-1 1c-1 0-1 0-1 1c-1 0-1 0-1 1c0 0 0 1 0 1l-1 1c0-1-1-1-1-1c0 1-1 1-1 2c-1 1-1 1-1 1l-3 1c0 1-1 1-1 1l-2 2l-18 17v125l11-8c0-1 1-2 1-3l2-1l4-4l13-11l12-11l2-1c1-2 2-3 4-4c1-1 2-2 2-3v-69c0-9 0-15 1-18c1-2 3-3 7-3c3 0 5 1 6 3c1 2 1 8 1 18v60h1c0 0 1 0 3-1c1-1 3-3 6-5c0 0 2-1 4-4c3-2 4-4 5-4c1-1 2-2 4-3c3-2 4-3 5-3zM1125 254l50-48c1-6 1-13 1-21v-132h-9h-1c-1 0-1 0-1 0h-2c-1 0-1 0-2 0c0 1 0 1-1 1c0 0 0 0 0-1h-1c0 0 0 0-1 0h-1h-33v23l1 1v1v1v1c0 0 0 1 0 1l-1 1v116c0 10 0 16-1 19c-1 2-3 4-6 4c-3 0-5-1-6-4c-1-2-1-8-1-16v-148h-8h-1l-2 1c0 0 0 0-1 0h-2c0 0-1 0-1 0c0 0-1 0-1 0c0 0 0 0-1 0l-3-1h-32v116c0 23 1 37 2 44c0 3 1 7 2 11c2 3 4 7 6 9c4 6 11 11 20 15c9 4 19 6 31 6c2 0 4 0 6 0zM1073 100c0 0 0 0-1 0c0 0-1-1 0-2c0 0 0-1 0-2c1-1 2-1 3-2c2 0 3 0 2 0c0 1-1 2-1 3c0 0 0 1 0 1c0 0 0 1 0 1c0 0-1 0-1 0c0 0-1 0-2 1zM1096 134h-1c0-1 0-1 0-1c0 0 0-1 0-1c1 0 1 0 2 1c0 1 0 1-1 1zM1150 149c-1 1-1 1-2 1c0 0-1 0-1-1c-1 0-1 0-1-1c0 0 1-1 2-3c0 0 1 0 1 0c1 0 1 0 1 0c1 0 1 0 2 0c0 0 0-1 0-1c0 0 1 0 1 0c0 0 0 0 0 1c0 1 0 1 0 1c-1 1-1 1-2 1c0 1 0 1 0 1c0 0 0 1-1 1zM1232 251l-35-123v123zM1224 211c1 7 3 13 4 19c2 6 4 13 7 20h14v-31l-3-2c-4-3-8-5-11-7c-4-3-7-5-8-5c-1 0-1 0-1 0c0 0 0 0-1 0c-1 0-1 0-1 0c0 0 0 0-1 1c0 0 0 2 0 5c0 0 0 0 1 0c0 1 0 1 0 0zM1242 212c3 3 5 4 7 4v-125l-1-1c0-1 0-1 0-1c0 0 0 0 0-1c0 0 0 0 0-1v-2c0 0 0 0 0-1c0 0 0-1 0-2h1v-11l22-21h-26c-1 0-2 0-2 0c0 0-1 0-1 0c-1 0-1 0-1 0c0 0 0 0-1 0c-1 0-1 0-1 0c-1 0-1 0-2 0h-40v16v2c0 1 0 1 0 1v2c0 1 0 1 0 1c0 0 0 0 0 1v45l1 5c1 0 1 2 2 5c0 3 1 5 1 6c2 6 4 15 7 25c4 11 6 20 8 27c3 7 4 11 4 11c0 0 0 1 2 1c1 1 2 2 3 3c2 1 2 1 3 1c0 1 2 2 6 5c5 3 7 5 8 5zM1378 211c3 0 6 1 7 1v-13c-1 0-2 0-4 0c-1 0-3 0-4 1c-1 0-1 0-2 0c-1 0-3 1-4 1c-1 0-2 1-3 1c-1 0-1 0-2 0c-1 1-2 1-3 1c0 0-1 0-2 1c0 0-1 0-1 0c-1 0-1 0-1 0c0 0 0 1 1 1c0 0 0 1 0 1c0 0 0 0 1 0c1 1 2 1 3 1c1 0 2 1 3 1c1 1 2 1 3 1c1 0 2 0 4 1c2 1 4 1 4 1zM1382 196c2-1 3-1 3-1v-26c0-26-1-44-2-53c-2-8-7-15-16-21c-8-6-21-9-37-9c-1 0-1 0-1 0c-3 0-6 0-10 0c-3 1-7 1-9 2c-1 0-2 1-2 1c0 0 0 0 0 1c-1 0-1 0-2 1c0 0-1 1-1 1c-1 0-1 0-1 0c0 0 0 0 0-1c0 0 0 0-1 0c0 0 0 1 0 1c-1 0-1 0-1 0c-1 0-1 0-1 0c-1 0-2 0-3 1c-1 0-1 0-2 1c-9 5-15 11-17 18c-3 6-5 16-5 29v10h11c1 0 2 0 2-1c0 0 0 0 1 0c1 0 1-1 1-1c0 0 1 0 1 0c0 1 0 1 0 1c1 1 1 1 2 1h28v-17c0-9 1-14 2-16c0-3 2-4 6-4c1 0 2 1 4 2c1 0 2 1 2 2c1 3 2 8 2 17c0 7-1 11-2 13c-1 2-10 7-26 13c-15 6-24 11-28 15c-4 5-6 13-6 25v13c0 0 0 1 0 1c0 3 0 6 1 9c0 0 3 0 9-1c0-1 1-1 3-1c2 0 3 0 4 0c7-1 17-5 29-10c0-1 0-4 0-7c0-7 1-13 2-17c1-4 6-9 14-14v33c0 0 2 0 5-1c4-1 9-2 15-4c3-1 7-2 11-3c4-1 8-2 10-2c3-1 5-1 5-1zM1336 210c0 6-1 10-1 12c-1 2-3 3-7 3c-3 0-5-2-6-4c-1-1-1-3-1-7l-4 2c-3 1-7 2-11 4c-4 2-8 3-10 4c-7 2-12 3-15 5c-4 1-5 2-5 2c1 7 5 12 9 15c3 2 7 4 11 5c5 2 9 2 12 2c0 0 1 0 1 0c6 0 12-1 17-4c4-3 8-7 11-13v14h12l36-35v-1l-14-3c-7-2-12-3-15-3c0 0 0 0-1 0c0 0-1 0-1 0c-1-1-2-1-2 0c-4 0-10 1-16 2zM1303 176c1 0 1 1 0 3c-1 0-2 0-3 0c-1 0-1 0-1-1c0-2 1-2 1-3c1 0 2 0 2 0c0 0 1 0 1 1zM1308 134c0 2-1 2-3 2h-1c0-1-1-1-1-2c0 0 1-1 2-2c0 0 1 0 1 0c0 0 1 0 1 0c0 0 0 0 0 1c0 0 0 0 1 1zM1356 104c0 1 0 1 0 1c-1 1-1 1-1 1c-1 0-2 0-3 1c0 0-1 0-2-1c0 0-1 0-1-1c0 0 0 0 0-1c1-2 2-4 3-4c1 0 2 1 3 1c1 1 1 2 1 3zM1378 149c0 1 0 1 1 1h-1h-1c-1-1-1-1-1-2c-1 0 0-1 0-2c1 0 1-1 2-1c0 0 0 0 0 1c1 1 1 1 1 2c0 0 0 0 0 1c0 0 0 0-1 0zM1451 218c-1 1-1 1-1 2c-1 0-2 1-3 1c-1 1-2 2-2 3c-1 0-2 1-2 1c-1 1-2 2-2 2c0 0 0 0-1 1c0 0-1 0-1 0c0 1-2 2-4 5c-3 3-5 5-8 8c-1 1-1 1-1 1c0 0 0 0-1 0c0 0 0 0 0 1c0 0-1 0-2 2c-1 1-1 2-2 2c-1 1-1 2-2 3h32zM1468 204c-1 2-2 2-2 2v44h8l42-40v-48c-1 2-2 3-3 4c-1 1-2 2-5 4c-3 2-5 4-7 5c-6 5-12 11-19 16c-7 6-11 11-14 13zM1466 201l26-22l24-21v-23c0-15-1-25-2-31c-1-3-2-6-4-8c0-1-1-1-1-1c0 0 0-1 0-1c-1 0-1 0-2-1c0 0 0 0-1 0c0 0-1 0-1 0c0 0 0 0 0-1c0 0 0-1 0-1c0 0 0 0-1-1c0 0-1-1-1-1c0 0 0 0 0-1c-5-3-12-5-21-5c-3 0-6 0-9 1c-4 1-7 2-9 3c-2 2-5 4-7 6c-3 3-5 5-6 8l1-15h-26h-3l-1 1c-1 0-1 0-1 0c-1 0-1 0-1 0c0 0-1 0-1 0c-1 0-1 1-2 0l-2-1h-2h-12v64v4v1l1 1c0 0 0 0-1 0c0 0 0 1 0 1c0 0 0 1 0 1v2v42c0 0 1 1 2 1c0 0 1 1 2 2c2 0 3 1 4 2c2 1 3 1 5 2c1 1 3 2 5 3c2 1 3 1 5 2c1 1 3 2 6 3c2 2 4 3 5 3c1 0 1 0 1 0c1 0 2 0 3 0c1 0 1 0 1 0c0 0 0 0 1 0h1c0-1 1-1 1-1c0 1 1 1 1 1c1 0 1 0 1 0c0-1 0-1 0-1c1 0 1 0 1 0c0 0 0 0 1-1c2-1 3-3 4-4v-75c0-12 0-20 1-23c1-3 3-4 7-4c3 0 5 1 6 3c1 3 1 10 1 21zM1413 250c1 0 1-1 2-1c0-1 1-1 2-2c1 0 2-1 2-1c1 0 1-1 1-1c0-1 1-1 1-1c1-1 2-2 4-3c1-1 2-3 5-5c2-2 3-4 4-4c0-1 1-2 1-3c1-1 1-1 2-1c0-1 0-1 1-1c0-1 0-1 0-1c0 0 0 0 0-1c0 0 0 0 0-1c-1 0-1 0-1 0c-1 0-1-1-3-2c-1 0-2-1-2-1c-1 0-3-2-8-4c-5-3-9-5-13-7c-5-3-9-4-10-5v45zM1533 216l2 5l3-2l3-1l2-2v-1l-1-5h-9zM1547 211l2 2l-1 3l-2 1l-3 2l-6 6l1 5l1 4l1 5l1 5l2 6h28v-40h-24zM1538 248l-2-2l-3-2v6h7z"/>
+</defs></svg>
+
 <script>
 (function(){
 "use strict";
@@ -343,9 +378,9 @@
 // =====================================================================
 // How the pieces fit together, top to bottom of this file:
 //
-// 1. Built-in textures: 3 paper textures + 1 foreground overlay, embedded
-//    as base64 data URIs so the whole app is one portable .html file with
-//    no external assets to lose track of (see the note above const PAPER1).
+// 1. Built-in textures: 4 papers + 1 foreground overlay, all drawn by code
+//    (see PAPERS and crumple), so the whole app is one portable .html file
+//    with no external assets to lose track of.
 //
 // 2. i18n (STR/t/applyLang): a tiny EN/TR string table. t(key) looks up
 //    the current language; applyLang() pushes every string into the DOM.
@@ -359,170 +394,295 @@
 //
 // 4. Core compositing (composite() and its helpers): this is the heart of
 //    the app. It builds a "torn edge" alpha mask from the artwork's shape
-//    (buildJaggedMask), fills that mask with the paper texture, then
+//    (tearEdge), fills that mask with the paper texture, then
 //    layers the artwork and optional foreground/shadow on top. Tilt is
-//    applied as a rigid rotation of the whole finished piece (rotateInPlace)
+//    applied as a rigid rotation of the whole finished piece (placePiece)
 //    rather than by re-tearing the mask at an angle -- see the comments on
 //    composite() for why that matters for performance.
 //
 // 5. Animation (startAnim/stopAnim/animLoop): drives the live on-screen
-//    preview using requestAnimationFrame, re-compositing a new frame with
-//    fresh wiggle/tilt/edge-jitter on every tick.
+//    preview using requestAnimationFrame. It steps through the same numbered
+//    frames an export would render, at the chosen fps.
 //
-// 6. Export: save png just grabs the current canvas. Save gif
-//    (buildGif/lzwEncode/etc.) renders p.frames worth of composite() calls,
-//    quantizes each to a fixed palette, and hand-encodes a real GIF89a file
-//    -- no external libraries, so the whole thing keeps working offline.
+// 6. Export: save png trims and saves the current canvas. Every animated
+//    export goes through runExport() (pauses the preview, locks the controls,
+//    reports errors) and renderFrames() (renders p.frames worth of
+//    composite() calls). On top of that sit a hand-written GIF89a encoder, a
+//    WebM writer fed by the browser's own VP9 encoder, and a PNG sequence /
+//    ZIP writer -- no external libraries, so everything keeps working offline.
 // =====================================================================
 
-// ---------------- built-in textures (embedded as base64 data URIs so this stays a true single-file app) ----------------
-// Procedurally-drawn "crumpled paper, straightened back out" textures for
-// paper 1-3, instead of embedded photos. Real crumpled paper that's been
-// flattened back out keeps two kinds of marks: broad, soft light/dark
-// blotches from the big folds (the sheet never lies perfectly flat again,
-// so it catches light unevenly), plus a network of sharp, slightly kinked
-// crease lines where the fibers actually broke. Drawing this on canvas
-// (rather than embedding another base64 photo) keeps the "single portable
-// file" promise, guarantees a clean seamless tile under the wiggle/drift
-// pattern-repeat (see drawWrapped()), and lets every paper color reuse the
-// same crumple generator with just a different palette.
-function randRange(a,b){ return a + Math.random()*(b-a); }
-function clamp255(v){ return v<0?0:v>255?255:v; }
+// ---------------- built-in textures ----------------
+//
+// All of these are drawn by code instead of embedded photos: no copyright
+// questions, no megabytes of base64, and every one tiles seamlessly.
+//
+// Crumpled paper is modelled the way it actually forms. The sheet is a mesh of
+// flat facets at random heights (foldedHeight), at three sizes stacked on top
+// of each other, bent slightly so no crease is perfectly straight. Lighting
+// that surface from the top left gives each facet its own tone, and the places
+// where the slope changes suddenly are the creases.
+const TILE = 1280; // px; built-in textures are this big, so they stay sharp on HD artwork
 
-// Runs `draw(offsetX, offsetY)` once for the tile itself and once for each
-// of its 8 neighboring copies, so anything that would get clipped at one
-// edge of the tile reappears seamlessly at the opposite edge once the
-// finished texture is used as a repeating pattern.
-function drawTiled(size, draw){
-  for(let dx=-1; dx<=1; dx++){
-    for(let dy=-1; dy<=1; dy++){
-      draw(dx*size, dy*size);
-    }
-  }
+// Small seeded random generator: the same texture every time the page opens.
+function seededRandom(seed){
+  return ()=>{
+    seed = seed + 0x6D2B79F5 | 0;
+    let x = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x;
+    return ((x ^ x >>> 14) >>> 0) / 4294967296;
+  };
 }
 
-function generateCrumpledPaperTexture(baseColor, foldColor, highlightColor){
-  const size = 260;
-  const c = document.createElement('canvas');
-  c.width = size; c.height = size;
-  const cx = c.getContext('2d');
-  cx.fillStyle = baseColor;
-  cx.fillRect(0, 0, size, size);
+// Smooth random values in [-1, 1], `cells` bumps across, repeating at the edges.
+function smoothNoise(n, cells, rnd){
+  const grid = Float32Array.from({ length: cells*cells }, ()=> rnd()*2 - 1);
+  const lo = new Int32Array(n), hi = new Int32Array(n), mix = new Float32Array(n);
+  for(let i=0;i<n;i++){
+    const u = i/n*cells, f = u - Math.floor(u);
+    lo[i] = Math.floor(u); hi[i] = (lo[i]+1) % cells; mix[i] = f*f*(3-2*f);
+  }
+  const out = new Float32Array(n*n);
+  for(let y=0, i=0;y<n;y++){
+    const a = lo[y]*cells, b = hi[y]*cells, v = mix[y];
+    for(let x=0;x<n;x++, i++){
+      const l = lo[x], r = hi[x], u = mix[x];
+      const top = grid[a+l] + (grid[a+r]-grid[a+l])*u;
+      const bot = grid[b+l] + (grid[b+r]-grid[b+l])*u;
+      out[i] = top + (bot-top)*v;
+    }
+  }
+  return out;
+}
 
-  // Broad soft highlight blotches -- the parts of the flattened sheet that
-  // still catch light like a shallow ridge left over from a fold.
-  for(let i=0;i<7;i++){
-    const bx = Math.random()*size, by = Math.random()*size;
-    const r = randRange(size*0.28, size*0.5);
-    cx.globalAlpha = 0.5;
-    drawTiled(size, (ox,oy)=>{
-      const g = cx.createRadialGradient(bx+ox, by+oy, 0, bx+ox, by+oy, r);
-      g.addColorStop(0, highlightColor);
-      g.addColorStop(1, 'rgba(255,255,255,0)');
-      cx.fillStyle = g;
-      cx.fillRect(0, 0, size, size);
-    });
+// Height map of a sheet folded into roughly cells x cells x 2 flat triangles.
+function foldedHeight(n, cells, rnd){
+  const px = [], py = [], pz = [];
+  for(let j=0;j<cells;j++) for(let i=0;i<cells;i++){
+    px.push((i + rnd()*0.8) * n/cells); py.push((j + rnd()*0.8) * n/cells); pz.push(rnd());
+  }
+  const point = (i, j)=>{ // wraps around, so the mesh continues over the tile's edges
+    const k = (j%cells)*cells + i%cells;
+    return [px[k] + (i>=cells ? n : 0), py[k] + (j>=cells ? n : 0), pz[k]];
+  };
+  const turn = (a,b,c)=> (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+  const out = new Float32Array(n*n);
+  const fill = (a,b,c)=>{
+    const area = turn(a,b,c);
+    if(area <= 0) return;
+    const dzx = ((b[2]-a[2])*(c[1]-a[1]) - (c[2]-a[2])*(b[1]-a[1])) / area;
+    const dzy = ((c[2]-a[2])*(b[0]-a[0]) - (b[2]-a[2])*(c[0]-a[0])) / area;
+    const y1 = Math.ceil(Math.max(a[1],b[1],c[1]));
+    for(let y=Math.floor(Math.min(a[1],b[1],c[1])); y<=y1; y++){
+      let from = -Infinity, to = Infinity;
+      for(const [p,q] of [[a,b],[b,c],[c,a]]){ // clip the row against each side
+        const slope = p[1]-q[1], rest = p[0]*(q[1]-p[1]) - p[1]*(q[0]-p[0]) + y*(q[0]-p[0]);
+        if(slope > 0) from = Math.max(from, -rest/slope);
+        else if(slope < 0) to = Math.min(to, -rest/slope);
+        else if(rest < 0) to = -Infinity;
+      }
+      const row = (y%n)*n;
+      for(let x=Math.ceil(from); x<=to; x++) out[row + x%n] = a[2] + (x-a[0])*dzx + (y-a[1])*dzy;
+    }
+  };
+  for(let j=0;j<cells;j++) for(let i=0;i<cells;i++){
+    const a = point(i,j), b = point(i+1,j), c = point(i+1,j+1), d = point(i,j+1);
+    // split the quad along a random diagonal, unless that one would fold over
+    const okAC = turn(a,b,c) > 0 && turn(a,c,d) > 0, okBD = turn(a,b,d) > 0 && turn(b,c,d) > 0;
+    if(okAC && (rnd() < 0.5 || !okBD)){ fill(a,b,c); fill(a,c,d); }
+    else { fill(a,b,d); fill(b,c,d); }
+  }
+  return out;
+}
+
+// Box blur of radius r with wrap-around edges; two passes look close to Gaussian.
+function blurWrapped(src, n, r, passes){
+  let a = src, b = new Float32Array(n*n);
+  const line = (from, to, start, step)=>{
+    let sum = 0;
+    for(let k=-r;k<=r;k++) sum += from[start + ((k+n)%n)*step];
+    for(let k=0;k<n;k++){
+      to[start + k*step] = sum/(2*r+1);
+      sum += from[start + ((k+r+1)%n)*step] - from[start + ((k-r+n)%n)*step];
+    }
+  };
+  for(let p=0;p<passes;p++){
+    const h = new Float32Array(n*n);
+    for(let y=0;y<n;y++) line(a, h, y*n, 1);
+    b = new Float32Array(n*n);
+    for(let x=0;x<n;x++) line(h, b, x, n);
+    a = b;
+  }
+  return a;
+}
+
+// Lights a crumpled sheet. Returns one value per pixel between -1 (dark side of
+// a fold) and +1 (lit side), 0 being the flat, untouched paper.
+//   folds  -- [cells, strength] per fold size
+//   crease -- how strongly the crease lines themselves show
+function crumple(n, seed, folds, crease){
+  const rnd = seededRandom(seed);
+  let height = new Float32Array(n*n);
+  folds.forEach(([cells, strength], level)=>{
+    const h = foldedHeight(n, cells, rnd);
+    // small folds come in patches: some areas badly crumpled, others smooth
+    const patch = level ? smoothNoise(n, 3 + level*2, rnd) : null;
+    const k = strength*n/cells;
+    for(let i=0;i<h.length;i++) height[i] += h[i]*k*(patch ? Math.max(0.12, 0.5 + patch[i]*0.9) : 1);
+  });
+
+  // bend the straight mesh a little, coarse wander plus a fine kink
+  const bend = [smoothNoise(n, 7, rnd), smoothNoise(n, 7, rnd), smoothNoise(n, 46, rnd), smoothNoise(n, 46, rnd)];
+  const bent = new Float32Array(n*n);
+  for(let y=0, i=0;y<n;y++) for(let x=0;x<n;x++, i++){
+    const u = x + n + (bend[0][i]*0.016 + bend[2][i]*0.0016)*n, v = y + n + (bend[1][i]*0.016 + bend[3][i]*0.0016)*n;
+    const x0 = Math.floor(u), y0 = Math.floor(v), fx = u-x0, fy = v-y0;
+    const xa = x0%n, xb = (x0+1)%n, ra = (y0%n)*n, rb = ((y0+1)%n)*n;
+    bent[i] = (height[ra+xa]*(1-fx) + height[ra+xb]*fx)*(1-fy) + (height[rb+xa]*(1-fx) + height[rb+xb]*fx)*fy;
   }
 
-  // Broad soft shadow blotches -- the shallow valleys left between old folds.
-  for(let i=0;i<8;i++){
-    const bx = Math.random()*size, by = Math.random()*size;
-    const r = randRange(size*0.16, size*0.32);
-    cx.globalAlpha = 0.55;
-    drawTiled(size, (ox,oy)=>{
-      const g = cx.createRadialGradient(bx+ox, by+oy, 0, bx+ox, by+oy, r);
-      g.addColorStop(0, foldColor);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      cx.fillStyle = g;
-      cx.fillRect(0, 0, size, size);
-    });
+  const px = n/1024; // keeps line widths the same at every size
+  const fine = blurWrapped(bent, n, 1, 1);
+  const soft = blurWrapped(bent, n, Math.max(1, Math.round(3*px)), 2);
+  const wide = blurWrapped(bent, n, Math.max(2, Math.round(24*px)), 2);
+  const out = new Float32Array(n*n);
+  for(let y=0, i=0;y<n;y++){
+    const up = ((y+n-1)%n)*n, dn = ((y+1)%n)*n;
+    for(let x=0;x<n;x++, i++){
+      const l = (x+n-1)%n, r = (x+1)%n;
+      const slope = (fine[y*n+r]-fine[y*n+l])*0.62 + (fine[dn+x]-fine[up+x])*0.78; // lit from the top left
+      const edge = (fine[i]-soft[i])/px, hollow = (soft[i]-wide[i])/px;
+      const v = slope*0.5 + edge*crease + hollow*0.045;
+      out[i] = v/(0.55 + Math.abs(v)); // eases off towards the ends, so steep folds don't turn solid black or white
+    }
   }
+  return out;
+}
 
-  // Sharp thin crease lines -- the actual fold creases, now flattened but
-  // still visibly darker (and, right alongside, a sliver brighter) where
-  // the fibers broke. Each one gets a slight kink partway along instead of
-  // being a single straight segment, like a real fold that wandered a bit.
-  for(let i=0;i<22;i++){
-    const x1 = Math.random()*size, y1 = Math.random()*size;
-    const ang = Math.random()*Math.PI*2;
-    const len = randRange(size*0.18, size*0.55);
-    const midLen = len*0.55;
-    const kink = randRange(-0.35, 0.35);
-    const x2 = x1 + Math.cos(ang)*midLen, y2 = y1 + Math.sin(ang)*midLen;
-    const x3 = x2 + Math.cos(ang+kink)*(len-midLen), y3 = y2 + Math.sin(ang+kink)*(len-midLen);
+const hexToRgb = (hex)=> [1,3,5].map(i=> parseInt(hex.slice(i, i+2), 16));
 
-    cx.strokeStyle = foldColor;
-    cx.lineCap = 'round';
-    cx.lineWidth = randRange(0.6, 1.6);
-    cx.globalAlpha = randRange(0.18, 0.4);
-    drawTiled(size, (ox,oy)=>{
+// Runs draw(offsetX, offsetY) for a small mark and, if it crosses the tile's
+// edge, again on the opposite side, so nothing is cut off where tiles meet.
+function drawWrapped(n, x, y, reach, draw){
+  const xs = [0], ys = [0];
+  if(x < reach) xs.push(n); else if(x > n-reach) xs.push(-n);
+  if(y < reach) ys.push(n); else if(y > n-reach) ys.push(-n);
+  for(const ox of xs) for(const oy of ys) draw(x+ox, y+oy);
+}
+
+// Scatters short curved hairs: the fibres you see in kraft and pulp paper.
+function drawFibres(cx, n, rnd, count, colors, minLen, maxLen, alpha, curl = 0.9){
+  cx.lineCap = 'round';
+  for(let i=0;i<count;i++){
+    const x = rnd()*n, y = rnd()*n, a = rnd()*Math.PI*2, bend = (rnd()-0.5)*curl;
+    const len = (minLen + rnd()*(maxLen-minLen))*n/1024;
+    cx.strokeStyle = colors[Math.floor(rnd()*colors.length)];
+    cx.globalAlpha = alpha*(0.35 + rnd()*0.65);
+    cx.lineWidth = (0.6 + rnd()*0.9)*n/1024;
+    drawWrapped(n, x, y, len, (px, py)=>{
       cx.beginPath();
-      cx.moveTo(x1+ox, y1+oy);
-      cx.lineTo(x2+ox, y2+oy);
-      cx.lineTo(x3+ox, y3+oy);
-      cx.stroke();
-    });
-
-    cx.strokeStyle = highlightColor;
-    cx.lineWidth = 0.6;
-    cx.globalAlpha = randRange(0.12, 0.22);
-    drawTiled(size, (ox,oy)=>{
-      cx.beginPath();
-      cx.moveTo(x1+ox+0.8, y1+oy+0.8);
-      cx.lineTo(x2+ox+0.8, y2+oy+0.8);
-      cx.lineTo(x3+ox+0.8, y3+oy+0.8);
+      cx.moveTo(px, py);
+      cx.quadraticCurveTo(px + Math.cos(a)*len/2, py + Math.sin(a)*len/2, px + Math.cos(a+bend)*len, py + Math.sin(a+bend)*len);
       cx.stroke();
     });
   }
   cx.globalAlpha = 1;
+}
 
-  // Fine paper-fiber grain, on top of everything else.
-  const id = cx.getImageData(0, 0, size, size);
-  for(let i=0;i<id.data.length;i+=4){
-    const n = (Math.random()-0.5) * 14;
-    id.data[i]   = clamp255(id.data[i]+n);
-    id.data[i+1] = clamp255(id.data[i+1]+n);
-    id.data[i+2] = clamp255(id.data[i+2]+n);
+// The four papers. `print` draws what's on the flat sheet before it gets
+// crumpled; `shade` and `light` are the colors its folds fall off towards.
+const PAPERS = {
+  1: { seed: 11, base: '#EFE8DC', shade: '#6E6268', light: '#FFFFFF', depth: 0.62, tooth: 5, // cream drawing paper
+       folds: [[4,.42],[8,.46],[17,.40]], crease: 0.50,
+       print: (cx, n, rnd)=> drawFibres(cx, n, rnd, 260, ['#B9AC97', '#FFFFFF'], 8, 26, 0.35) },
+  2: { seed: 42, base: '#C79A63', shade: '#4E2F16', light: '#F6DDB4', depth: 0.58, tooth: 9, // kraft
+       folds: [[3,.34],[7,.40],[15,.34]], crease: 0.62,
+       print: (cx, n, rnd)=>{
+         drawFibres(cx, n, rnd, 1700, ['#8A6233', '#E8C48F', '#A67843'], 6, 28, 0.42);
+         drawFibres(cx, n, rnd, 90, ['#4E3218'], 3, 10, 0.6);
+       } },
+  3: { seed: 7, base: '#CFCAC0', shade: '#4B474C', light: '#F7F4EE', depth: 0.60, tooth: 11, foldedFlat: true, // newsprint
+       folds: [[5,.26],[12,.30],[23,.26]], crease: 0.50,
+       print: (cx, n, rnd)=>{
+         drawFibres(cx, n, rnd, 900, ['#8D877E', '#F0ECE4'], 3, 12, 0.55);
+         drawFibres(cx, n, rnd, 160, ['#4A4644'], 1, 5, 0.6);
+       } },
+  4: { seed: 64, base: '#1B4B73', shade: '#071A2C', light: '#8FC1E4', depth: 0.46, tooth: 7, // blueprint
+       folds: [[3,.30],[7,.34],[15,.30]], crease: 0.55,
+       print: (cx, n)=>{
+         cx.strokeStyle = '#DCEEFF';
+         for(let i=0;i<20;i++){
+           const major = i%4 === 0, at = i*n/20;
+           cx.lineWidth = (major ? 2.6 : 1.3)*n/1024;
+           cx.globalAlpha = major ? 0.55 : 0.24;
+           // the line on the tile's edge is drawn on both sides, half a line each
+           for(const p of i ? [at] : [0, n]){
+             cx.beginPath(); cx.moveTo(p, 0); cx.lineTo(p, n); cx.moveTo(0, p); cx.lineTo(n, p); cx.stroke();
+           }
+         }
+         cx.globalAlpha = 1;
+       } }
+};
+
+function drawPaper(id, n){
+  const p = PAPERS[id];
+  const c = document.createElement('canvas');
+  c.width = n; c.height = n;
+  const cx = c.getContext('2d', { willReadFrequently: true });
+  const rnd = seededRandom(p.seed + 1000);
+  cx.fillStyle = p.base;
+  cx.fillRect(0, 0, n, n);
+  p.print(cx, n, rnd);
+
+  const light = crumple(n, p.seed, p.folds, p.crease);
+  const stain = smoothNoise(n, 5, rnd);
+  const dark = hexToRgb(p.shade), bright = hexToRgb(p.light);
+  const sheet = cx.getImageData(0, 0, n, n), px = sheet.data;
+  let last = 0;
+  for(let i=0, k=0; i<light.length; i++, k+=4){
+    let v = light[i]*p.depth + stain[i]*0.05;
+    if(p.foldedFlat){
+      // folded in four and opened again: one sharp crease each way
+      const dx = (i%n - n/2)*1024/n, dy = (Math.floor(i/n) - n/2)*1024/n;
+      for(const d of [dx, dy]) if(d > -60 && d < 60) v += Math.sign(d)*0.17*Math.exp(-Math.abs(d)/18) - 0.26*Math.exp(-d*d/5);
+    }
+    // the paper's tooth: each grain is lit on one side and shaded on the other
+    const grain = rnd()-0.5, tooth = (grain-last)*p.tooth;
+    last = grain;
+    const to = v < 0 ? dark : bright, a = Math.min(1, Math.abs(v));
+    for(let ch=0;ch<3;ch++) px[k+ch] += (to[ch]-px[k+ch])*a + tooth; // a clamped array: stays within 0-255
+  }
+  cx.putImageData(sheet, 0, 0);
+  return c;
+}
+
+// The foreground overlay: the same kind of folds as see-through light and
+// shadow, so the artwork itself looks printed on the crumpled sheet, plus a
+// few scratches and specks of dust.
+function drawOverlay(n){
+  const c = document.createElement('canvas');
+  c.width = n; c.height = n;
+  const cx = c.getContext('2d', { willReadFrequently: true });
+  const rnd = seededRandom(300);
+  const light = crumple(n, 90, [[3,.36],[7,.44],[15,.40]], 0.75);
+  const id = cx.createImageData(n, n), px = id.data;
+  for(let i=0, k=0; i<light.length; i++, k+=4){
+    const v = light[i], a = Math.max(0, Math.abs(v) - 0.05);
+    const tone = v > 0 ? [255,252,246] : [22,12,24];
+    px[k] = tone[0]; px[k+1] = tone[1]; px[k+2] = tone[2];
+    px[k+3] = 255*Math.min(0.62, a*(v > 0 ? 0.62 : 0.60)) + rnd()*8;
   }
   cx.putImageData(id, 0, 0);
-
-  return c.toDataURL('image/png');
-}
-const PAPER1 = generateCrumpledPaperTexture('#efe6d4', 'rgba(120,100,70,1)',  'rgba(255,252,240,1)'); // cream/white paper
-const PAPER2 = generateCrumpledPaperTexture('#c9a876', 'rgba(94,64,28,1)',   'rgba(255,235,200,1)'); // kraft paper
-const PAPER3 = generateCrumpledPaperTexture('#d9d5cb', 'rgba(90,88,80,1)',   'rgba(250,250,245,1)'); // newsprint/grey paper
-const FG_DEFAULT = 'data:image/png;base64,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';
-
-// A procedurally-drawn blueprint-style texture (deep blueprint blue plus a
-// technical drafting grid), on the same reasoning as PAPER1-3 above: no
-// extra base64 photo to bloat the file, and drawing it as an exact NxN
-// repeating grid guarantees it's perfectly seamless once tiled.
-function generateBlueprintTexture(){
-  const size = 100;
-  const c = document.createElement('canvas');
-  c.width = size; c.height = size;
-  const cx = c.getContext('2d');
-  cx.fillStyle = '#1b4b73'; // classic drafting-blueprint blue
-  cx.fillRect(0, 0, size, size);
-  // minor grid lines every 20px within the tile
-  cx.strokeStyle = 'rgba(255,255,255,0.16)';
-  cx.lineWidth = 1;
-  for(let i=20;i<size;i+=20){
-    cx.beginPath(); cx.moveTo(i+0.5, 0); cx.lineTo(i+0.5, size); cx.stroke();
-    cx.beginPath(); cx.moveTo(0, i+0.5); cx.lineTo(size, i+0.5); cx.stroke();
+  drawFibres(cx, n, rnd, 34, ['#FFFFFF'], 25, 120, 0.34, 0.35);
+  cx.fillStyle = '#FFFFFF';
+  for(let i=0;i<240;i++){
+    cx.globalAlpha = 0.2 + rnd()*0.45;
+    const r = (0.6 + rnd()*rnd()*2.4)*n/1024;
+    drawWrapped(n, rnd()*n, rnd()*n, r, (x, y)=>{ cx.beginPath(); cx.arc(x, y, r, 0, Math.PI*2); cx.fill(); });
   }
-  // major grid line sits exactly on the tile edge, so it repeats every
-  // 100px once tiled -- brighter, like a blueprint's bold index lines
-  cx.strokeStyle = 'rgba(255,255,255,0.32)';
-  cx.lineWidth = 1.5;
-  cx.beginPath(); cx.moveTo(0.5, 0); cx.lineTo(0.5, size); cx.stroke();
-  cx.beginPath(); cx.moveTo(0, 0.5); cx.lineTo(size, 0.5); cx.stroke();
-  return c.toDataURL('image/png');
+  cx.globalAlpha = 1;
+  return c;
 }
-const PAPER4 = generateBlueprintTexture();
-const BUILTIN_PAPERS = {1: PAPER1, 2: PAPER2, 3: PAPER3, 4: PAPER4};
-
-
 
 const STR = {
   en: {
@@ -530,7 +690,8 @@ const STR = {
     sources: "sources", edge: "torn edge", anim: "animation", export: "export",
     upload1: "upload artwork (PNG, transparent)", upload2: "upload custom",
     upload3: "upload custom",
-    paperChoice: "paper texture", fgChoice: "foreground overlay", none: "none",
+    paperChoice: "paper texture", fgChoice: "foreground overlay", none: "none", fgFade: "overlay transparency (%)",
+    papers: {1: "cream paper", 2: "kraft paper", 3: "newsprint", 4: "blueprint"}, wrinkles: "wrinkles",
     shadow: "drop shadow", shadowSize: "shadow size", shadowBlur: "shadow blur",
     jagged: "jaggedness", expand: "paper expansion", wiggle: "wiggle amount", snap: "snap shift (px)",
     tilt: "max tilt (°)", fps: "speed (fps)", duration: "duration (sec)",
@@ -552,10 +713,13 @@ const STR = {
     encodingZip: "packing ZIP",
     webmShadowWarning: "WebM export can't reliably encode a soft/blurred alpha shadow, so shadow blur has been set to 0 for this export. Shadow size (hard offset) is kept.",
     webmGreenNote: "This WebM has a solid green screen (#00FF00) behind the animation instead of transparency, so the shadow blur is kept fully intact. Remove the green with a chroma key effect in your editor.",
-    pngSeqFolderNote: "Choose an empty folder — every frame is saved into it as a numbered transparent PNG, no ZIP step needed. In DaVinci Resolve, import that folder and pick the first file; Resolve will offer to import it as an image sequence. Set the clip's frame rate to match this app's fps setting.",
+    pngSeqFolderHint: "you'll be asked for a folder — pick an empty one",
     pngSeqZipNote: "Your browser can't save files directly to a folder, so frames are packed into a ZIP instead. Unzip it first — DaVinci Resolve (and every other editor) can only import a folder of PNGs, not the ZIP itself — then import the extracted folder as an image sequence and set the clip's frame rate to match this app's fps setting.",
-    pngSeqFolderDone: "Frames saved to the folder you chose. Import that folder into DaVinci Resolve as an image sequence.",
+    pngSeqFolderDone: "Frames saved to the folder you chose. Import that folder into DaVinci Resolve as an image sequence, and set the clip's frame rate to match this app's fps setting.",
     videoReady: "video ready — click to download",
+    zipReady: "ZIP ready — click to download",
+    loadFailed: "This file couldn't be opened as an image:",
+    exportFailed: "The export failed:",
     formatUnsupported: "This export format isn't supported by your browser. Try GIF or the other video format instead."
   },
   tr: {
@@ -563,7 +727,8 @@ const STR = {
     sources: "kaynaklar", edge: "yırtık kenar", anim: "animasyon", export: "dışa aktar",
     upload1: "görsel yükle (PNG, saydam)", upload2: "özel dosya yükle",
     upload3: "özel dosya yükle",
-    paperChoice: "kağıt dokusu", fgChoice: "ön plan katmanı", none: "yok",
+    paperChoice: "kağıt dokusu", fgChoice: "ön plan katmanı", none: "yok", fgFade: "katman saydamlığı (%)",
+    papers: {1: "krem kağıt", 2: "kraft kağıt", 3: "gazete kağıdı", 4: "ozalit (blueprint)"}, wrinkles: "kırışıklık",
     shadow: "gölge düşür", shadowSize: "gölge boyutu", shadowBlur: "gölge bulanıklığı",
     jagged: "pürüzlülük", expand: "kağıt genişlemesi", wiggle: "titreşim miktarı", snap: "ani kaydırma (px)",
     tilt: "maks. eğim (°)", fps: "hız (fps)", duration: "süre (sn)",
@@ -585,10 +750,13 @@ const STR = {
     encodingZip: "ZIP paketleniyor",
     webmShadowWarning: "WebM dışa aktarımı yumuşak/bulanık bir alfa gölgeyi güvenilir şekilde kodlayamaz, bu yüzden bu dışa aktarım için gölge bulanıklığı 0 olarak ayarlandı. Gölge boyutu (sert kayma) korunuyor.",
     webmGreenNote: "Bu WebM'de saydamlık yerine animasyonun arkasında düz bir yeşil ekran (#00FF00) var, böylece gölge bulanıklığı tamamen korunur. Düzenleme programınızda kroma anahtar (chroma key) efektiyle yeşili kaldırabilirsiniz.",
-    pngSeqFolderNote: "Boş bir klasör seçin — her kare, ZIP adımına gerek kalmadan numaralandırılmış saydam bir PNG olarak bu klasöre kaydedilir. DaVinci Resolve'da bu klasörü içe aktarın ve ilk dosyayı seçin; Resolve bunu görüntü dizisi olarak içe aktarmayı önerecektir. Klibin kare hızını bu uygulamadaki fps ayarıyla eşleştirin.",
+    pngSeqFolderHint: "klasör seçmeniz istenecek — boş bir klasör seçin",
     pngSeqZipNote: "Tarayıcınız dosyaları doğrudan bir klasöre kaydedemediği için kareler bunun yerine bir ZIP dosyasına paketlendi. Önce ZIP'i açın — DaVinci Resolve (ve diğer tüm düzenleyiciler) yalnızca PNG'lerden oluşan bir klasörü içe aktarabilir, ZIP'in kendisini değil — ardından çıkarılan klasörü görüntü dizisi olarak içe aktarın ve klibin kare hızını bu uygulamadaki fps ayarıyla eşleştirin.",
-    pngSeqFolderDone: "Kareler seçtiğiniz klasöre kaydedildi. Bu klasörü DaVinci Resolve'a görüntü dizisi olarak aktarın.",
+    pngSeqFolderDone: "Kareler seçtiğiniz klasöre kaydedildi. Bu klasörü DaVinci Resolve'a görüntü dizisi olarak aktarın ve klibin kare hızını bu uygulamadaki fps ayarıyla eşleştirin.",
     videoReady: "video hazır — indirmek için tıklayın",
+    zipReady: "ZIP hazır — indirmek için tıklayın",
+    loadFailed: "Bu dosya görsel olarak açılamadı:",
+    exportFailed: "Dışa aktarma başarısız oldu:",
     formatUnsupported: "Bu dışa aktarma biçimi tarayıcınız tarafından desteklenmiyor. Bunun yerine GIF veya diğer video biçimini deneyin."
   }
 };
@@ -596,6 +764,9 @@ let lang = "en";
 function t(k){ return STR[lang][k]; }
 function applyLang(){
   const s = STR[lang];
+  // The page's lang decides how CSS upper-cases text: without lang="tr" the
+  // browser turns "animasyon" into "ANIMASYON" instead of "ANİMASYON".
+  document.documentElement.lang = lang;
   document.getElementById('subtitle').textContent = s.subtitle;
   document.getElementById('lblSources').textContent = s.sources;
   document.getElementById('lblEdge').textContent = s.edge;
@@ -606,7 +777,11 @@ function applyLang(){
   document.getElementById('lblUpload3').textContent = s.upload3;
   document.getElementById('lblPaperChoice').textContent = s.paperChoice;
   document.getElementById('lblFgChoice').textContent = s.fgChoice;
+  document.getElementById('lblFgFade').textContent = s.fgFade;
   document.getElementById('lblNone').textContent = s.none;
+  document.querySelectorAll('.swatch[data-paper]').forEach((el)=>{ el.title = s.papers[el.dataset.paper]; });
+  document.getElementById('swFgDefault').title = s.wrinkles;
+  document.getElementById('swFgNone').title = s.none;
   document.getElementById('lblShadow').textContent = s.shadow;
   document.getElementById('lblShadowSize').textContent = s.shadowSize;
   document.getElementById('lblShadowBlur').textContent = s.shadowBlur;
@@ -627,7 +802,11 @@ function applyLang(){
   document.getElementById('lblOptPngSeq').textContent = s.optPngSeq;
   document.getElementById('footerNote').textContent = s.footer;
   document.getElementById('emptyMsg').innerHTML = s.empty;
-  setStatus(statusKey);
+  document.getElementById('hintPngSeq').textContent = canPickFolder ? s.pngSeqFolderHint : '';
+  UPLOAD_TAGS.forEach((id)=>{ if(!uploadNames[id]) document.getElementById(id).textContent = s.none; });
+  const link = document.getElementById('exportDownloadLink');
+  if(link.dataset.labelKey) link.textContent = t(link.dataset.labelKey);
+  renderStatus();
 }
 document.getElementById('langBtn').addEventListener('click', ()=>{
   lang = (lang === "en") ? "tr" : "en";
@@ -635,38 +814,56 @@ document.getElementById('langBtn').addEventListener('click', ()=>{
   applyLang();
 });
 
-let statusKey = "idle";
-// Sets the status dot + base label (idle / rendering / playing / ready).
-function setStatus(key, on){
-  statusKey = key;
-  document.getElementById('statusText').textContent = t(key);
-  document.getElementById('statusDot').classList.toggle('on', !!on);
+// Shows the name of a custom upload on its button, or "none" (translated)
+// when `name` is null because a built-in texture is in use instead.
+const UPLOAD_TAGS = ['tagUser', 'tagPaper', 'tagFg'];
+const uploadNames = {};
+function setUploadTag(id, name){
+  uploadNames[id] = name;
+  document.getElementById(id).textContent =
+    !name ? t('none') : name.length > 18 ? name.slice(0,15)+'…' : name;
 }
-// Appends extra detail after the current base status label, e.g. turning
-// "rendering" into "rendering (5/12)" while a GIF is being encoded, without
-// touching statusKey itself (so language switching mid-render still works).
+
+const canPickFolder = typeof window.showDirectoryPicker === 'function';
+
+// The status line is a base label (idle / rendering / playing / ready), an
+// on/off dot, and an optional detail such as "(5/12)". All three are kept so
+// that switching language only re-translates the line instead of resetting it.
+let statusKey = "idle", statusOn = false, statusDetail = '';
+function renderStatus(){
+  document.getElementById('statusText').textContent = t(statusKey) + (statusDetail ? ' ' + statusDetail : '');
+  document.getElementById('statusDot').classList.toggle('on', statusOn);
+}
+function setStatus(key, on){
+  statusKey = key; statusOn = !!on; statusDetail = '';
+  renderStatus();
+}
 function setStatusDetail(detail){
-  document.getElementById('statusText').textContent = t(statusKey) + (detail ? ' ' + detail : '');
+  statusDetail = detail || '';
+  renderStatus();
 }
 
 // ---------------- state ----------------
 let userImg = null, paperImg = null, fgImg = null;
 let animRunning = false;
 let rafHandle = null;
-let lastFrameTime = 0;
+let lastFrameNo = -1;
 let animStartTime = 0;
-let lastMaskRefresh = 0;
+let lastTear = -1;
+let exporting = false; // true while an export runs; the preview is paused and the controls are locked
 
 const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
 const MAX_EXPANSION = 50;
 
 // Reads a File (from an <input type=file>) into an <img>-ready Image object.
+// cb gets null if the file can't be read or isn't a valid image.
 function loadImageFile(file, cb){
   const reader = new FileReader();
+  reader.onerror = ()=> cb(null);
   reader.onload = (e)=>{
     const img = new Image();
     img.onload = ()=> cb(img);
+    img.onerror = ()=> cb(null);
     img.src = e.target.result;
   };
   reader.readAsDataURL(file);
@@ -675,7 +872,7 @@ function loadImageFile(file, cb){
 // Whenever the artwork, paper texture, or foreground overlay is about to
 // change (upload or built-in swatch pick), clear out everything tied to the
 // *previous* image first: stop any running animation loop (which otherwise
-// keeps compositing on its own schedule), drop the jagged-mask cache (it's
+// keeps compositing on its own schedule), drop the torn-edge cache (it's
 // built from the old artwork's alpha), forget the last composited frame,
 // and wipe the visible canvas's drawing buffer immediately. This guarantees
 // the old image can't linger on screen -- even momentarily -- while the new
@@ -683,7 +880,8 @@ function loadImageFile(file, cb){
 // it's used) then renders the new asset from a clean slate.
 function resetPreviewForNewAsset(){
   stopAnim();
-  maskCache = { key: null, canvas: null };
+  tornCache = { key: null };
+  shapeCache = { key: null };
   combinedCanvas = null;
   canvas.width = canvas.width; // clears the backing bitmap instantly
 }
@@ -699,15 +897,21 @@ function wireUpload(btnId, inputId, tagId, setter){
   btn.addEventListener('click', ()=> input.click());
   input.addEventListener('change', (e)=>{
     const f = e.target.files[0];
+    // Forget the choice right away: "change" only fires when the value
+    // differs, so otherwise picking the same file again (after trying a
+    // built-in swatch, or after editing it on disk) would do nothing.
+    e.target.value = '';
     if(!f) return;
     loadImageFile(f, (img)=>{
+      if(exporting) return; // an export started while the file was loading
+      if(!img){ alert(t('loadFailed') + ' ' + f.name); return; }
       // A new image (artwork, paper, or foreground) makes everything
       // currently on screen and cached stale -- stop any running preview
       // loop and wipe the canvas immediately so there's no chance of the
       // old image lingering, even for a frame, while the new one loads in.
       resetPreviewForNewAsset();
       setter(img);
-      document.getElementById(tagId).textContent = f.name.length > 18 ? f.name.slice(0,15)+'…' : f.name;
+      setUploadTag(tagId, f.name);
       btn.classList.add('filled');
       tryAutoPlay();
     });
@@ -718,54 +922,56 @@ wireUpload('btnUser','fileUser','tagUser', (img)=> { userImg = img; userImgVersi
 
 wireUpload('btnPaper','filePaper','tagPaper', (img)=>{
   paperImg = img;
-  document.querySelectorAll('#paperSwatchRow .swatch, .swatch[data-paper]').forEach(el=>el.classList.remove('active'));
-  tryAutoPlay();
+  document.querySelectorAll('.swatch[data-paper]').forEach(el=>el.classList.remove('active'));
 });
-wireUpload('btnFg','fileFg','tagFg', (img)=>{
+// The transparency slider only does something while there is an overlay.
+function setOverlay(img){
   fgImg = img;
+  document.getElementById('fgFade').disabled = !img;
+}
+wireUpload('btnFg','fileFg','tagFg', (img)=>{
+  setOverlay(img);
   document.querySelectorAll('.swatch[data-fg]').forEach(el=>el.classList.remove('active'));
-  tryAutoPlay();
 });
 
 // ---------------- built-in swatch pickers ----------------
-const builtinPaperImgs = {};   // 1,2,3 -> loaded Image (or null if the file is missing)
-let builtinFgImg = null;
-let builtinsLoaded = 0;
-const BUILTIN_ASSET_COUNT = 5;
-
-// Loads one of the embedded base64 built-in textures into an Image. Kept as
-// its own function (rather than inlined) so it can also gracefully handle a
-// load failure (onerror) if a data URI were ever malformed -- the built-in
-// swatch just stays unselectable rather than breaking the whole page.
-function loadDataUri(dataUri, cb){
-  const img = new Image();
-  img.onload = ()=> cb(img);
-  img.onerror = ()=> {
-    console.warn('Built-in texture failed to load: ' + dataUri + ' (place this file next to index.html)');
-    cb(null);
-  };
-  img.src = dataUri;
+// Full-size textures take a moment to draw, so each is only made when it's
+// first picked and then kept.
+const seamlessTextures = new WeakSet(); // the built-ins tile seamlessly; custom photos don't
+const builtins = {};
+function builtinTexture(id){
+  if(!builtins[id]){
+    builtins[id] = id === 'overlay' ? drawOverlay(TILE) : drawPaper(id, TILE);
+    seamlessTextures.add(builtins[id]);
+  }
+  return builtins[id];
 }
 
-document.getElementById('swPaper1').querySelector('img').src = PAPER1;
-document.getElementById('swPaper2').querySelector('img').src = PAPER2;
-document.getElementById('swPaper3').querySelector('img').src = PAPER3;
-document.getElementById('swPaper4').querySelector('img').src = PAPER4;
-document.getElementById('swFgDefault').querySelector('img').src = FG_DEFAULT;
-
-[1,2,3,4].forEach((n)=>{
-  loadDataUri(BUILTIN_PAPERS[n], (img)=> { builtinPaperImgs[n] = img; builtinsLoaded++; });
+// Swatches show a small, zoomed-in version of the same texture.
+function swatchImage(id){
+  const tile = id === 'overlay' ? drawOverlay(224) : drawPaper(id, 224);
+  const c = document.createElement('canvas');
+  c.width = c.height = 112;
+  const cx = c.getContext('2d');
+  cx.fillStyle = '#8D6F89'; // something for the see-through overlay to sit on
+  cx.fillRect(0, 0, 112, 112);
+  cx.drawImage(tile, -40, -40);
+  return c.toDataURL();
+}
+document.querySelectorAll('.swatch[data-paper]').forEach((el)=>{
+  el.querySelector('img').src = swatchImage(el.dataset.paper);
+  el.addEventListener('click', ()=> selectPaperSwatch(el.dataset.paper));
 });
-loadDataUri(FG_DEFAULT, (img)=> { builtinFgImg = img; builtinsLoaded++; });
+document.getElementById('swFgDefault').querySelector('img').src = swatchImage('overlay');
+document.querySelectorAll('.swatch[data-fg]').forEach((el)=> el.addEventListener('click', ()=> selectFgSwatch(el.dataset.fg)));
 
-function selectPaperSwatch(n){
-  if(!builtinPaperImgs[n]) return; // this built-in texture failed to load, nothing to select
+function selectPaperSwatch(id){
   document.querySelectorAll('.swatch[data-paper]').forEach(el=>{
-    el.classList.toggle('active', el.dataset.paper === String(n));
+    el.classList.toggle('active', el.dataset.paper === id);
   });
   resetPreviewForNewAsset();
-  paperImg = builtinPaperImgs[n];
-  document.getElementById('tagPaper').textContent = 'none';
+  paperImg = builtinTexture(id);
+  setUploadTag('tagPaper', null);
   document.getElementById('btnPaper').classList.remove('filled');
   tryAutoPlay();
 }
@@ -774,38 +980,17 @@ function selectFgSwatch(kind){
     el.classList.toggle('active', el.dataset.fg === kind);
   });
   resetPreviewForNewAsset();
-  fgImg = (kind === 'default') ? builtinFgImg : null;
-  document.getElementById('tagFg').textContent = 'none';
+  setOverlay(kind === 'default' ? builtinTexture('overlay') : null);
+  setUploadTag('tagFg', null);
   document.getElementById('btnFg').classList.remove('filled');
   tryAutoPlay();
 }
-document.getElementById('swPaper1').addEventListener('click', ()=> selectPaperSwatch(1));
-document.getElementById('swPaper2').addEventListener('click', ()=> selectPaperSwatch(2));
-document.getElementById('swPaper3').addEventListener('click', ()=> selectPaperSwatch(3));
-document.getElementById('swPaper4').addEventListener('click', ()=> selectPaperSwatch(4));
-document.getElementById('swFgDefault').addEventListener('click', ()=> selectFgSwatch('default'));
-document.getElementById('swFgNone').addEventListener('click', ()=> selectFgSwatch('none'));
 
-// On page load, once the embedded built-in textures have finished decoding,
-// pick paper #1 and "no foreground" as the defaults so paperImg is already
-// populated by the time the person uploads their artwork -- that's what
-// lets the very first artwork upload go straight into auto-play instead of
-// needing a paper texture picked first.
-(function initDefaults(){
-  const check = setInterval(()=>{
-    if(builtinsLoaded >= BUILTIN_ASSET_COUNT){
-      clearInterval(check);
-      fgImg = null;
-      document.getElementById('swFgNone').classList.add('active');
-      if(builtinPaperImgs[4]){
-        // Default to the blueprint texture rather than a plain paper scan.
-        paperImg = builtinPaperImgs[4];
-        document.getElementById('swPaper4').classList.add('active');
-      }
-      tryAutoPlay(); // in case artwork was already uploaded before this resolved
-    }
-  }, 30);
-})();
+// Start with the blueprint paper and no overlay, so the very first artwork
+// upload goes straight into playback. Drawn just after the page has appeared.
+document.getElementById('swPaper4').classList.add('active');
+document.getElementById('swFgNone').classList.add('active');
+setTimeout(()=>{ if(!paperImg) selectPaperSwatch('4'); }, 30);
 
 // ---------------- sliders ----------------
 // Wires a <input type=range> to its numeric readout span, and optionally an
@@ -820,6 +1005,7 @@ bindSlider('jaggedness','valJagged', ()=> renderStatic());
 bindSlider('expansion','valExpand', ()=> renderStatic());
 bindSlider('shadowSize','valShadowSize', ()=> renderStatic());
 bindSlider('shadowBlur','valShadowBlur', ()=> renderStatic());
+bindSlider('fgFade','valFgFade', ()=> renderStatic());
 bindSlider('wiggle','valWiggle');
 bindSlider('snap','valSnap');
 // Tilt has its own bidirectional binding (instead of bindSlider) so the
@@ -837,7 +1023,8 @@ bindSlider('snap','valSnap');
     }
   });
   num.addEventListener('blur', ()=>{
-    if(num.value === '' || isNaN(parseFloat(num.value))) num.value = range.value;
+    const v = parseFloat(num.value);
+    num.value = isNaN(v) ? range.value : Math.min(+num.max, Math.max(+num.min, v));
   });
 })();
 bindSlider('fps','valFps');
@@ -873,6 +1060,7 @@ function getParams(){
     expansion: +document.getElementById('expansion').value,
     shadowSize: +document.getElementById('shadowSize').value,
     shadowBlur: +document.getElementById('shadowBlur').value,
+    fgOpacity: 1 - document.getElementById('fgFade').value/100, // the slider counts transparency
     wiggle: +document.getElementById('wiggle').value,
     snap: +document.getElementById('snap').value,
     tilt: +document.getElementById('tiltNum').value,
@@ -881,8 +1069,11 @@ function getParams(){
     // Frame count is derived from the duration the user actually wants,
     // rather than the other way around -- this is what every export loop
     // (GIF/WebM/PNG-sequence) and the live preview's loop-phase math read.
-    frames: Math.max(1, Math.round((duration > 0 ? duration : 3) * fps))
+    frames: frameCount(duration, fps)
   };
+}
+function frameCount(duration, fps){
+  return Math.max(1, Math.round((duration > 0 ? duration : 3) * fps));
 }
 
 // ---------------- organic motion (replaces plain per-frame random jitter + single sine tilt) ----------------
@@ -963,21 +1154,24 @@ function evalHarmonics(harms, t){
 //   angle -- smooth harmonic tilt (driven by "tilt"), applied to the whole
 //     rigid piece alongside artOx/artOy.
 function motionAt(seed, t, p){
-  const maxOffset = MAX_EXPANSION - 5;
-  const clampOffset = (v)=> Math.max(-maxOffset, Math.min(maxOffset, v));
+  // No clamping: evalHarmonics() never leaves [-1, 1], so these stay within
+  // the wiggle slider's range, and the textures are built with that much
+  // spare margin (TEXTURE_MARGIN). Clamping lower than the slider's maximum
+  // made the texture freeze at the limit for part of every loop.
   return {
-    paperOx: clampOffset(evalHarmonics(seed.x, t) * p.wiggle),
-    paperOy: clampOffset(evalHarmonics(seed.y, t) * p.wiggle),
-    fgOx: fgImg ? clampOffset(evalHarmonics(seed.fgX, t) * p.wiggle) : 0,
-    fgOy: fgImg ? clampOffset(evalHarmonics(seed.fgY, t) * p.wiggle) : 0,
+    paperOx: evalHarmonics(seed.x, t) * p.wiggle,
+    paperOy: evalHarmonics(seed.y, t) * p.wiggle,
+    fgOx: evalHarmonics(seed.fgX, t) * p.wiggle,
+    fgOy: evalHarmonics(seed.fgY, t) * p.wiggle,
     // Not rounded to whole pixels: snap's range is intentionally sub-pixel
     // (0-2px) for a subtle jitter rather than a violent jump, and
     // Math.round() would flatten most of that range straight down to 0.
-    artOx: clampOffset((Math.random()-0.5) * 2 * p.snap),
-    artOy: clampOffset((Math.random()-0.5) * 2 * p.snap),
+    artOx: (Math.random()-0.5) * 2 * p.snap,
+    artOy: (Math.random()-0.5) * 2 * p.snap,
     angle: evalHarmonics(seed.angle, t) * p.tilt
   };
 }
+const NO_MOTION = { paperOx:0, paperOy:0, fgOx:0, fgOy:0, artOx:0, artOy:0, angle:0 };
 
 // ---------------- core compositing ----------------
 
@@ -995,259 +1189,417 @@ function centeredCanvas(img, W, H, angleDeg){
   return c;
 }
 
-// "cover fit" an image into W x H (like ImageOps.fit) onto a fresh canvas
-function fitCover(img, W, H){
-  const c = document.createElement('canvas');
-  c.width = W; c.height = H;
-  const cx = c.getContext('2d');
+// Works out every canvas size for a set of parameters.
+//   W, H       -- the untilted piece: artwork + torn border + shadow
+//   outW, outH -- the finished frame: the same, grown just enough that the
+//                 most tilted / most shifted frame still fits, so nothing is
+//                 cut off. Identical for every frame of a loop.
+function layoutFor(p){
+  const reach = p.expansion + (p.jaggedness > 0 ? Math.ceil(tearReach(p.jaggedness, 0).out) + 3 : 1);
+  const margin = Math.max(MAX_EXPANSION, reach);
+  const pad = Math.ceil(p.shadowSize + p.shadowBlur);
+  const W = userImg.width + (margin + pad)*2;
+  const H = userImg.height + (margin + pad)*2;
+
+  const halfW = userImg.width/2 + reach + pad;
+  const halfH = userImg.height/2 + reach + pad;
+  const maxAngle = Math.abs(p.tilt) * Math.PI/180;
+  // Half-extent of the rotated box along one axis; it peaks when the box's
+  // diagonal lines up with that axis.
+  const extent = (along, across)=>{
+    const a = Math.min(maxAngle, Math.atan2(across, along));
+    return along*Math.cos(a) + across*Math.sin(a) + Math.abs(p.snap) + 1;
+  };
+  return {
+    W, H,
+    outW: W + 2*Math.max(0, Math.ceil(extent(halfW, halfH) - W/2)),
+    outH: H + 2*Math.max(0, Math.ceil(extent(halfH, halfW) - H/2))
+  };
+}
+
+// Paper/overlay textures slide by up to the wiggle slider's maximum (100px).
+// They're drawn once, scaled to cover W x H, with that much spare margin on
+// every side, so sliding never exposes an edge. The spare area is filled by
+// repeating the texture: built-ins tile seamlessly as they are, custom photos
+// are mirrored so there is no hard line where one copy meets the next.
+const TEXTURE_MARGIN = 100;
+const textureCache = {};
+function getTexture(slot, img, W, H){
+  const hit = textureCache[slot];
+  if(hit && hit.img === img && hit.W === W && hit.H === H) return hit.canvas;
+
+  const mirror = !seamlessTextures.has(img);
   const scale = Math.max(W / img.width, H / img.height);
-  const sw = W/scale, sh = H/scale;
-  const sx = (img.width - sw)/2, sy = (img.height - sh)/2;
-  cx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+  const tw = Math.max(1, Math.round(img.width*scale)), th = Math.max(1, Math.round(img.height*scale));
+  const c = document.createElement('canvas');
+  c.width = W + TEXTURE_MARGIN*2; c.height = H + TEXTURE_MARGIN*2;
+  const cx = c.getContext('2d');
+  cx.imageSmoothingQuality = 'high'; // keeps fine creases from flickering when scaled down
+  const x0 = TEXTURE_MARGIN + Math.round((W - tw)/2), y0 = TEXTURE_MARGIN + Math.round((H - th)/2);
+  for(let i = -Math.ceil(x0/tw); x0 + i*tw < c.width; i++){
+    for(let j = -Math.ceil(y0/th); y0 + j*th < c.height; j++){
+      const flipX = mirror && (i & 1), flipY = mirror && (j & 1);
+      cx.setTransform(flipX ? -1 : 1, 0, 0, flipY ? -1 : 1,
+                      x0 + i*tw + (flipX ? tw : 0), y0 + j*th + (flipY ? th : 0));
+      cx.drawImage(img, 0, 0, tw, th);
+    }
+  }
+  textureCache[slot] = { img, W, H, canvas: c };
   return c;
 }
 
-// Cache: rebuilding the jagged mask is a heavy per-pixel operation (dilation +
-// erosion + edge jitter). It only needs to change when jaggedness, expansion,
-// or the artwork itself changes -- NOT every animation frame (the wiggle is
-// just a texture offset, it doesn't need a fresh mask each time).
-let maskCache = { key: null, canvas: null };
-function getCachedMask(art, W, H, jaggedness, expansion){
-  const key = jaggedness + '_' + expansion + '_' + W + '_' + H + '_' + userImgVersion;
-  if(maskCache.key === key){ return maskCache.canvas; }
-  const m = buildJaggedMask(art, W, H, jaggedness, expansion);
-  maskCache = { key, canvas: m };
-  return m;
+// The torn edge is made in steps, cached separately:
+//  - the artwork's outline grown by "expansion", and how far every pixel near
+//    that outline is from it (buildShape, measureEdge). Only changes with the
+//    artwork, expansion or canvas size.
+//  - the tear itself (tearEdge), redone every time the edge is re-torn during
+//    playback by clearing tornCache.key.
+let shapeCache = { key: null };
+function getCachedShape(art, W, H, expansion){
+  const key = expansion + '_' + W + '_' + H + '_' + userImgVersion;
+  if(shapeCache.key !== key) shapeCache = Object.assign({ key }, buildShape(art, W, H, expansion));
+  return shapeCache;
+}
+// { mask: the paper's outline, rim: the exposed white fibre along it, or null
+// when jaggedness is 0 -- a clean cut, as with scissors }
+let tornCache = { key: null };
+function getTornPaper(art, W, H, p){
+  const key = p.jaggedness + '_' + p.expansion + '_' + W + '_' + H + '_' + userImgVersion;
+  if(tornCache.key !== key){
+    const shape = getCachedShape(art, W, H, p.expansion);
+    tornCache = Object.assign({ key }, p.jaggedness > 0
+      ? tearEdge(shape, W, H, p.jaggedness, p.expansion, getTexture('paper', paperImg, W, H))
+      : { mask: shape.canvas, rim: null });
+  }
+  return tornCache;
+}
+let artCache = { key: null, canvas: null };
+function getCachedArt(W, H){
+  const key = W + '_' + H + '_' + userImgVersion;
+  if(artCache.key !== key) artCache = { key, canvas: centeredCanvas(userImg, W, H, 0) };
+  return artCache.canvas;
 }
 
-// build jagged torn-paper alpha mask, sized W x H, based on the centered artwork's alpha
-function buildJaggedMask(artCanvas, W, H, jaggedness, expansion){
-  const srcCtx = artCanvas.getContext('2d');
-  const src = srcCtx.getImageData(0,0,W,H);
-  const n = W*H;
-  let mask = new Uint8Array(n); // binary 0/1
-  for(let i=0;i<n;i++){ mask[i] = src.data[i*4+3] > 10 ? 1 : 0; }
-
-  // dilation (expansion) via repeated 3x3 max
-  let cur = mask;
-  for(let it=0; it<expansion; it++){
-    const next = new Uint8Array(n);
-    for(let y=0;y<H;y++){
-      for(let x=0;x<W;x++){
-        const idx = y*W+x;
-        if(cur[idx]){ next[idx]=1; continue; }
-        let hit = 0;
-        for(let dy=-1;dy<=1 && !hit;dy++){
-          const yy=y+dy; if(yy<0||yy>=H) continue;
-          for(let dx=-1;dx<=1;dx++){
-            const xx=x+dx; if(xx<0||xx>=W) continue;
-            if(cur[yy*W+xx]){ hit=1; break; }
-          }
-        }
-        next[idx]=hit;
-      }
-    }
-    cur = next;
-  }
-  const dilated = cur;
-
-  if(jaggedness <= 0){
-    return maskArrayToCanvas(dilated, W, H);
-  }
-
-  // erosion by 1 (3x3 min) to find edge band
-  const eroded = new Uint8Array(n);
+// Grows the artwork's outline by `expansion` pixels in every direction and
+// collects the pixels along the grown outline's edge. A (2r+1)-wide square is
+// grown one axis at a time from the distance to the last solid pixel seen, so
+// the cost doesn't depend on the expansion setting.
+function buildShape(artCanvas, W, H, expansion){
+  const px = artCanvas.getContext('2d').getImageData(0,0,W,H).data;
+  const rows = new Uint8Array(W*H), grown = new Uint8Array(W*H);
   for(let y=0;y<H;y++){
-    for(let x=0;x<W;x++){
-      const idx = y*W+x;
-      if(!dilated[idx]){ eroded[idx]=0; continue; }
-      let all = 1;
-      for(let dy=-1;dy<=1 && all;dy++){
-        const yy=y+dy; if(yy<0||yy>=H){ all=0; break; }
-        for(let dx=-1;dx<=1;dx++){
-          const xx=x+dx;
-          if(xx<0||xx>=W || !dilated[yy*W+xx]){ all=0; break; }
-        }
-      }
-      eroded[idx]=all;
+    const o = y*W;
+    for(let x=0, last=-1e9; x<W; x++){
+      if(px[(o+x)*4+3] > 10) last = x;
+      if(x-last <= expansion) rows[o+x] = 1;
+    }
+    for(let x=W-1, last=1e9; x>=0; x--){
+      if(px[(o+x)*4+3] > 10) last = x;
+      if(last-x <= expansion) rows[o+x] = 1;
     }
   }
-
-  const jagged = new Uint8Array(dilated); // start from dilated mask
-  const maskCanvas = maskArrayToCanvas(jagged, W, H);
-  const mctx = maskCanvas.getContext('2d');
-  mctx.fillStyle = '#fff';
-
-  for(let y=0;y<H;y+=1){
-    for(let x=0;x<W;x+=1){
-      const idx=y*W+x;
-      if(dilated[idx] && !eroded[idx]){
-        // edge pixel: draw a small jittered triangle
-        const dx = (Math.random()-0.5) * jaggedness * 2;
-        const dy = (Math.random()-0.5) * jaggedness * 2;
-        const nx = Math.min(W-1, Math.max(0, x+dx));
-        const ny = Math.min(H-1, Math.max(0, y+dy));
-        const size = 2 + Math.random() * Math.max(2, jaggedness/2);
-        mctx.beginPath();
-        mctx.moveTo(nx, ny);
-        mctx.lineTo(nx + (Math.random()-0.5)*size*2, ny + (Math.random()-0.5)*size*2);
-        mctx.lineTo(nx + (Math.random()-0.5)*size*2, ny + (Math.random()-0.5)*size*2);
-        mctx.closePath();
-        mctx.fill();
-      }
-    }
+  const lastY = new Int32Array(W).fill(-1e9);
+  for(let y=0;y<H;y++) for(let x=0, i=y*W; x<W; x++, i++){
+    if(rows[i]) lastY[x] = y;
+    if(y-lastY[x] <= expansion) grown[i] = 1;
+  }
+  lastY.fill(1e9);
+  for(let y=H-1;y>=0;y--) for(let x=0, i=y*W; x<W; x++, i++){
+    if(rows[i]) lastY[x] = y;
+    if(lastY[x]-y <= expansion) grown[i] = 1;
   }
 
-  // soften + threshold
-  const blurred = document.createElement('canvas');
-  blurred.width = W; blurred.height = H;
-  const bctx = blurred.getContext('2d');
-  bctx.filter = 'blur(1.1px)';
-  bctx.drawImage(maskCanvas, 0, 0);
-  bctx.filter = 'none';
-
-  const bd = bctx.getImageData(0,0,W,H);
-  for(let i=0;i<n;i++){
-    const a = bd.data[i*4+3];
-    const v = a > 96 ? 255 : 0;
-    bd.data[i*4]=255; bd.data[i*4+1]=255; bd.data[i*4+2]=255; bd.data[i*4+3]=v;
+  // edge = solid pixels with at least one empty neighbour
+  const edge = [];
+  for(let y=0;y<H;y++) for(let x=0, i=y*W; x<W; x++, i++){
+    if(!grown[i]) continue;
+    if(x===0 || y===0 || x===W-1 || y===H-1 ||
+       !(grown[i-1] && grown[i+1] && grown[i-W-1] && grown[i-W] && grown[i-W+1] &&
+         grown[i+W-1] && grown[i+W] && grown[i+W+1])) edge.push(i);
   }
-  bctx.putImageData(bd,0,0);
-  return blurred;
+  // white where there's paper; tearEdge() only has to touch the band's pixels
+  const pixels = new ImageData(W, H);
+  new Uint32Array(pixels.data.buffer).fill(0x00FFFFFF);
+  for(let i=0;i<grown.length;i++) if(grown[i]) pixels.data[i*4+3] = 255;
+  return { canvas: pixelsToCanvas(pixels), pixels, band: measureEdge(grown, edge, W, H, expansion) };
 }
 
-// Converts a plain 0/1 Uint8Array (one entry per pixel) into a white/transparent
-// canvas -- i.e. turns a binary mask array into something drawImage() can use.
-function maskArrayToCanvas(arr, W, H){
-  const c = document.createElement('canvas');
-  c.width=W; c.height=H;
-  const cx = c.getContext('2d');
-  const id = cx.createImageData(W,H);
-  for(let i=0;i<arr.length;i++){
-    id.data[i*4]=255; id.data[i*4+1]=255; id.data[i*4+2]=255;
-    id.data[i*4+3]= arr[i] ? 255 : 0;
+// How far a tear can wander from the outline: `out` is the furthest the paper
+// can reach past it, `in` the deepest it can bite. The bite is limited by the
+// expansion, so there is always some paper left around the artwork.
+function tearReach(jaggedness, expansion){
+  return { out: jaggedness*1.15 + 1, in: Math.min(jaggedness*1.15 + 1, expansion*0.6) };
+}
+// The widest strip of bare fibre a tear can expose.
+const rimWidth = (jaggedness)=> 2.5 + jaggedness*0.75;
+
+// Lists every pixel close enough to the outline to be touched by a tear, with
+// its distance to it in pixels (positive inside the shape, negative outside).
+// Distances spread outwards from the edge pixels: each pixel hands the edge
+// pixel it's closest to on to its neighbours, so only this band is visited.
+function measureEdge(grown, edge, W, H, expansion){
+  const farOut = tearReach(30, 0).out + 3, farIn = tearReach(30, 50).in + rimWidth(30) + 3; // at the sliders' maximum
+  const best = new Int32Array(W*H).fill(1e9), from = new Int32Array(W*H);
+  let front = edge;
+  for(const i of edge){ best[i] = 0; from[i] = i; }
+  while(front.length){
+    const next = [];
+    for(const i of front){
+      const s = from[i], sx = s%W, sy = (s/W)|0, x = i%W, y = (i/W)|0;
+      for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+        const nx = x+dx, ny = y+dy;
+        if(nx<0 || ny<0 || nx>=W || ny>=H) continue;
+        const j = ny*W+nx, d = (nx-sx)*(nx-sx) + (ny-sy)*(ny-sy), far = grown[j] ? farIn : farOut;
+        if(d >= best[j] || d > far*far) continue;
+        if(best[j] === 1e9 || best[j] > d) next.push(j);
+        best[j] = d; from[j] = s;
+      }
+    }
+    front = next;
   }
-  cx.putImageData(id,0,0);
+  let n = 0;
+  for(let i=0;i<best.length;i++) if(best[i] < 1e9) n++;
+  const at = new Int32Array(n), dist = new Float32Array(n), where = new Int32Array(W*H).fill(-1);
+  for(let i=0, k=0;i<best.length;i++) if(best[i] < 1e9){
+    at[k] = i; dist[k] = grown[i] ? Math.sqrt(best[i]) + 0.5 : 0.5 - Math.sqrt(best[i]); where[i] = k++;
+  }
+
+  // Nobody tears a perfect corner. Averaging the distance over a ring around
+  // each pixel changes nothing along a straight edge but knocks corners off.
+  const blunt = new Float32Array(n), r = Math.round(Math.min(11, expansion*0.7)), q = Math.round(r*0.7);
+  const ring = [r, -r, r*W, -r*W, q*W+q, q*W-q, -q*W+q, -q*W-q];
+  for(let k=0;k<n;k++){
+    let sum = 0;
+    for(const o of ring){
+      const j = where[at[k]+o];
+      sum += j >= 0 ? dist[j] : grown[at[k]+o] ? farIn : -farOut;
+    }
+    blunt[k] = Math.min(dist[k], sum/8);
+  }
+  return { at, dist, blunt, where };
+}
+
+// Narrows that band down to the pixels the current sliders can touch, so
+// re-tearing during playback only visits those.
+function getTearBand(shape, W, H, jaggedness, expansion){
+  if(shape.tearBand && shape.tearBand.jaggedness === jaggedness) return shape.tearBand;
+  const all = shape.band, reach = tearReach(jaggedness, expansion);
+  const lo = -reach.out - 1, hi = reach.in + rimWidth(jaggedness) + 2.5;
+  let n = 0;
+  for(const d of all.dist) if(d >= lo && d <= hi) n++;
+  const at = new Int32Array(n), dist = new Float32Array(n), blunt = new Float32Array(n);
+  const where = new Int32Array(W*H).fill(-1);
+  for(let i=0, k=0;i<all.at.length;i++) if(all.dist[i] >= lo && all.dist[i] <= hi){
+    at[k] = all.at[i]; dist[k] = all.dist[i]; blunt[k] = all.blunt[i]; where[at[k]] = k++;
+  }
+  // which band pixels are next to each other: left, right, above, below
+  const near = new Int32Array(n*4);
+  for(let k=0;k<n;k++){
+    near[k*4] = where[at[k]-1]; near[k*4+1] = where[at[k]+1];
+    near[k*4+2] = where[at[k]-W]; near[k*4+3] = where[at[k]+W];
+  }
+  // a fresh copy of the untorn shape to draw this band into
+  const pixels = new ImageData(new Uint8ClampedArray(shape.pixels.data), W, H);
+  return shape.tearBand = { jaggedness, at, dist, blunt, near, state: new Uint8Array(n), inside: new Float32Array(n),
+    queue: new Int32Array(n), pixels, rim: new ImageData(W, H) };
+}
+
+// Smooth random bumps in [-1, 1], about `size` pixels apart, turned by `angle`
+// so that no layer lines up with the pixel grid or with another layer.
+function makeBumps(rnd, size, angle){
+  const value = Float32Array.from({ length: 256 }, ()=> rnd()*2 - 1);
+  const mix = Uint8Array.from({ length: 256 }, ()=> rnd()*256);
+  const c = Math.cos(angle)/size, s = Math.sin(angle)/size;
+  return (x, y)=>{
+    const u = x*c - y*s + 512, v = x*s + y*c + 512, i = Math.floor(u), j = Math.floor(v);
+    let a = u-i, b = v-j;
+    a = a*a*(3-2*a); b = b*b*(3-2*b);
+    const p = mix[i & 255], q = mix[i+1 & 255];
+    const top = value[p+j & 255]*(1-a) + value[q+j & 255]*a;
+    const bot = value[p+j+1 & 255]*(1-a) + value[q+j+1 & 255]*a;
+    return top + (bot-top)*b;
+  };
+}
+
+// Tears a shape along its outline, the way paper really tears: the edge is one
+// unbroken line that wanders, with smaller snags and fine fibre on top, and
+// along it the printed surface peels back to show a strip of pale raw fibre.
+// Two kinds of randomness are mixed: `own` always comes out the same, so the
+// sheet keeps its character, and `now` is new for each tear, so it's alive.
+function tearEdge(shape, W, H, jaggedness, expansion, paperTexture){
+  const band = getTearBand(shape, W, H, jaggedness, expansion);
+  const { at, dist, blunt, near, state, inside, queue } = band, n = at.length;
+  const reach = tearReach(jaggedness, expansion), rimMax = rimWidth(jaggedness);
+  const own = seededRandom(4711), now = Math.random;
+  const wander = makeBumps(own, 44 + jaggedness*5, 0.5), drift = makeBumps(now, 38 + jaggedness*4, 1.1);
+  const snag = makeBumps(own, 13 + jaggedness*1.3, 2.0), snagNow = makeBumps(now, 11 + jaggedness*1.1, 0.8);
+  const nick = makeBumps(now, 5 + jaggedness*0.35, 2.6), fuzz = makeBumps(now, 2.2, 0.3);
+  const peel = makeBumps(own, 34 + jaggedness*3, 1.7), peelNow = makeBumps(now, 9 + jaggedness*0.6, 0.2), fray = makeBumps(now, 3, 1.3);
+
+  // inside[k]: how far pixel k is from the torn line; negative = torn away
+  for(let k=0;k<n;k++){
+    const d = dist[k];
+    const x = at[k]%W, y = (at[k]/W)|0;
+    let v = wander(x,y)*0.52 + drift(x,y)*0.20
+          + (0.45 - Math.abs(snag(x,y)))*0.36 + snagNow(x,y)*0.17 // |bumps| make creased, pointed snags
+          + nick(x,y)*0.10;
+    v = Math.max(-1, Math.min(1, v));
+    inside[k] = blunt[k] + (v+1)/2*(reach.out+reach.in) - reach.in + fuzz(x,y)*0.55;
+    if(d > reach.in) inside[k] = Math.max(inside[k], d - reach.in); // never bites deeper than this
+  }
+
+  // Sort out what is paper and what is air, so that the sheet stays in one
+  // piece. Each step spreads from known pixels to their neighbours.
+  const VOID = 0, SOLID = 1, PAPER = 2, AIR = 3, FRINGE = 4, EDGE = 5, RIM = 6;
+  const spread = (from, over, to, steps)=>{
+    let end = 0;
+    for(let k=0;k<n;k++) if(state[k] === from) for(let e=k*4;e<k*4+4;e++){
+      const j = near[e];
+      if(j >= 0 && state[j] === over){ state[j] = to; queue[end++] = j; }
+    }
+    for(let start=0, round=1; start<end && round<steps; round++){
+      for(const stop=end; start<stop; start++) for(let e=queue[start]*4, last=e+4;e<last;e++){
+        const j = near[e];
+        if(j >= 0 && state[j] === over){ state[j] = to; queue[end++] = j; }
+      }
+    }
+  };
+  for(let k=0;k<n;k++) state[k] = dist[k] > reach.in ? PAPER : dist[k] < -reach.out ? AIR : inside[k] > -0.5 ? SOLID : VOID;
+  // Paper: what is never torn, plus everything attached to it by more than a
+  // thread. Shaving a pixel off all round first makes every thread disappear.
+  spread(VOID, SOLID, FRINGE, 1);
+  spread(AIR, SOLID, FRINGE, 1);
+  spread(PAPER, SOLID, PAPER, Infinity);
+  spread(PAPER, FRINGE, PAPER, 2);
+  for(let k=0;k<n;k++) if(state[k] === SOLID || state[k] === FRINGE) state[k] = VOID; // loose scraps: gone
+  // Air: the same test the other way round. Pinholes, and slits too narrow
+  // to stay open between two parts of the artwork, get filled with paper.
+  spread(PAPER, VOID, FRINGE, 2);
+  spread(AIR, VOID, AIR, Infinity);
+  spread(AIR, FRINGE, AIR, 3);
+  for(let k=0;k<n;k++) if(state[k] !== AIR) state[k] = PAPER;
+  // Only paper next to air has a soft edge, and bare fibre a bit further in.
+  spread(AIR, PAPER, EDGE, 3);
+  spread(EDGE, PAPER, RIM, Math.ceil(rimMax*1.4));
+
+  // The fibre is almost white, with a hint of the paper's own color.
+  const tone = averageColor(paperTexture).map(c=> 250 + (c-250)*0.13);
+  const mask = band.pixels.data, rim = band.rim.data;
+  for(let k=0;k<n;k++){
+    const i = at[k]*4, v = inside[k];
+    const a = state[k] === AIR ? 0 : state[k] === EDGE ? Math.max(0, Math.min(1, v + 0.5)) : 1;
+    mask[i+3] = a*255;
+    rim[i+3] = 0;
+    if(!a || v > rimMax + 2 || state[k] === PAPER) continue;
+
+    const x = at[k]%W, y = (at[k]/W)|0;
+    const open = Math.max(0, Math.min(1, 0.52 + peel(x,y)*0.75)); // wide in some places, almost closed in others
+    const width = 0.9 + rimMax*open*(0.78 + peelNow(x,y)*0.22) + fray(x,y)*(0.5 + open*1.1);
+    const depth = width - v; // how far outside the printed surface this pixel is
+    if(depth > 0){
+      // The fibre slopes down to the edge: light from the top left, as in the
+      // paper's folds, catches the slopes facing it.
+      const l = near[k*4], r = near[k*4+1], u = near[k*4+2], b = near[k*4+3];
+      const facing = l>=0 && r>=0 && u>=0 && b>=0 ? (dist[r]-dist[l])*0.5*0.6 + (dist[b]-dist[u])*0.5*0.8 : 0;
+      const shade = facing*7 - 11*Math.min(1, depth/(width+1)) + (now()-0.5)*16 + fray(y,x)*5;
+      rim[i] = tone[0]+shade; rim[i+1] = tone[1]+shade; rim[i+2] = tone[2]+shade;
+      rim[i+3] = 255*Math.min(1, depth*0.8);
+    } else if(depth > -1.6 && open > 0.15){
+      // the printed layer's own thickness: a thin shadow line where it ends
+      rim[i] = 20; rim[i+1] = 12; rim[i+2] = 20;
+      rim[i+3] = 46*(1 + depth/1.6);
+    }
+  }
+  return { mask: pixelsToCanvas(band.pixels), rim: pixelsToCanvas(band.rim) };
+}
+
+function averageColor(source){
+  const c = document.createElement('canvas');
+  c.width = c.height = 8;
+  const cx = c.getContext('2d', { willReadFrequently: true });
+  cx.imageSmoothingQuality = 'high';
+  cx.drawImage(source, 0, 0, 8, 8);
+  const px = cx.getImageData(0,0,8,8).data, sum = [0,0,0];
+  for(let i=0;i<px.length;i+=4) for(let ch=0;ch<3;ch++) sum[ch] += px[i+ch]/64;
+  return sum;
+}
+
+function pixelsToCanvas(imageData){
+  const c = document.createElement('canvas');
+  c.width = imageData.width; c.height = imageData.height;
+  c.getContext('2d').putImageData(imageData, 0, 0);
   return c;
 }
 
-// Rotate an already-composited canvas rigidly around its own center, into a
-// new canvas of the SAME dimensions (content near the corners can clip,
-// same as the padding budget already reserved via MAX_EXPANSION/shadow pad).
-// Rotating the finished torn+paper+shadow image as one rigid piece is both
-// correct (a torn scrap of paper tilts as a whole, edges and all) and cheap
-// -- unlike rebuilding the per-pixel jagged mask from a pre-rotated source,
-// which is what made tilt too expensive to run every animation frame.
-// Rotate (and now also translate) an already-composited canvas rigidly as
-// one piece, into a new canvas of the SAME dimensions (content near the
-// edges can clip, same as the padding budget already reserved via
-// MAX_EXPANSION/shadow pad). Doing this to the finished torn+paper+shadow
-// image as one rigid unit is both correct (a torn scrap of paper tilts AND
-// shifts as a whole, edges and shadow along with it) and cheap -- unlike
-// rebuilding the per-pixel jagged mask from a pre-shifted/pre-rotated
-// source, which is what made tilt (and now translation) too expensive to
-// run every animation frame if done any other way.
-function rotateInPlace(src, angleDeg, ox, oy){
-  ox = ox || 0; oy = oy || 0;
-  if(!angleDeg && !ox && !oy) return src;
-  const w = src.width, h = src.height;
+// Rotate and translate an already-composited canvas rigidly, as one piece,
+// centered in a new canvas of outW x outH (see layoutFor). Doing this to the
+// finished torn+paper+shadow image is both correct (a torn scrap of paper
+// tilts and shifts as a whole, edges and shadow along with it) and cheap --
+// unlike rebuilding the per-pixel torn mask from a pre-rotated source,
+// which would be too expensive to run every animation frame.
+function placePiece(src, angleDeg, ox, oy, outW, outH){
+  if(!angleDeg && !ox && !oy && outW === src.width && outH === src.height) return src;
   const c = document.createElement('canvas');
-  c.width = w; c.height = h;
+  c.width = outW; c.height = outH;
   const cx = c.getContext('2d');
-  cx.translate(w/2 + ox, h/2 + oy);
+  cx.translate(outW/2 + ox, outH/2 + oy);
   if(angleDeg) cx.rotate(angleDeg * Math.PI/180);
-  cx.drawImage(src, -w/2, -h/2);
+  cx.drawImage(src, -src.width/2, -src.height/2);
   return c;
 }
 
-// draw `fittedCanvas` into `targetCtx` (WxH) using pattern-repeat with an offset, to emulate PIL's toroidal ImageChops.offset
-function drawWrapped(targetCtx, fittedCanvas, W, H, ox, oy){
-  const pat = targetCtx.createPattern(fittedCanvas, 'repeat');
-  targetCtx.save();
-  targetCtx.translate(ox, oy);
-  targetCtx.fillStyle = pat;
-  // fill enough area to cover the canvas regardless of translation direction
-  targetCtx.fillRect(-W, -H, W*3, H*3);
-  targetCtx.restore();
-}
-
-// Full composite. angleDeg rigidly rotates the finished torn+paper(+shadow)
-// piece as a whole (see rotateInPlace) -- used for the tilt wobble in both
-// the live preview and GIF export.
-// shadowSize/shadowBlur add a drop shadow behind the whole torn-paper composite.
-// paperOx/paperOy shift only the paper texture visible through the torn
-// mask (a "wiggle" cosmetic detail -- the grain sliding slightly under a
-// fixed piece of paper). artOx/artOy instead physically translate the
-// whole finished piece -- artwork, mask, paper cutout, and shadow together
-// -- exactly the way angleDeg physically rotates it. These are
-// deliberately two different things now: wiggle should only ever move the
-// paper's own texture, never the artwork itself; only snap (artOx/artOy)
-// is allowed to move the artwork.
-function composite(jaggedness, expansion, paperOx, paperOy, fgOx, fgOy, angleDeg, shadowSize, shadowBlur, artOx, artOy){
+// Full composite of one frame. `p` is getParams(), `m` is motionAt() (or
+// NO_MOTION). m.angle and m.artOx/artOy move the whole finished piece --
+// artwork, mask, paper and shadow together (see placePiece). m.paperOx/
+// paperOy only slide the paper texture visible through the torn mask, and
+// m.fgOx/fgOy the overlay: "wiggle" never moves the artwork itself, only
+// "snap" and "tilt" do. Because of that split the torn mask can always come
+// from cache, which is what makes this cheap enough to run every frame.
+function composite(p, m){
   if(!userImg) return null;
-  shadowSize = shadowSize || 0;
-  shadowBlur = shadowBlur || 0;
-  artOx = artOx || 0;
-  artOy = artOy || 0;
-  const pad = Math.ceil(shadowSize + shadowBlur);
-  const W = userImg.width + MAX_EXPANSION*2 + pad*2;
-  const H = userImg.height + MAX_EXPANSION*2 + pad*2;
-
-  const art = centeredCanvas(userImg, W, H, 0);
+  const { W, H, outW, outH } = layoutFor(p);
+  const art = getCachedArt(W, H);
 
   const out = document.createElement('canvas');
   out.width = W; out.height = H;
   const octx = out.getContext('2d');
 
   if(paperImg){
-    // Art is always built centered and unrotated at this stage -- tilt AND
-    // the snap position offset (artOx, artOy) are applied as a single rigid
-    // transform of the finished composite (see rotateInPlace below), so the
-    // jagged mask can always come from cache regardless of angleDeg/artOx/
-    // artOy. This is what makes it cheap enough to animate every frame: the
-    // actual artwork+mask+paper-cutout+shadow all move and tilt together as
-    // one physical scrap of paper, without ever needing to rebuild the
-    // (relatively expensive) per-pixel jagged mask mid-loop. The paper
-    // texture's own drift (paperOx/paperOy) is separate and only affects
-    // what's drawn *inside* that mask, further down.
-    const mask = getCachedMask(art, W, H, jaggedness, expansion);
-    const paperFitted = fitCover(paperImg, W, H);
-
-    const paperLayer = document.createElement('canvas');
-    paperLayer.width = W; paperLayer.height = H;
-    const plctx = paperLayer.getContext('2d');
-    plctx.drawImage(mask, 0, 0);
-    plctx.globalCompositeOperation = 'source-in';
-    drawWrapped(plctx, paperFitted, W, H, paperOx, paperOy);
-    plctx.globalCompositeOperation = 'source-over';
-
-    octx.drawImage(paperLayer, 0, 0);
+    const torn = getTornPaper(art, W, H, p);
+    octx.drawImage(torn.mask, 0, 0);
+    octx.globalCompositeOperation = 'source-in';
+    octx.drawImage(getTexture('paper', paperImg, W, H), m.paperOx - TEXTURE_MARGIN, m.paperOy - TEXTURE_MARGIN);
+    if(torn.rim){
+      octx.globalCompositeOperation = 'source-atop';
+      octx.drawImage(torn.rim, 0, 0);
+    }
+    octx.globalCompositeOperation = 'source-over';
   }
 
   octx.drawImage(art, 0, 0);
 
   if(fgImg){
-    const fgFitted = fitCover(fgImg, W, H);
-    const fgLayer = document.createElement('canvas');
-    fgLayer.width = W; fgLayer.height = H;
-    const flctx = fgLayer.getContext('2d');
-    drawWrapped(flctx, fgFitted, W, H, fgOx, fgOy);
-    octx.drawImage(fgLayer, 0, 0);
+    // source-atop: the overlay belongs on the paper, not on the transparent
+    // background around it.
+    octx.globalCompositeOperation = 'source-atop';
+    octx.globalAlpha = p.fgOpacity;
+    octx.drawImage(getTexture('fg', fgImg, W, H), m.fgOx - TEXTURE_MARGIN, m.fgOy - TEXTURE_MARGIN);
+    octx.globalAlpha = 1;
+    octx.globalCompositeOperation = 'source-over';
   }
 
-  if(shadowSize > 0 || shadowBlur > 0){
-    const shadowed = document.createElement('canvas');
-    shadowed.width = W; shadowed.height = H;
-    const sctx = shadowed.getContext('2d');
+  let piece = out;
+  if(p.shadowSize > 0 || p.shadowBlur > 0){
+    piece = document.createElement('canvas');
+    piece.width = W; piece.height = H;
+    const sctx = piece.getContext('2d');
     sctx.shadowColor = 'rgba(0,0,0,0.55)';
-    sctx.shadowBlur = shadowBlur;
-    sctx.shadowOffsetX = shadowSize;
-    sctx.shadowOffsetY = shadowSize;
+    sctx.shadowBlur = p.shadowBlur;
+    sctx.shadowOffsetX = p.shadowSize;
+    sctx.shadowOffsetY = p.shadowSize;
     sctx.drawImage(out, 0, 0);
-    return rotateInPlace(shadowed, angleDeg || 0, artOx, artOy);
   }
-
-  return rotateInPlace(out, angleDeg || 0, artOx, artOy);
+  return placePiece(piece, m.angle, m.artOx, m.artOy, outW, outH);
 }
 
 // Crops away the fully-transparent margin around the composited image (the
@@ -1294,11 +1646,14 @@ function showCanvas(c){
 // pick if we don't yet have both an artwork and a paper texture (see
 // tryAutoPlay), and whenever a shape slider (jaggedness/expansion/shadow)
 // changes so the person gets instant feedback without needing to press play.
+// During playback the loop already reads the sliders live, so it's only told
+// to draw right away -- showing a static frame in between made the preview
+// jump and the status line say "ready" while it was still playing.
 function renderStatic(){
-  if(!userImg){ return; }
-  const p = getParams();
-  const full = composite(p.jaggedness, p.expansion, 0, 0, 0, 0, 0, p.shadowSize, p.shadowBlur);
-  combinedCanvas = trimToContent(full);
+  if(!userImg || exporting){ return; }
+  if(animRunning){ lastFrameNo = -1; return; }
+  const p = Object.assign(getParams(), { tilt: 0, snap: 0 });
+  combinedCanvas = trimToContent(composite(p, NO_MOTION));
   showCanvas(combinedCanvas);
   setStatus('ready');
 }
@@ -1314,11 +1669,11 @@ function startAnim(){
   document.getElementById('btnStart').disabled = true;
   document.getElementById('btnStop').disabled = false;
   setStatus('playing', true);
-  // Reset all the "since playback began" timers so tilt phase and edge
+  // Reset the "since playback began" counters so tilt phase and edge
   // re-tear timing start fresh each time playback (re)starts.
-  lastFrameTime = 0;
+  lastFrameNo = -1;
   animStartTime = 0;
-  lastMaskRefresh = 0;
+  lastTear = -1;
   // Fresh organic-motion randomness every time playback (re)starts, so
   // consecutive plays don't trace the identical path.
   currentMotionSeed = makeMotionSeed();
@@ -1327,7 +1682,7 @@ function startAnim(){
 
 document.getElementById('btnStart').addEventListener('click', ()=>{
   if(!userImg || !paperImg){ alert(t('needBoth')); return; }
-  startAnim();
+  if(!animRunning) startAnim();
 });
 document.getElementById('btnStop').addEventListener('click', stopAnim);
 function stopAnim(){
@@ -1354,31 +1709,27 @@ function tryAutoPlay(){
   }
 }
 
+// The torn edge is re-torn with fresh jitter about every 0.4s so it has some
+// life instead of sitting frozen for the whole loop. Counted in frames, and
+// shared with every export, so what you see is what gets saved.
+function framesPerTear(fps){ return Math.max(1, Math.round(fps * 0.4)); }
+
 function animLoop(ts){
   if(!animRunning) return;
   if(!animStartTime) animStartTime = ts;
-  if(!lastMaskRefresh) lastMaskRefresh = ts;
   const p = getParams();
-  const interval = 1000 / Math.max(1,p.fps);
-  if(ts - lastFrameTime >= interval){
-    lastFrameTime = ts;
-    const cycleSeconds = Math.max(0.05, p.frames / Math.max(1,p.fps));
-    const elapsed = (ts - animStartTime) / 1000;
-    const t = (elapsed % cycleSeconds) / cycleSeconds;
-    const m = motionAt(currentMotionSeed, t, p);
+  // Which frame should be showing now, counted from the start of playback.
+  // (Waiting for "at least one interval since the last draw" instead always
+  // rounds up to the next screen refresh, so 24 fps played at 20 and 60 at
+  // 30-40.) The +0.1 absorbs small timing jitter between screen refreshes.
+  const frameNo = Math.floor((ts - animStartTime) / 1000 * p.fps + 0.1);
+  if(frameNo !== lastFrameNo){
+    lastFrameNo = frameNo;
+    const tear = Math.floor(frameNo / framesPerTear(p.fps));
+    if(tear !== lastTear){ tornCache.key = null; lastTear = tear; }
 
-    // Every ~400ms, force the torn edge to re-tear with fresh jitter so the
-    // edge itself has some life during playback instead of sitting frozen
-    // for the whole loop (it only needs to change occasionally, not every
-    // frame -- rebuilding it is a relatively heavy per-pixel operation).
-    if(ts - lastMaskRefresh > 400){
-      maskCache.key = null;
-      lastMaskRefresh = ts;
-    }
-
-    const frame = composite(p.jaggedness, p.expansion, m.paperOx, m.paperOy, m.fgOx, m.fgOy, m.angle, p.shadowSize, p.shadowBlur, m.artOx, m.artOy);
-    combinedCanvas = frame;
-    showCanvas(frame);
+    combinedCanvas = composite(p, motionAt(currentMotionSeed, (frameNo % p.frames) / p.frames, p));
+    showCanvas(combinedCanvas);
   }
   rafHandle = requestAnimationFrame(animLoop);
 }
@@ -1386,7 +1737,10 @@ function animLoop(ts){
 // ---------------- save png ----------------
 document.getElementById('btnPng').addEventListener('click', ()=>{
   if(!combinedCanvas){ alert(t('noneToSave')); return; }
-  combinedCanvas.toBlob((blob)=>{
+  // Trimmed here too: a frame grabbed during playback still has the full
+  // transparent margin around it.
+  trimToContent(combinedCanvas).toBlob((blob)=>{
+    if(!blob){ alert(t('exportFailed') + ' PNG'); return; }
     downloadBlob(blob, 'torn_paper.png');
   }, 'image/png');
 });
@@ -1399,377 +1753,534 @@ function downloadBlob(blob, filename){
   setTimeout(()=> URL.revokeObjectURL(url), 4000);
 }
 
+// ---------------- shared export plumbing ----------------
+
+// Lets the browser repaint and handle input between two frames. A message
+// instead of setTimeout(0), which browsers slow down to one per second when
+// the tab is in the background.
+function yieldToBrowser(){
+  return new Promise((resolve)=>{
+    const ch = new MessageChannel();
+    ch.port1.onmessage = ()=>{ ch.port1.close(); resolve(); };
+    ch.port2.postMessage(0);
+  });
+}
+
+// Runs one export job from start to finish. The preview is paused and the
+// controls are locked meanwhile: both use the same images and caches, so a
+// slider, a swatch or a second export could otherwise change a file halfway
+// through. Whatever happens, the page ends up usable again. `job` gets the
+// parameters as they were at the click and may return a message to show.
+async function runExport(job){
+  if(exporting) return;
+  if(!userImg || !paperImg){ alert(t('needBoth')); return; }
+
+  const controls = document.getElementById('controls');
+  const progressEl = document.getElementById('exportProgress');
+  const wasPlaying = animRunning;
+  if(wasPlaying) stopAnim();
+  exporting = true;
+  controls.inert = true;
+  controls.classList.add('busy');
+  document.getElementById('exportDownloadLink').style.display = 'none';
+
+  let message = '';
+  try{
+    message = await job(getParams());
+  } catch(err){
+    console.error(err);
+    message = t('exportFailed') + ' ' + (err && err.message || err);
+  }
+
+  exporting = false;
+  controls.inert = false;
+  controls.classList.remove('busy');
+  progressEl.style.display = 'none';
+  if(wasPlaying) startAnim(); else setStatus('ready');
+  if(message) alert(message);
+}
+
+// Renders every frame of the loop and hands each to onFrame(canvas, index),
+// keeping the progress bar and status line up to date.
+async function renderFrames(p, detailKey, onFrame){
+  const progressEl = document.getElementById('exportProgress');
+  progressEl.style.display = 'block';
+  progressEl.max = p.frames;
+  const progress = (n)=>{
+    progressEl.value = n;
+    setStatusDetail('(' + n + '/' + p.frames + ')' + (detailKey ? ' — ' + t(detailKey) : ''));
+  };
+  setStatus('rendering', true);
+  progress(0);
+
+  const motionSeed = makeMotionSeed();
+  const tear = framesPerTear(p.fps);
+  for(let i=0;i<p.frames;i++){
+    if(i % tear === 0) tornCache.key = null;
+    await onFrame(composite(p, motionAt(motionSeed, i/p.frames, p)), i);
+    progress(i+1);
+    await yieldToBrowser();
+  }
+}
+
+// Downloads a finished file, and also leaves a visible link to it: after a
+// long render some browsers silently drop a programmatic download because the
+// original click is too long ago. A click on the link always works.
+function deliver(blob, filename, labelKey){
+  const link = document.getElementById('exportDownloadLink');
+  if(link.dataset.url) URL.revokeObjectURL(link.dataset.url);
+  link.href = link.dataset.url = URL.createObjectURL(blob);
+  link.download = filename;
+  link.dataset.labelKey = labelKey;
+  link.textContent = t(labelKey);
+  link.style.display = 'block';
+  downloadBlob(blob, filename);
+}
+
 // ---------------- GIF export (self-contained GIF89a encoder) ----------------
 
-// Fixed 6x6x6 web-safe-style palette (216 colors) + 1 reserved transparent index.
-const LEVELS = [0,51,102,153,204,255];
-function buildPalette(){
-  const pal = [];
-  for(let r=0;r<6;r++) for(let g=0;g<6;g++) for(let b=0;b<6;b++){
-    pal.push([LEVELS[r],LEVELS[g],LEVELS[b]]);
+// A GIF holds at most 256 colors. They're picked from the animation itself:
+// count the colors of a few sample frames (grouped into 32 levels per
+// channel), then keep splitting the group with the largest color error until
+// there are 255 groups. The last index, 255, is reserved for "transparent".
+// (A fixed 6x6x6 color cube is simpler, but it shifts every color to the
+// nearest cube entry -- the blueprint paper came out purple.)
+const TRANSPARENT = 255;
+const colorBin = (r,g,b)=> (r>>3)<<10 | (g>>3)<<5 | (b>>3);
+
+function countColors(frameCanvas, hist){
+  const W = frameCanvas.width, H = frameCanvas.height;
+  const px = frameCanvas.getContext('2d').getImageData(0,0,W,H).data;
+  const step = Math.max(1, Math.floor(W*H / 400000)) * 4; // plenty of samples, even for big frames
+  for(let i=0;i<px.length;i+=step){
+    if(px[i+3] < 128) continue;
+    const k = colorBin(px[i], px[i+1], px[i+2]) * 4;
+    hist[k]++; hist[k+1] += px[i]; hist[k+2] += px[i+1]; hist[k+3] += px[i+2];
   }
-  while(pal.length < 255) pal.push([0,0,0]);
-  pal.push([0,0,0]); // index 255 reserved: transparent
-  return pal;
-}
-// Snaps an RGB color to the nearest of the 216 palette entries above by
-// rounding each channel to the nearest of the 6 LEVELS, then looking up
-// that combination's index in the flat r*36+g*6+b layout buildPalette() used.
-function nearestPaletteIndex(r,g,b){
-  const ri = Math.min(5, Math.round(r/51));
-  const gi = Math.min(5, Math.round(g/51));
-  const bi = Math.min(5, Math.round(b/51));
-  return ri*36 + gi*6 + bi;
 }
 
-// Converts one rendered frame (a canvas with real RGBA pixels) into a flat
-// array of palette indices, one byte per pixel -- the format GIF frames are
-// actually stored in. Fully transparent pixels (alpha < 128) get the
-// reserved transparent index (255) instead of a color match.
-function frameToIndices(frameCanvas, W, H){
-  const cx = frameCanvas.getContext('2d');
-  const data = cx.getImageData(0,0,W,H).data;
-  const idxArr = new Uint8Array(W*H);
-  for(let i=0;i<W*H;i++){
-    const a = data[i*4+3];
-    if(a < 128){
-      idxArr[i] = 255; // transparent index
-    } else {
-      idxArr[i] = nearestPaletteIndex(data[i*4], data[i*4+1], data[i*4+2]);
-    }
+// hist holds [count, sum r, sum g, sum b] per color bin.
+function buildPalette(hist){
+  const makeGroup = (bins)=>{
+    let n = 0; const mean = [0,0,0], err = [0,0,0];
+    for(const b of bins){ n += b.n; for(let c=0;c<3;c++) mean[c] += b.n*b.rgb[c]; }
+    for(let c=0;c<3;c++) mean[c] /= n || 1;
+    for(const b of bins) for(let c=0;c<3;c++) err[c] += b.n*(b.rgb[c]-mean[c])**2;
+    const axis = err.indexOf(Math.max(...err));
+    return { bins, mean, axis, err: err[axis] };
+  };
+  const all = [];
+  for(let k=0;k<hist.length;k+=4){
+    const n = hist[k];
+    if(n) all.push({ n, rgb: [hist[k+1]/n, hist[k+2]/n, hist[k+3]/n] });
   }
-  return idxArr;
+  const groups = [makeGroup(all)];
+  while(groups.length < TRANSPARENT){
+    let worst = 0;
+    for(let i=1;i<groups.length;i++) if(groups[i].err > groups[worst].err) worst = i;
+    const g = groups[worst];
+    if(g.err < 1e-6) break; // every remaining group is a single color
+    groups[worst] = makeGroup(g.bins.filter(b=> b.rgb[g.axis] <= g.mean[g.axis]));
+    groups.push(makeGroup(g.bins.filter(b=> b.rgb[g.axis] > g.mean[g.axis])));
+  }
+  const palette = groups.map(g=> g.mean.map(Math.round));
+  while(palette.length < 256) palette.push([0,0,0]);
+  return { palette, used: groups.length };
+}
+
+// Returns a function that turns a rendered frame into one palette index per
+// pixel. Each color bin's nearest palette entry is looked up once and kept.
+function makeQuantizer(palette, used, hist){
+  const lookup = new Int16Array(32768).fill(-1);
+  const nearest = (bin)=>{
+    const n = hist[bin*4];
+    const r = n ? hist[bin*4+1]/n : (bin>>10)*8+4;
+    const g = n ? hist[bin*4+2]/n : (bin>>5 & 31)*8+4;
+    const b = n ? hist[bin*4+3]/n : (bin & 31)*8+4;
+    let best = 0, bestD = Infinity;
+    for(let i=0;i<used;i++){
+      const c = palette[i], d = (c[0]-r)**2 + (c[1]-g)**2 + (c[2]-b)**2;
+      if(d < bestD){ bestD = d; best = i; }
+    }
+    return best;
+  };
+  return (frameCanvas)=>{
+    const W = frameCanvas.width, H = frameCanvas.height;
+    const px = frameCanvas.getContext('2d').getImageData(0,0,W,H).data;
+    const out = new Uint8Array(W*H);
+    for(let i=0, k=0; i<out.length; i++, k+=4){
+      if(px[k+3] < 128){ out[i] = TRANSPARENT; continue; }
+      const bin = colorBin(px[k], px[k+1], px[k+2]);
+      if(lookup[bin] < 0) lookup[bin] = nearest(bin);
+      out[i] = lookup[bin];
+    }
+    return out;
+  };
 }
 
 // --- minimal GIF LZW encoder (GIF89a spec, variable-width codes) ---
+// Every known pixel run is identified by a single code, so "that run plus one
+// more pixel" is just the pair (code, pixel) and fits a flat table.
+const lzwTable = new Uint16Array(4096 * 256);
 function lzwEncode(indices, minCodeSize){
   const clearCode = 1 << minCodeSize;
   const endCode = clearCode + 1;
-  let nextCode = endCode + 1;      // encoder's own dictionary counter
-  let shadowNext = endCode + 1;    // mirrors what a standard GIF decoder's own
-                                    // table-size counter will be as it reads
-  let codeSize = minCodeSize + 1;
-  let dict = new Map();
-  let firstAfterClear = true;      // decoders don't grow their table on the
-                                    // very first code read after a Clear
-  function resetDict(){
-    dict = new Map();
-    for(let i=0;i<clearCode;i++) dict.set(String(i), i);
-    nextCode = endCode + 1;
-    shadowNext = endCode + 1;
+  let nextCode, decoderNext, codeSize, firstAfterClear;
+  function resetTable(){
+    lzwTable.fill(0);              // 0 = "not in the table"; real entries start above endCode
+    nextCode = endCode + 1;        // our own table size
+    decoderNext = endCode + 1;     // the decoder's, which runs one entry behind
     codeSize = minCodeSize + 1;
-    firstAfterClear = true;
+    firstAfterClear = true;        // decoders add nothing on the first code after a Clear
   }
-  resetDict();
 
-  const bytesOut = [];
-  let bitBuf = 0, bitCount = 0;
+  const out = new Uint8Array(Math.ceil(indices.length*1.5) + 1024); // 12 bits per pixel at the very worst
+  let len = 0, bitBuf = 0, bitCount = 0;
   function emit(code){
-    bitBuf |= (code << bitCount);
+    bitBuf |= code << bitCount;
     bitCount += codeSize;
-    while(bitCount >= 8){
-      bytesOut.push(bitBuf & 0xFF);
-      bitBuf >>= 8;
-      bitCount -= 8;
+    while(bitCount >= 8){ out[len++] = bitBuf & 0xFF; bitBuf >>= 8; bitCount -= 8; }
+  }
+  // Emits a data code, then widens the codes exactly when the decoder will --
+  // going by our own table size would switch one code too early and every real
+  // GIF decoder would lose sync from there on.
+  function emitData(code){
+    emit(code);
+    if(!firstAfterClear && decoderNext < 4096){
+      decoderNext++;
+      if(decoderNext === (1<<codeSize) && codeSize < 12) codeSize++;
     }
+    firstAfterClear = false;
   }
 
+  resetTable();
   emit(clearCode);
-  let w = String(indices[0]);
+  let run = indices[0];
   for(let i=1;i<indices.length;i++){
-    const k = indices[i];
-    const wk = w + ',' + k;
-    if(dict.has(wk)){
-      w = wk;
+    const pixel = indices[i];
+    const slot = run << 8 | pixel;
+    if(lzwTable[slot]){ run = lzwTable[slot]; continue; }
+    emitData(run);
+    if(nextCode < 4096){
+      lzwTable[slot] = nextCode++;
     } else {
-      emit(dict.get(w));
-
-      // Bump code width based on the decoder-mirroring counter, not the
-      // encoder's own dictionary counter (which runs one entry ahead) -
-      // otherwise the encoder switches to wider codes one code too early
-      // and every real GIF decoder desyncs from that point on.
-      if(!firstAfterClear && shadowNext < 4096){
-        shadowNext++;
-        if(shadowNext === (1<<codeSize) && codeSize < 12) codeSize++;
-      }
-      firstAfterClear = false;
-
-      if(nextCode < 4096){
-        dict.set(wk, nextCode);
-        nextCode++;
-      } else {
-        emit(clearCode);
-        resetDict();
-      }
-      w = String(k);
+      emit(clearCode);
+      resetTable();
     }
+    run = pixel;
   }
-  emit(dict.get(w));
+  emitData(run);
   emit(endCode);
-  if(bitCount > 0){ bytesOut.push(bitBuf & 0xFF); }
-
-  return bytesOut;
+  if(bitCount > 0) out[len++] = bitBuf & 0xFF;
+  return out.subarray(0, len);
 }
 
 // GIF stores compressed data in "sub-blocks": a length byte followed by that
 // many data bytes, repeated, terminated by a zero-length block. This chops
 // the raw LZW output into that format.
 function packSubBlocks(bytes){
-  const out = [];
-  let i = 0;
-  while(i < bytes.length){
-    const chunk = bytes.slice(i, i+255);
-    out.push(chunk.length);
-    for(const b of chunk) out.push(b);
-    i += 255;
+  const out = new Uint8Array(bytes.length + Math.ceil(bytes.length/255) + 1);
+  let o = 0;
+  for(let i=0;i<bytes.length;i+=255){
+    const chunk = bytes.subarray(i, i+255);
+    out[o++] = chunk.length;
+    out.set(chunk, o);
+    o += chunk.length;
   }
-  out.push(0);
-  return out;
+  return out; // the last byte is still 0, which is the terminator
 }
 
-// Assembles the complete GIF89a file byte-by-byte: header, global color
-// table, the NETSCAPE2.0 extension that makes it loop forever, then one
-// graphic-control-extension + image block per frame (each LZW-encoded via
-// lzwEncode above), and a trailer byte. This is the whole "no external GIF
-// library" encoder -- every byte here matters to the format, so if you need
-// to touch this, cross-check against the GIF89a spec rather than guessing.
-function buildGif(frames, W, H, delayCs, palette){
-  const bytes = [];
-  function pushStr(s){ for(let i=0;i<s.length;i++) bytes.push(s.charCodeAt(i)); }
-  function push16(n){ bytes.push(n & 0xFF, (n>>8) & 0xFF); }
+// The two building blocks of a GIF89a file. Every byte here matters to the
+// format, so if you need to touch this, cross-check against the GIF89a spec
+// rather than guessing.
+const le16 = (n)=> [n & 0xFF, (n>>8) & 0xFF];
+const ascii = (str)=> Array.from(str, ch=> ch.charCodeAt(0));
 
-  pushStr('GIF89a');
-  push16(W); push16(H);
-  bytes.push(0xF7); // global color table, 256 entries, color res 8bit
-  bytes.push(255);  // background color index (transparent slot)
-  bytes.push(0);    // pixel aspect
-
-  for(const c of palette){ bytes.push(c[0], c[1], c[2]); }
-
-  // NETSCAPE2.0 application extension for looping
-  bytes.push(0x21, 0xFF, 0x0B);
-  pushStr('NETSCAPE2.0');
-  bytes.push(0x03, 0x01, 0x00, 0x00, 0x00);
-
-  const minCodeSize = 8;
-
-  for(const idxArr of frames){
-    // graphic control extension
-    bytes.push(0x21, 0xF9, 0x04);
-    bytes.push(0x09); // disposal=2 (restore to background) + transparent flag
-    push16(delayCs);
-    bytes.push(255); // transparent color index
-    bytes.push(0x00);
-
-    // image descriptor
-    bytes.push(0x2C);
-    push16(0); push16(0); push16(W); push16(H);
-    bytes.push(0x00);
-
-    bytes.push(minCodeSize);
-    const lzwBytes = lzwEncode(idxArr, minCodeSize);
-    const packed = packSubBlocks(lzwBytes);
-    for(const b of packed) bytes.push(b);
-  }
-
-  bytes.push(0x3B);
-  return new Uint8Array(bytes);
+function gifHeader(W, H, palette){
+  return new Uint8Array([
+    ...ascii('GIF89a'), ...le16(W), ...le16(H),
+    0xF7,         // global color table, 256 entries, color res 8bit
+    TRANSPARENT,  // background color index
+    0,            // pixel aspect
+    ...palette.flat(),
+    0x21, 0xFF, 0x0B, ...ascii('NETSCAPE2.0'), 0x03, 0x01, 0x00, 0x00, 0x00 // loop forever
+  ]);
+}
+function gifFrame(indices, W, H, delayCs){
+  const MIN_CODE_SIZE = 8;
+  return [
+    new Uint8Array([
+      0x21, 0xF9, 0x04,   // graphic control extension
+      0x09,               // disposal=2 (restore to background) + transparent flag
+      ...le16(delayCs), TRANSPARENT, 0x00,
+      0x2C, 0,0, 0,0, ...le16(W), ...le16(H), 0x00, // image descriptor
+      MIN_CODE_SIZE
+    ]),
+    packSubBlocks(lzwEncode(indices, MIN_CODE_SIZE))
+  ];
 }
 
-async function exportGif(){
-  if(!userImg || !paperImg){ alert(t('needBoth')); return; }
-  const p = getParams();
-  const progressEl = document.getElementById('exportProgress');
-  progressEl.style.display = 'block';
-  progressEl.max = p.frames; progressEl.value = 0;
-  document.getElementById('exportDownloadLink').style.display = 'none';
-  setStatus('rendering', true);
-  setStatusDetail('(0/' + p.frames + ')');
-
-  const pad = Math.ceil((p.shadowSize||0) + (p.shadowBlur||0));
-  const W = userImg.width + MAX_EXPANSION*2 + pad*2;
-  const H = userImg.height + MAX_EXPANSION*2 + pad*2;
-  const palette = buildPalette();
-  const frameIndices = [];
-  const motionSeed = makeMotionSeed();
-
-  // Phase 1: render each frame (composite the torn paper + wiggle + tilt)
-  // and quantize it down to the fixed GIF palette. This is the slow part for
-  // big images or heavy jaggedness/expansion, so we report live progress and
-  // yield back to the browser after every frame so the progress bar and
-  // status text actually get a chance to repaint instead of appearing frozen.
-  for(let i=0;i<p.frames;i++){
-    const m = motionAt(motionSeed, i/p.frames, p);
-    // Re-tear the edge every few frames so it isn't frozen for the whole
-    // loop, matching the live preview's occasional mask refresh.
-    if(i % 4 === 0) maskCache.key = null;
-    const frame = composite(p.jaggedness, p.expansion, m.paperOx, m.paperOy, m.fgOx, m.fgOy, m.angle, p.shadowSize, p.shadowBlur, m.artOx, m.artOy);
-    frameIndices.push(frameToIndices(frame, W, H));
-    progressEl.value = i+1;
-    setStatusDetail('(' + (i+1) + '/' + p.frames + ')');
-    // yield to keep UI responsive
-    await new Promise(r=>setTimeout(r, 0));
-  }
-
-  // Phase 2: LZW-encode every frame into the final GIF89a byte stream. This
-  // is a different kind of work (bit-packing, not pixel math) and can still
-  // take a noticeable moment on many/large frames, so it gets its own status
-  // label ("encoding GIF") rather than silently looking like nothing is
-  // happening right after the progress bar finishes filling.
+async function exportGif(p){
+  // Viewers play delays below 2/100s as 10/100s, so 50 fps is as fast as a
+  // GIF can go. Above that, use fewer frames rather than a slower animation.
+  if(p.fps > 50){ p.fps = 50; p.frames = frameCount(p.duration, p.fps); }
   setStatus('rendering', true);
   setStatusDetail('— ' + t('encoding'));
-  await new Promise(r=>setTimeout(r, 0)); // let the status text above actually paint
-  const delayCs = Math.max(2, Math.round(100 / Math.max(1,p.fps)));
-  const gifBytes = buildGif(frameIndices, W, H, delayCs, palette);
-  const blob = new Blob([gifBytes], {type:'image/gif'});
+  await yieldToBrowser();
 
-  // Long renders (many frames / big images / heavy jaggedness+expansion) can
-  // take long enough that the browser's window for treating this as a
-  // continuation of the original button click closes -- some browsers then
-  // silently drop a programmatic download click with no error at all. So
-  // rather than relying only on the auto-click, always surface a real,
-  // visible link the person can click themselves; that click is always a
-  // guaranteed, fresh user gesture, so the file is never unreachable.
-  const link = document.getElementById('exportDownloadLink');
-  if(link.dataset.url) URL.revokeObjectURL(link.dataset.url);
-  const url = URL.createObjectURL(blob);
-  link.href = url;
-  link.download = 'torn_paper.gif';
-  link.dataset.url = url;
-  link.textContent = t('gifReady');
-  link.style.display = 'block';
+  const hist = new Float64Array(32768 * 4);
+  const samples = Math.min(6, p.frames), sampleSeed = makeMotionSeed();
+  for(let i=0;i<samples;i++){
+    countColors(composite(p, motionAt(sampleSeed, i/samples, p)), hist);
+    await yieldToBrowser();
+  }
+  const { palette, used } = buildPalette(hist);
+  const quantize = makeQuantizer(palette, used, hist);
 
-  downloadBlob(blob, 'torn_paper.gif');
-
-  progressEl.style.display = 'none';
-  setStatus('ready');
+  // Each frame is encoded as soon as it's drawn, so only the small compressed
+  // version stays in memory.
+  const parts = [];
+  await renderFrames(p, 'encoding', (frame, i)=>{
+    if(i === 0) parts.push(gifHeader(frame.width, frame.height, palette));
+    // GIF time is counted in 1/100s, which most frame rates don't divide
+    // evenly. Rounding each frame's *end* time keeps the total length right
+    // (30 fps becomes 3,4,3,3,4,3... instead of always 3).
+    const delay = Math.round((i+1)*100/p.fps) - Math.round(i*100/p.fps);
+    parts.push(...gifFrame(quantize(frame), frame.width, frame.height, delay));
+  });
+  parts.push(new Uint8Array([0x3B]));
+  deliver(new Blob(parts, {type:'image/gif'}), 'torn_paper.gif', 'gifReady');
 }
 
-// ---------------- WebM export (MediaRecorder + canvas.captureStream) ----------------
+// ---------------- WebM export ----------------
 //
-// Two flavors, both containerized as WebM (VP9/VP8) via MediaRecorder:
+// Two flavors, both VP9 (or VP8) in a WebM container:
 //
-//  - "webm": true alpha-channel transparency (VP9's alpha plane). That alpha
-//    plane isn't well suited to soft/blurred edges -- semi-transparent
-//    shadow pixels tend to band or get crushed differently across players
-//    and editors -- so shadow blur is forced to 0 (shadowSize/offset is
-//    kept as a hard edge) and the user is warned up front.
+//  - transparent: true alpha. That alpha isn't well suited to soft/blurred
+//    edges -- semi-transparent shadow pixels tend to band or get crushed
+//    differently across players and editors -- so shadow blur is forced to 0
+//    (shadow size/offset is kept as a hard edge) and the user is warned.
 //
-//  - "webm-green": opaque, with a flat #00FF00 green-screen painted behind
-//    the animation every frame instead of using alpha. Because there's no
-//    alpha plane involved, the full shadow blur survives untouched -- the
-//    user just needs to pull a chroma key in their editor afterward to get
-//    back to a clean transparent/composited shot.
-function pickMimeType(candidates){
-  if(typeof MediaRecorder === 'undefined') return null;
-  for(const m of candidates){
-    if(MediaRecorder.isTypeSupported(m)) return m;
+//  - greenscreen: opaque, with a flat #00FF00 painted behind the animation,
+//    so the full shadow blur survives; the user pulls a chroma key in their
+//    editor afterward.
+//
+// Frames go straight to the browser's video encoder (WebCodecs), each with
+// its exact time, and are written into the file by hand (buildWebm). Recording
+// the canvas with MediaRecorder instead happens in real time: whenever a
+// frame takes a while to draw, that delay ends up in the video, so clips came
+// out longer and slower than the duration slider said. It's only kept as a
+// fallback for browsers without WebCodecs (recordWebm).
+const VIDEO_BITRATE = 10_000_000;
+
+async function exportVideo(p, isGreen){
+  if(isGreen){
+    alert(t('webmGreenNote'));
+  } else {
+    if(p.shadowBlur > 0) alert(t('webmShadowWarning'));
+    p.shadowBlur = 0; // hard-edged shadow only -- see note above
+  }
+
+  // Video codecs store color at half resolution, so sizes have to be even.
+  const { outW, outH } = layoutFor(p);
+  const W = outW + outW%2, H = outH + outH%2;
+  const config = await pickVideoConfig(W, H, p.fps);
+  const blob = config ? await encodeWebm(p, isGreen, W, H, config) : await recordWebm(p, isGreen, W, H);
+  if(!blob) return t('formatUnsupported');
+  deliver(blob, isGreen ? 'torn_paper_greenscreen.webm' : 'torn_paper.webm', 'videoReady');
+}
+
+async function pickVideoConfig(width, height, framerate){
+  if(typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
+  const vp9 = width*height > 8912896 ? 'vp09.00.62.08' : 'vp09.00.51.08'; // level by picture size
+  for(const codec of [vp9, 'vp8']){
+    for(const hardwareAcceleration of ['prefer-software', 'no-preference']){
+      const config = { codec, width, height, framerate, bitrate: VIDEO_BITRATE, hardwareAcceleration };
+      try{
+        if((await VideoEncoder.isConfigSupported(config)).supported) return config;
+      } catch(err){ /* not a config this browser knows -- try the next one */ }
+    }
   }
   return null;
 }
 
-async function exportVideo(format){
-  if(!userImg || !paperImg){ alert(t('needBoth')); return; }
-  if(typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream){
-    alert(t('formatUnsupported'));
-    return;
-  }
+// One video stream: feed it VideoFrames, get back a list of encoded frames.
+function openEncoder(config){
+  const track = { frames: [], colorSpace: null, error: null };
+  const encoder = new VideoEncoder({
+    output: (chunk, meta)=>{
+      const data = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(data);
+      track.frames.push({ data, key: chunk.type === 'key' });
+      if(meta && meta.decoderConfig && meta.decoderConfig.colorSpace) track.colorSpace = meta.decoderConfig.colorSpace;
+    },
+    error: (err)=>{ track.error = err; }
+  });
+  encoder.configure(config);
+  track.add = async (videoFrame, key)=>{
+    encoder.encode(videoFrame, { keyFrame: key });
+    videoFrame.close();
+    while(encoder.encodeQueueSize > 2 && !track.error) await new Promise(r=> setTimeout(r, 1));
+    if(track.error) throw track.error;
+  };
+  track.finish = async ()=>{ await encoder.flush(); encoder.close(); };
+  return track;
+}
 
-  const isGreen = format === 'webm-green';
-  const p = getParams();
-  let shadowSize = p.shadowSize;
-  let shadowBlur = p.shadowBlur;
+async function encodeWebm(p, isGreen, W, H, config){
+  // WebM keeps transparency as a second video stream whose brightness is the
+  // alpha value.
+  const color = openEncoder(config);
+  const alpha = isGreen ? null : openEncoder(config);
+  const canvasC = document.createElement('canvas');
+  canvasC.width = W; canvasC.height = H;
+  const cctx = canvasC.getContext('2d', { alpha: !isGreen, willReadFrequently: true });
+  const keyEvery = Math.max(1, Math.round(p.fps * 2)); // lets players jump to any 2s mark
 
-  if(isGreen){
-    // Opaque background, so the shadow's blur survives untouched -- no
-    // forcing needed here, only a heads-up that a chroma key pass is required.
-    alert(t('webmGreenNote'));
-  } else {
-    if(shadowBlur > 0){
-      alert(t('webmShadowWarning'));
+  await renderFrames(p, 'encodingWebm', async (frame, i)=>{
+    const timing = { timestamp: Math.round(i*1e6/p.fps), duration: Math.round(1e6/p.fps) };
+    const key = i % keyEvery === 0;
+    cctx.clearRect(0, 0, W, H);
+    if(isGreen){
+      cctx.fillStyle = '#00FF00';
+      cctx.fillRect(0, 0, W, H);
+      cctx.drawImage(frame, 0, 0);
+      await color.add(new VideoFrame(canvasC, timing), key);
+      return;
     }
-    shadowBlur = 0; // hard-edged shadow only -- see note above
+
+    cctx.drawImage(frame, 0, 0);
+    const plane = new Uint8Array(W*H*3/2).fill(128); // I420: full-size Y, then half-size U and V
+    const src = cctx.getImageData(0,0,W,H).data;
+    for(let k=0;k<W*H;k++) plane[k] = src[k*4+3];
+    await alpha.add(new VideoFrame(plane, { format:'I420', codedWidth:W, codedHeight:H, ...timing }), key);
+
+    // Spread the edge colors a little outward, under the transparent part.
+    // Otherwise the black hidden there bleeds into the edges when compressed.
+    cctx.globalCompositeOperation = 'destination-over';
+    for(const d of [2, 4]) for(const [dx,dy] of [[d,0],[-d,0],[0,d],[0,-d],[d,d],[-d,-d],[d,-d],[-d,d]]) cctx.drawImage(frame, dx, dy);
+    cctx.globalCompositeOperation = 'source-over';
+    const rgb = cctx.getImageData(0,0,W,H).data;
+    await color.add(new VideoFrame(rgb, { format:'RGBX', codedWidth:W, codedHeight:H, ...timing }), key);
+  });
+
+  await color.finish();
+  if(alpha) await alpha.finish();
+  if(color.frames.length !== p.frames || (alpha && alpha.frames.length !== p.frames)) throw new Error('WebM');
+  return buildWebm(color, alpha, W, H, p.fps, config.codec === 'vp8' ? 'V_VP8' : 'V_VP9');
+}
+
+// Writes encoded frames into a WebM (Matroska/EBML) file. An EBML element is
+// just: id, size, content -- where the content can be more elements.
+function buildWebm(color, alpha, W, H, fps, codecId){
+  const idBytes = (id)=>{ const b = []; for(; id; id = Math.floor(id/256)) b.unshift(id & 0xFF); return b; };
+  const el = (id, ...children)=>{
+    const parts = []; let size = 0;
+    for(const c of children){
+      if(c.parts){ parts.push(...c.parts); size += c.size; }
+      else { parts.push(c); size += c.length; }
+    }
+    const head = [...idBytes(id), 0x01]; // 0x01 = "the size follows in 7 bytes"
+    for(let i=6;i>=0;i--) head.push(Math.floor(size / 2**(8*i)) & 0xFF);
+    return { parts: [new Uint8Array(head), ...parts], size: head.length + size };
+  };
+  const uint = (id, n, bytes)=>{
+    const b = []; for(let i=(bytes||4)-1;i>=0;i--) b.push(Math.floor(n / 2**(8*i)) & 0xFF);
+    return el(id, new Uint8Array(b));
+  };
+  const text = (id, str)=> el(id, new Uint8Array(ascii(str)));
+  const ms = (i)=> Math.round(i*1000/fps);
+  const total = color.frames.length;
+
+  const duration = new Uint8Array(8);
+  new DataView(duration.buffer).setFloat64(0, total*1000/fps);
+  const info = el(0x1549A966, uint(0x2AD7B1, 1000000), el(0x4489, duration), text(0x4D80, 'kagityapulan'), text(0x5741, 'kagityapulan'));
+
+  // Tell players which RGB<->YUV formula the encoder used, so colors match.
+  const cs = color.colorSpace || {}, colorInfo = [];
+  const matrix = { rgb:0, bt709:1, bt470bg:5, smpte170m:6 }[cs.matrix];
+  const transfer = { bt709:1, smpte170m:6, 'iec61966-2-1':13 }[cs.transfer];
+  const primaries = { bt709:1, bt470bg:5, smpte170m:6 }[cs.primaries];
+  if(matrix !== undefined) colorInfo.push(uint(0x55B1, matrix, 1));
+  if(matrix !== undefined) colorInfo.push(uint(0x55B9, cs.fullRange ? 2 : 1, 1));
+  if(transfer !== undefined) colorInfo.push(uint(0x55BA, transfer, 1));
+  if(primaries !== undefined) colorInfo.push(uint(0x55BB, primaries, 1));
+
+  const tracks = el(0x1654AE6B, el(0xAE,
+    uint(0xD7, 1, 1), uint(0x73C5, 1, 1), uint(0x83, 1, 1), uint(0x9C, 0, 1), text(0x86, codecId),
+    uint(0x23E383, Math.round(1e9/fps)),                  // exact length of one frame, in ns
+    ...(alpha ? [uint(0x55EE, 1, 1)] : []),
+    el(0xE0, uint(0xB0, W), uint(0xBA, H),
+      ...(alpha ? [uint(0x53C0, 1, 1)] : []),             // AlphaMode
+      ...(colorInfo.length ? [el(0x55B0, ...colorInfo)] : []))
+  ));
+
+  // One cluster per key frame.
+  const clusters = [];
+  for(let i=0;i<total;){
+    const start = i, blocks = [];
+    do {
+      const f = color.frames[i], rel = ms(i) - ms(start);
+      const head = (flags)=> new Uint8Array([0x81, rel>>8, rel & 0xFF, flags]);
+      blocks.push(alpha
+        ? el(0xA0, el(0xA1, head(0), f.data),
+            uint(0x9B, ms(i+1) - ms(i)),
+            ...(f.key ? [] : [el(0xFB, new Uint8Array([(ms(i-1)-ms(i))>>8 & 0xFF, (ms(i-1)-ms(i)) & 0xFF]))]),
+            el(0x75A1, el(0xA6, uint(0xEE, 1, 1), el(0xA5, alpha.frames[i].data))))
+        : el(0xA3, head(f.key ? 0x80 : 0), f.data));
+      i++;
+    } while(i < total && !color.frames[i].key);
+    clusters.push({ time: ms(start), el: el(0x1F43B675, uint(0xE7, ms(start)), ...blocks) });
   }
 
-  const mimeType = pickMimeType(['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']);
+  // The index that makes seeking work. Positions are written with a fixed
+  // width, so its size is known before the positions are.
+  const buildCues = (positions)=> el(0x1C53BB6B, ...clusters.map((c, k)=>
+    el(0xBB, uint(0xB3, c.time), el(0xB7, uint(0xF7, 1, 1), uint(0xF1, positions[k], 7)))));
+  let pos = info.size + tracks.size + buildCues(clusters.map(()=> 0)).size;
+  const cues = buildCues(clusters.map((c)=>{ const at = pos; pos += c.el.size; return at; }));
 
-  if(!mimeType){
-    alert(t('formatUnsupported'));
-    return;
-  }
+  const header = el(0x1A45DFA3, uint(0x4286,1,1), uint(0x42F7,1,1), uint(0x42F2,4,1), uint(0x42F3,8,1),
+    text(0x4282, 'webm'), uint(0x4287,4,1), uint(0x4285,2,1));
+  const segment = el(0x18538067, info, tracks, cues, ...clusters.map(c=> c.el));
+  return new Blob([...header.parts, ...segment.parts], { type: 'video/webm' });
+}
 
-  const pad = Math.ceil(shadowSize + shadowBlur);
-  const W = userImg.width + MAX_EXPANSION*2 + pad*2;
-  const H = userImg.height + MAX_EXPANSION*2 + pad*2;
+// Fallback without WebCodecs: record a canvas in real time. The recorder is
+// paused while the next frame is being drawn, so drawing time isn't recorded.
+async function recordWebm(p, isGreen, W, H){
+  if(typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) return null;
+  const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m=> MediaRecorder.isTypeSupported(m));
+  if(!mimeType) return null;
 
   const recCanvas = document.createElement('canvas');
   recCanvas.width = W; recCanvas.height = H;
   const rctx = recCanvas.getContext('2d', { alpha: !isGreen });
-
-  const progressEl = document.getElementById('exportProgress');
-  progressEl.style.display = 'block';
-  progressEl.max = p.frames; progressEl.value = 0;
-  document.getElementById('exportDownloadLink').style.display = 'none';
-  setStatus('rendering', true);
-  setStatusDetail('(0/' + p.frames + ')');
-
-  const stream = recCanvas.captureStream(p.fps);
-  let recorder;
-  try{
-    recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 10_000_000 });
-  } catch(err){
-    alert(t('formatUnsupported'));
-    progressEl.style.display = 'none';
-    setStatus('ready');
-    return;
-  }
+  const recorder = new MediaRecorder(recCanvas.captureStream(), { mimeType, videoBitsPerSecond: VIDEO_BITRATE });
   const chunks = [];
   recorder.ondataavailable = (e)=>{ if(e.data && e.data.size) chunks.push(e.data); };
   const stopped = new Promise((resolve)=> recorder.onstop = resolve);
-
   recorder.start();
+  recorder.pause();
 
-  const frameDelay = 1000 / Math.max(1, p.fps);
-  const motionSeed = makeMotionSeed();
-  for(let i=0;i<p.frames;i++){
-    const m = motionAt(motionSeed, i/p.frames, p);
-    if(i % 4 === 0) maskCache.key = null;
-    const frame = composite(p.jaggedness, p.expansion, m.paperOx, m.paperOy, m.fgOx, m.fgOy, m.angle, shadowSize, shadowBlur, m.artOx, m.artOy);
-
+  let recorded = 0;
+  await renderFrames(p, 'encodingWebm', async (frame, i)=>{
+    recorder.resume();
+    const from = performance.now();
     rctx.clearRect(0, 0, W, H);
     if(isGreen){
       rctx.fillStyle = '#00FF00';
       rctx.fillRect(0, 0, W, H);
     }
     rctx.drawImage(frame, 0, 0);
+    await new Promise(r=> setTimeout(r, Math.max(0, (i+1)*1000/p.fps - recorded)));
+    recorder.pause();
+    recorded += performance.now() - from;
+  });
 
-    progressEl.value = i+1;
-    setStatusDetail('(' + (i+1) + '/' + p.frames + ')');
-    await new Promise(r=> setTimeout(r, frameDelay));
-  }
-
-  setStatusDetail('— ' + t('encodingWebm'));
-  // hold the last frame on-screen for one more tick so the recorder captures it
-  await new Promise(r=> setTimeout(r, frameDelay));
   recorder.stop();
   await stopped;
-
-  const blob = new Blob(chunks, { type: mimeType });
-  const filename = isGreen ? 'torn_paper_greenscreen.webm' : 'torn_paper.webm';
-
-  const link = document.getElementById('exportDownloadLink');
-  if(link.dataset.url) URL.revokeObjectURL(link.dataset.url);
-  const url = URL.createObjectURL(blob);
-  link.href = url;
-  link.download = filename;
-  link.dataset.url = url;
-  link.textContent = t('videoReady');
-  link.style.display = 'block';
-
-  downloadBlob(blob, filename);
-
-  progressEl.style.display = 'none';
-  setStatus('ready');
+  return new Blob(chunks, { type: mimeType });
 }
 
 // ---------------- PNG sequence export (hand-rolled STORE-only ZIP) ----------------
@@ -1880,91 +2391,47 @@ function buildZip(entries){
   return out;
 }
 
-async function exportPngSequence(){
-  if(!userImg || !paperImg){ alert(t('needBoth')); return; }
-
-  const useFolder = typeof window.showDirectoryPicker === 'function';
+async function exportPngSequence(p){
   let dirHandle = null;
-
-  if(useFolder){
-    alert(t('pngSeqFolderNote'));
+  if(canPickFolder){
+    // The picker has to open straight from the click: browsers refuse it once
+    // about 5 seconds have passed, which is why there's no message to read
+    // first (the hint is on the menu item instead). "readwrite" asks for
+    // write access up front rather than in the middle of the render.
     try{
-      dirHandle = await window.showDirectoryPicker();
+      dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
     } catch(err){
-      // AbortError = user closed the picker without choosing a folder;
-      // just quietly stop rather than falling through to a ZIP they didn't ask for.
-      return;
+      // AbortError = closed the picker without choosing a folder; just stop
+      // rather than falling through to a ZIP they didn't ask for.
+      if(err.name === 'AbortError') return;
     }
-  } else {
-    alert(t('pngSeqZipNote'));
   }
-
-  const p = getParams();
-  const progressEl = document.getElementById('exportProgress');
-  progressEl.style.display = 'block';
-  progressEl.max = p.frames; progressEl.value = 0;
-  document.getElementById('exportDownloadLink').style.display = 'none';
-  setStatus('rendering', true);
-  setStatusDetail('(0/' + p.frames + ')');
-
-  const digits = String(p.frames).length < 3 ? 3 : String(p.frames).length;
-  const entries = []; // only used for the ZIP fallback path
+  if(!dirHandle) alert(t('pngSeqZipNote'));
 
   // Full shadow blur is kept here -- unlike WebM, a plain PNG alpha channel
-  // has no trouble with soft/semi-transparent edges, so there's no need to
-  // force shadowBlur to 0 for this format.
-  const motionSeed = makeMotionSeed();
-  for(let i=0;i<p.frames;i++){
-    const m = motionAt(motionSeed, i/p.frames, p);
-    if(i % 4 === 0) maskCache.key = null;
-    const frame = composite(p.jaggedness, p.expansion, m.paperOx, m.paperOy, m.fgOx, m.fgOy, m.angle, p.shadowSize, p.shadowBlur, m.artOx, m.artOy);
-
+  // has no trouble with soft/semi-transparent edges.
+  const digits = Math.max(3, String(p.frames).length);
+  const entries = []; // only used for the ZIP path
+  await renderFrames(p, '', async (frame, i)=>{
     const blob = await new Promise((resolve)=> frame.toBlob(resolve, 'image/png'));
+    if(!blob) throw new Error('PNG ' + (i+1));
     const name = 'torn_paper_' + String(i+1).padStart(digits, '0') + '.png';
-
     if(dirHandle){
-      // Write straight to disk -- no ZIP, no unzip step, Resolve can import
-      // this folder as-is the moment the loop finishes.
+      // Write straight to disk -- no ZIP, no unzip step.
       const fileHandle = await dirHandle.getFileHandle(name, { create: true });
       const writable = await fileHandle.createWritable();
       await writable.write(blob);
       await writable.close();
     } else {
-      const buf = new Uint8Array(await blob.arrayBuffer());
-      entries.push({ name, data: buf });
+      entries.push({ name, data: new Uint8Array(await blob.arrayBuffer()) });
     }
+  });
 
-    progressEl.value = i+1;
-    setStatusDetail('(' + (i+1) + '/' + p.frames + ')');
-    await new Promise(r=> setTimeout(r, 0));
-  }
-
-  if(dirHandle){
-    progressEl.style.display = 'none';
-    setStatus('ready');
-    alert(t('pngSeqFolderDone'));
-    return;
-  }
+  if(dirHandle) return t('pngSeqFolderDone');
 
   setStatusDetail('— ' + t('encodingZip'));
-  await new Promise(r=> setTimeout(r, 0));
-  const zipBytes = buildZip(entries);
-  const blob = new Blob([zipBytes], { type: 'application/zip' });
-  const filename = 'torn_paper_frames.zip';
-
-  const link = document.getElementById('exportDownloadLink');
-  if(link.dataset.url) URL.revokeObjectURL(link.dataset.url);
-  const url = URL.createObjectURL(blob);
-  link.href = url;
-  link.download = filename;
-  link.dataset.url = url;
-  link.textContent = t('videoReady');
-  link.style.display = 'block';
-
-  downloadBlob(blob, filename);
-
-  progressEl.style.display = 'none';
-  setStatus('ready');
+  await yieldToBrowser();
+  deliver(new Blob([buildZip(entries)], { type: 'application/zip' }), 'torn_paper_frames.zip', 'zipReady');
 }
 
 // ---------------- export dropdown wiring ----------------
@@ -1981,9 +2448,9 @@ async function exportPngSequence(){
       e.stopPropagation();
       menu.classList.remove('open');
       const format = item.dataset.format;
-      if(format === 'gif') exportGif();
-      else if(format === 'pngseq') exportPngSequence();
-      else exportVideo(format);
+      if(format === 'gif') runExport(exportGif);
+      else if(format === 'pngseq') runExport(exportPngSequence);
+      else runExport((p)=> exportVideo(p, format === 'webm-green'));
     });
   });
 })();
