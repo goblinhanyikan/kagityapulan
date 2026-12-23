@@ -279,6 +279,10 @@
           <div class="slider-label"><b id="lblExpand">paper expansion</b><span class="val" id="valExpand">15</span></div>
           <input type="range" id="expansion" min="0" max="50" value="15">
         </div>
+        <div class="slider-row">
+          <div class="slider-label"><b id="lblRim">white torn edge (%)</b><span class="val" id="valRim">100</span></div>
+          <input type="range" id="rim" min="0" max="100" value="100">
+        </div>
       </div>
 
       <div class="panel">
@@ -693,7 +697,7 @@ const STR = {
     paperChoice: "paper texture", fgChoice: "foreground overlay", none: "none", fgFade: "overlay transparency (%)",
     papers: {1: "cream paper", 2: "kraft paper", 3: "newsprint", 4: "blueprint"}, wrinkles: "wrinkles",
     shadow: "drop shadow", shadowSize: "shadow size", shadowBlur: "shadow blur",
-    jagged: "jaggedness", expand: "paper expansion", wiggle: "wiggle amount", snap: "snap shift (px)",
+    jagged: "jaggedness", expand: "paper expansion", rim: "white torn edge (%)", wiggle: "wiggle amount", snap: "snap shift (px)",
     tilt: "max tilt (°)", fps: "speed (fps)", duration: "duration (sec)",
     start: "start", stop: "stop", savePng: "save png", saveGif: "save gif",
     idle: "idle", rendering: "rendering", playing: "playing", ready: "ready", encoding: "encoding GIF",
@@ -730,7 +734,7 @@ const STR = {
     paperChoice: "kağıt dokusu", fgChoice: "ön plan katmanı", none: "yok", fgFade: "katman saydamlığı (%)",
     papers: {1: "krem kağıt", 2: "kraft kağıt", 3: "gazete kağıdı", 4: "ozalit (blueprint)"}, wrinkles: "kırışıklık",
     shadow: "gölge düşür", shadowSize: "gölge boyutu", shadowBlur: "gölge bulanıklığı",
-    jagged: "pürüzlülük", expand: "kağıt genişlemesi", wiggle: "titreşim miktarı", snap: "ani kaydırma (px)",
+    jagged: "pürüzlülük", expand: "kağıt genişlemesi", rim: "beyaz yırtık kenar (%)", wiggle: "titreşim miktarı", snap: "ani kaydırma (px)",
     tilt: "maks. eğim (°)", fps: "hız (fps)", duration: "süre (sn)",
     start: "başlat", stop: "durdur", savePng: "png kaydet", saveGif: "gif kaydet",
     idle: "boşta", rendering: "işleniyor", playing: "oynatılıyor", ready: "hazır", encoding: "GIF kodlanıyor",
@@ -787,6 +791,7 @@ function applyLang(){
   document.getElementById('lblShadowBlur').textContent = s.shadowBlur;
   document.getElementById('lblJagged').textContent = s.jagged;
   document.getElementById('lblExpand').textContent = s.expand;
+  document.getElementById('lblRim').textContent = s.rim;
   document.getElementById('lblWiggle').textContent = s.wiggle;
   document.getElementById('lblSnap').textContent = s.snap;
   document.getElementById('lblTilt').textContent = s.tilt;
@@ -1001,7 +1006,12 @@ function bindSlider(id, valId, onInput){
   const val = document.getElementById(valId);
   el.addEventListener('input', ()=>{ val.textContent = el.value; onInput && onInput(); });
 }
-bindSlider('jaggedness','valJagged', ()=> renderStatic());
+bindSlider('jaggedness','valJagged', ()=>{
+  // a clean cut (0) has no torn edge to show
+  document.getElementById('rim').disabled = +document.getElementById('jaggedness').value === 0;
+  renderStatic();
+});
+bindSlider('rim','valRim', ()=> renderStatic());
 bindSlider('expansion','valExpand', ()=> renderStatic());
 bindSlider('shadowSize','valShadowSize', ()=> renderStatic());
 bindSlider('shadowBlur','valShadowBlur', ()=> renderStatic());
@@ -1058,6 +1068,7 @@ function getParams(){
   return {
     jaggedness: +document.getElementById('jaggedness').value,
     expansion: +document.getElementById('expansion').value,
+    rim: document.getElementById('rim').value/100, // how much of the white fibre shows along a tear
     shadowSize: +document.getElementById('shadowSize').value,
     shadowBlur: +document.getElementById('shadowBlur').value,
     fgOpacity: 1 - document.getElementById('fgFade').value/100, // the slider counts transparency
@@ -1253,7 +1264,7 @@ function getTexture(slot, img, W, H){
 //    that outline is from it (buildShape, measureEdge). Only changes with the
 //    artwork, expansion or canvas size.
 //  - the tear itself (tearEdge), redone every time the edge is re-torn during
-//    playback by clearing tornCache.key.
+//    playback (tearAgain).
 let shapeCache = { key: null };
 function getCachedShape(art, W, H, expansion){
   const key = expansion + '_' + W + '_' + H + '_' + userImgVersion;
@@ -1261,14 +1272,18 @@ function getCachedShape(art, W, H, expansion){
   return shapeCache;
 }
 // { mask: the paper's outline, rim: the exposed white fibre along it, or null
-// when jaggedness is 0 -- a clean cut, as with scissors }
+// when it's turned off or jaggedness is 0 -- a clean cut, as with scissors }
 let tornCache = { key: null };
+// Each tear has its own number, so moving a slider reshapes the current tear
+// instead of swapping it for another one.
+let tearSeed = 1;
+function tearAgain(){ tornCache.key = null; tearSeed = Math.floor(Math.random()*1e9); }
 function getTornPaper(art, W, H, p){
-  const key = p.jaggedness + '_' + p.expansion + '_' + W + '_' + H + '_' + userImgVersion;
+  const key = p.jaggedness + '_' + p.expansion + '_' + p.rim + '_' + W + '_' + H + '_' + userImgVersion;
   if(tornCache.key !== key){
     const shape = getCachedShape(art, W, H, p.expansion);
     tornCache = Object.assign({ key }, p.jaggedness > 0
-      ? tearEdge(shape, W, H, p.jaggedness, p.expansion, getTexture('paper', paperImg, W, H))
+      ? tearEdge(shape, W, H, p.jaggedness, p.expansion, p.rim, getTexture('paper', paperImg, W, H))
       : { mask: shape.canvas, rim: null });
   }
   return tornCache;
@@ -1426,11 +1441,11 @@ function makeBumps(rnd, size, angle){
 // along it the printed surface peels back to show a strip of pale raw fibre.
 // Two kinds of randomness are mixed: `own` always comes out the same, so the
 // sheet keeps its character, and `now` is new for each tear, so it's alive.
-function tearEdge(shape, W, H, jaggedness, expansion, paperTexture){
+function tearEdge(shape, W, H, jaggedness, expansion, rimAmount, paperTexture){
   const band = getTearBand(shape, W, H, jaggedness, expansion);
   const { at, dist, blunt, near, state, inside, queue } = band, n = at.length;
   const reach = tearReach(jaggedness, expansion), rimMax = rimWidth(jaggedness);
-  const own = seededRandom(4711), now = Math.random;
+  const own = seededRandom(4711), now = seededRandom(tearSeed);
   const wander = makeBumps(own, 44 + jaggedness*5, 0.5), drift = makeBumps(now, 38 + jaggedness*4, 1.1);
   const snag = makeBumps(own, 13 + jaggedness*1.3, 2.0), snagNow = makeBumps(now, 11 + jaggedness*1.1, 0.8);
   const nick = makeBumps(now, 5 + jaggedness*0.35, 2.6), fuzz = makeBumps(now, 2.2, 0.3);
@@ -1490,11 +1505,11 @@ function tearEdge(shape, W, H, jaggedness, expansion, paperTexture){
     const a = state[k] === AIR ? 0 : state[k] === EDGE ? Math.max(0, Math.min(1, v + 0.5)) : 1;
     mask[i+3] = a*255;
     rim[i+3] = 0;
-    if(!a || v > rimMax + 2 || state[k] === PAPER) continue;
+    if(!a || !rimAmount || v > rimMax + 2 || state[k] === PAPER) continue;
 
     const x = at[k]%W, y = (at[k]/W)|0;
     const open = Math.max(0, Math.min(1, 0.52 + peel(x,y)*0.75)); // wide in some places, almost closed in others
-    const width = 0.9 + rimMax*open*(0.78 + peelNow(x,y)*0.22) + fray(x,y)*(0.5 + open*1.1);
+    const width = rimAmount*(0.9 + rimMax*open*(0.78 + peelNow(x,y)*0.22) + fray(x,y)*(0.5 + open*1.1));
     const depth = width - v; // how far outside the printed surface this pixel is
     if(depth > 0){
       // The fibre slopes down to the edge: light from the top left, as in the
@@ -1510,7 +1525,7 @@ function tearEdge(shape, W, H, jaggedness, expansion, paperTexture){
       rim[i+3] = 46*(1 + depth/1.6);
     }
   }
-  return { mask: pixelsToCanvas(band.pixels), rim: pixelsToCanvas(band.rim) };
+  return { mask: pixelsToCanvas(band.pixels), rim: rimAmount ? pixelsToCanvas(band.rim) : null };
 }
 
 function averageColor(source){
@@ -1726,7 +1741,7 @@ function animLoop(ts){
   if(frameNo !== lastFrameNo){
     lastFrameNo = frameNo;
     const tear = Math.floor(frameNo / framesPerTear(p.fps));
-    if(tear !== lastTear){ tornCache.key = null; lastTear = tear; }
+    if(tear !== lastTear){ tearAgain(); lastTear = tear; }
 
     combinedCanvas = composite(p, motionAt(currentMotionSeed, (frameNo % p.frames) / p.frames, p));
     showCanvas(combinedCanvas);
@@ -1816,7 +1831,7 @@ async function renderFrames(p, detailKey, onFrame){
   const motionSeed = makeMotionSeed();
   const tear = framesPerTear(p.fps);
   for(let i=0;i<p.frames;i++){
-    if(i % tear === 0) tornCache.key = null;
+    if(i % tear === 0) tearAgain();
     await onFrame(composite(p, motionAt(motionSeed, i/p.frames, p)), i);
     progress(i+1);
     await yieldToBrowser();
